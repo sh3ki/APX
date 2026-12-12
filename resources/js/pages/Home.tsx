@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -10,6 +10,7 @@ import {
     CheckCircle2,
     Clock3,
     CreditCard,
+    FileCheck2,
     Layers3,
     Truck,
     Container,
@@ -25,8 +26,8 @@ import type { Company } from '@/types/apx';
 // swapped in without changing the section components.
 const landingAssets = {
     hero: '/images/home/hero-yard.webp',
-    about: '/images/home/about-yard.webp',
-    aboutDetail: '/images/about/company-story-yard.webp',
+    about: '/images/home/about-yard-sunset.png',
+    aboutDetail: '/images/home/about-yard-operations.png',
     returns: '/images/services/yard-lanes.webp',
     withdrawals: '/images/services/container-handling.webp',
     safekeeping: '/images/services/yard-operations.webp',
@@ -143,6 +144,66 @@ const features = [
 
 export default function Home({ company }: { company: Company }) {
     const pageRef = useRef<HTMLDivElement>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [isLoaderExiting, setIsLoaderExiting] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+        let exitTimer = 0;
+        let minimumTimer = 0;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const preloadImage = (src: string) =>
+            new Promise<void>((resolve) => {
+                const image = new Image();
+                let settled = false;
+                const finish = () => {
+                    if (settled) return;
+                    settled = true;
+                    if (image.naturalWidth > 0 && image.decode) {
+                        void image.decode().catch(() => undefined).then(resolve);
+                    } else {
+                        resolve();
+                    }
+                };
+
+                image.decoding = 'async';
+                image.fetchPriority = 'high';
+                image.onload = finish;
+                image.onerror = finish;
+                image.src = src;
+                if (image.complete) finish();
+            });
+
+        const images = [
+            ...new Set([
+                ...Object.values(landingAssets),
+                '/images/branding/apx%20logo.png',
+                '/images/branding/APX%20Infinity%20Truck%20Logo%20Icon.png',
+            ]),
+        ];
+        const minimumDuration = new Promise<void>((resolve) => {
+            minimumTimer = window.setTimeout(resolve, 2000);
+        });
+
+        void Promise.all([
+            minimumDuration,
+            Promise.all(images.map(preloadImage)),
+        ]).then(() => {
+            if (cancelled) return;
+            document.body.style.overflow = previousOverflow;
+            setIsLoaderExiting(true);
+            exitTimer = window.setTimeout(() => setIsLoading(false), 320);
+        });
+
+        return () => {
+            cancelled = true;
+            window.clearTimeout(exitTimer);
+            window.clearTimeout(minimumTimer);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, []);
 
     useEffect(() => {
         const root = pageRef.current;
@@ -169,6 +230,124 @@ export default function Home({ company }: { company: Company }) {
                     delay: 0.12,
                 },
             );
+
+            const flowList = root.querySelector<HTMLOListElement>(
+                '.apx-hero-flow ol',
+            );
+            const flowLabels = root.querySelectorAll<HTMLElement>(
+                '.apx-hero-flow-label',
+            );
+            if (flowList && flowLabels.length) {
+                const flowTimeline = gsap.timeline({
+                    paused: true,
+                    repeat: -1,
+                    repeatDelay: 0.45,
+                });
+                flowTimeline.fromTo(
+                    flowList,
+                    { autoAlpha: 0 },
+                    {
+                        autoAlpha: 1,
+                        duration: 0.18,
+                        ease: 'power1.out',
+                    },
+                    0,
+                );
+                flowLabels.forEach((label, index) => {
+                    const row = label.closest<HTMLElement>(
+                        '.apx-hero-flow-step',
+                    );
+                    const icon = row?.querySelector<SVGSVGElement>(
+                        'svg:first-child',
+                    );
+                    const check = row?.querySelector<SVGSVGElement>(
+                        'svg:last-child',
+                    );
+                    gsap.set(label, { clipPath: 'inset(0 100% 0 0)' });
+                    if (icon) {
+                        gsap.set(icon, {
+                            autoAlpha: 0,
+                            x: -8,
+                            scale: 0.86,
+                        });
+                        flowTimeline.to(
+                            icon,
+                            {
+                                autoAlpha: 1,
+                                x: 0,
+                                scale: 1,
+                                duration: 0.18,
+                                ease: 'power2.out',
+                            },
+                            index * 0.75,
+                        );
+                    }
+                    if (check) {
+                        gsap.set(check, {
+                            autoAlpha: 0,
+                            scale: 0.7,
+                            transformOrigin: 'center',
+                        });
+                    }
+                    flowTimeline.to(
+                        label,
+                        {
+                            clipPath: 'inset(0 0% 0 0)',
+                            duration: 0.48,
+                            ease: 'steps(20)',
+                        },
+                        index * 0.75 + 0.12,
+                    );
+                    if (check) {
+                        flowTimeline.to(
+                            check,
+                            {
+                                autoAlpha: 1,
+                                scale: 1,
+                                duration: 0.12,
+                                ease: 'power2.out',
+                            },
+                            index * 0.75 + 0.6,
+                        );
+                    }
+                });
+                flowTimeline
+                    .to(
+                        flowList,
+                        {
+                            autoAlpha: 0,
+                            duration: 0.28,
+                            ease: 'power1.in',
+                        },
+                        4.13,
+                    )
+                    .set(flowLabels, {
+                        clipPath: 'inset(0 100% 0 0)',
+                    })
+                    .set(
+                        root.querySelectorAll<SVGSVGElement>(
+                            '.apx-hero-flow-step > svg:first-child',
+                        ),
+                        { autoAlpha: 0, x: -8, scale: 0.86 },
+                    )
+                    .set(
+                        root.querySelectorAll<SVGSVGElement>(
+                            '.apx-hero-flow-step > svg:last-child',
+                        ),
+                        { autoAlpha: 0, scale: 0.7 },
+                    );
+
+                const flowVisibility = ScrollTrigger.create({
+                    trigger: '#home',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    onToggle: (self) =>
+                        self.isActive
+                            ? flowTimeline.play()
+                            : flowTimeline.pause(0),
+                });
+                if (flowVisibility.isActive) flowTimeline.play();
+            }
 
             gsap.to('.apx-hero-diagonal', {
                 yPercent: 12,
@@ -224,26 +403,78 @@ export default function Home({ company }: { company: Company }) {
                 },
             );
 
-            gsap.fromTo(
-                '.apx-about-photo',
-                { clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)' },
-                {
-                    clipPath: 'polygon(0 0, 100% 0, 84% 100%, 0 100%)',
-                    ease: 'none',
-                    immediateRender: false,
-                    scrollTrigger: {
-                        trigger: '#about',
-                        start: 'top 78%',
-                        end: 'center 46%',
-                        scrub: 0.6,
+            const compactAboutMotion = window.matchMedia(
+                '(max-width: 900px)',
+            ).matches;
+            const aboutTimeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '#about',
+                    start: 'top bottom',
+                    end: () => {
+                        const headerHeight =
+                            document
+                                .querySelector('.site-header')
+                                ?.getBoundingClientRect().height ?? 72;
+                        return `top ${headerHeight + 10}px`;
                     },
+                    scrub: true,
+                    invalidateOnRefresh: true,
                 },
-            );
-            gsap.fromTo(
-                '.apx-about-geometry',
-                { xPercent: -28 },
-                {
-                    xPercent: 0,
+            });
+            aboutTimeline
+                .fromTo(
+                    '.apx-about-photo',
+                    {
+                        clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)',
+                    },
+                    {
+                        clipPath:
+                            'polygon(0 0, 98% 0, 93% 100%, 0 100%)',
+                        duration: 1.15,
+                        ease: 'none',
+                    },
+                    0,
+                )
+                .fromTo(
+                    '.apx-about-detail',
+                    { x: compactAboutMotion ? 20 : 42, opacity: 0 },
+                    { x: 0, opacity: 1, duration: 0.9, ease: 'none' },
+                    0.16,
+                )
+                .from(
+                    '.apx-about-title-line > span',
+                    {
+                        yPercent: 105,
+                        opacity: 0,
+                        stagger: 0.14,
+                        ease: 'power3.out',
+                    },
+                    0.16,
+                )
+                .from(
+                    '.apx-about-copy > p',
+                    { y: 15, opacity: 0, ease: 'power2.out' },
+                    0.44,
+                )
+                .from(
+                    '.apx-proof-list li',
+                    {
+                        y: 10,
+                        opacity: 0,
+                        stagger: 0.07,
+                        ease: 'power2.out',
+                    },
+                    0.54,
+                )
+                .from(
+                    '.apx-about-link',
+                    { y: 9, opacity: 0, ease: 'power2.out' },
+                    0.72,
+                );
+
+            if (!compactAboutMotion) {
+                gsap.to('.apx-about-photo img', {
+                    yPercent: -3.5,
                     ease: 'none',
                     scrollTrigger: {
                         trigger: '#about',
@@ -251,8 +482,18 @@ export default function Home({ company }: { company: Company }) {
                         end: 'bottom top',
                         scrub: 0.8,
                     },
-                },
-            );
+                });
+                gsap.to('.apx-about-detail img', {
+                    yPercent: 5,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#about',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.8,
+                    },
+                });
+            }
 
             gsap.fromTo(
                 '.apx-service-card',
@@ -472,8 +713,35 @@ export default function Home({ company }: { company: Company }) {
         <PublicLayout active="home" company={company}>
             <Seo
                 title="APX Logistics | Book Smarter. Move Faster."
-                description={`Experience a smarter way to manage container yard transactions. Reserve your schedule, pay online, and get automatically queued\u2014all in one seamless digital process designed to save time and keep your business moving.`}
+                description={`Experience a smarter way to manage container yard transactions. Reserve your schedule, pay online, and get automatically queued \u2014 all in one seamless digital process designed to save time and keep your business moving.`}
             />
+            {isLoading && (
+                <div
+                    className={`apx-page-loader${isLoaderExiting ? ' is-exiting' : ''}`}
+                    role="status"
+                    aria-live="polite"
+                >
+                    <div className="apx-page-loader-content">
+                        <span className="apx-page-loader-mark">
+                            <img
+                                src="/images/branding/APX%20Infinity%20Truck%20Logo%20Icon.png"
+                                alt=""
+                                width="96"
+                                height="60"
+                            />
+                        </span>
+                        <p className="apx-page-loader-brand">
+                            APX <span>Systems Logistics</span>
+                        </p>
+                        <p className="apx-page-loader-message">
+                            Preparing the page...
+                        </p>
+                        <span className="apx-page-loader-track">
+                            <span />
+                        </span>
+                    </div>
+                </div>
+            )}
             <div className="apx-landing" ref={pageRef}>
                 <section
                     className="apx-hero"
@@ -513,10 +781,29 @@ export default function Home({ company }: { company: Company }) {
                         <p data-hero-reveal>
                             Experience a smarter way to manage container yard
                             transactions. Reserve your schedule, pay online, and
-                            get automatically queued&mdash;all in one seamless
+                            get automatically queued &mdash; all in one seamless
                             digital process designed to save time and keep your
                             business moving.
                         </p>
+                        <ul
+                            className="apx-hero-checks"
+                            aria-label="Key booking benefits"
+                            data-hero-reveal
+                        >
+                            {[
+                                'Return Container',
+                                'Withdraw Container',
+                                'Safe Keeping',
+                            ].map((label) => (
+                                <li key={label}>
+                                    <CheckCircle2
+                                        size={17}
+                                        aria-hidden="true"
+                                    />
+                                    <span>{label}</span>
+                                </li>
+                            ))}
+                        </ul>
                         <div className="apx-hero-actions" data-hero-reveal>
                             <Link
                                 href="/login"
@@ -542,40 +829,61 @@ export default function Home({ company }: { company: Company }) {
                             </span>
                             <span>Scroll to explore</span>
                         </a>
-                        <ol
-                            className="apx-hero-journey"
-                            aria-label="APX yard services"
+                        <div
+                            className="apx-hero-flow-wrap"
+                            role="group"
+                            aria-label="Booking to completion"
+                            data-hero-reveal
                         >
-                            {[
-                                {
-                                    icon: Container,
-                                    title: 'Container Returns',
-                                    detail: 'Reserve your return timeslot',
-                                },
-                                {
-                                    icon: Truck,
-                                    title: 'Container Withdrawals',
-                                    detail: 'Plan your pickup online',
-                                },
-                                {
-                                    icon: Warehouse,
-                                    title: 'Yard Safekeeping',
-                                    detail: 'Coordinate secure yard storage',
-                                },
-                            ].map(({ icon: Icon, title, detail }) => (
-                                <li
-                                    className="apx-hero-journey-step"
-                                    key={title}
-                                    data-hero-reveal
-                                >
-                                    <Icon size={19} aria-hidden="true" />
-                                    <span>
-                                        <strong>{title}</strong>
-                                        <small>{detail}</small>
-                                    </span>
-                                </li>
-                            ))}
-                        </ol>
+                            <div className="apx-hero-flow">
+                                <p className="apx-hero-flow-kicker">
+                                    BOOKING TO COMPLETION
+                                </p>
+                                <ol>
+                                    {[
+                                        {
+                                            icon: CalendarDays,
+                                            title: 'Book Online',
+                                        },
+                                        {
+                                            icon: CreditCard,
+                                            title: 'Pay Online',
+                                        },
+                                        {
+                                            icon: Layers3,
+                                            title: 'Get Queued',
+                                        },
+                                        {
+                                            icon: Truck,
+                                            title: 'Arrive on Schedule',
+                                        },
+                                        {
+                                            icon: CheckCircle2,
+                                            title: 'Complete Transaction',
+                                        },
+                                    ].map(({ icon: Icon, title }) => (
+                                        <li
+                                            className="apx-hero-flow-step"
+                                            key={title}
+                                        >
+                                            <Icon
+                                                size={24}
+                                                aria-hidden="true"
+                                            />
+                                            <strong>
+                                                <span className="apx-hero-flow-label">
+                                                    {title}
+                                                </span>
+                                            </strong>
+                                            <Check
+                                                size={17}
+                                                aria-hidden="true"
+                                            />
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -584,50 +892,70 @@ export default function Home({ company }: { company: Company }) {
                     id="about"
                     aria-labelledby="about-title"
                 >
-                    <div className="apx-about-art" aria-hidden="true">
-                        <div className="apx-about-photo">
-                            <img
-                                src={landingAssets.about}
-                                alt=""
-                                loading="lazy"
-                                width="970"
-                                height="406"
-                            />
+                    <div className="apx-about-inner container">
+                        <div className="apx-about-art" aria-hidden="true">
+                            <div className="apx-about-photo">
+                                <img
+                                    src={landingAssets.about}
+                                    alt=""
+                                    loading="lazy"
+                                    width="1400"
+                                    height="520"
+                                />
+                            </div>
+                            <div className="apx-about-detail">
+                                <img
+                                    src={landingAssets.aboutDetail}
+                                    alt=""
+                                    loading="lazy"
+                                    width="900"
+                                    height="600"
+                                />
+                            </div>
+                            <div className="apx-about-caption">
+                                <strong>APX SYSTEMS LOGISTICS</strong>
+                                <span>CONNECTED YARD OPERATIONS</span>
+                            </div>
                         </div>
-                        <img
-                            className="apx-about-detail"
-                            src={landingAssets.aboutDetail}
-                            alt=""
-                            loading="lazy"
-                            width="970"
-                            height="406"
-                        />
-                        <span className="apx-about-geometry" />
-                    </div>
-                    <div className="apx-about-copy">
-                        <SectionLabel>ABOUT APX</SectionLabel>
-                        <h2 id="about-title" data-reveal>
-                            Transforming Yard Transactions into a Connected,
-                            Digital Experience.
-                        </h2>
-                        <p data-reveal>
-                            APX Systems Logistics brings together booking,
-                            payment, queueing, and yard operations in one
-                            streamlined process—helping you move containers with
-                            more speed, control, and confidence.
-                        </p>
-                        <ul className="apx-proof-list" data-reveal>
-                            {[
-                                'Organized yard transactions',
-        'Digital and convenient processes',
-                                'Built for efficiency and reliability',
-                            ].map((item) => (
-                                <li key={item}>
-                                    <CheckCircle2 size={17} />
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
+                        <div className="apx-about-copy">
+                            <SectionLabel>
+                                ABOUT APX &mdash; CONNECTED YARD OPERATIONS
+                            </SectionLabel>
+                            <h2 id="about-title">
+                                <span className="apx-about-title-line">
+                                    <span>Smarter Booking.</span>
+                                </span>
+                                <span className="apx-about-title-line apx-about-title-accent">
+                                    <span>Better Yard Operations.</span>
+                                </span>
+                            </h2>
+                            <p>
+                                APX Systems Logistics simplifies container yard
+                                transactions by bringing online booking,
+                                digital payments, automated queueing, and yard
+                                operations into one connected platform. Reserve
+                                your schedule, reduce unnecessary waiting, and
+                                experience a more organized way to move
+                                containers.
+                            </p>
+                            <ul className="apx-proof-list">
+                                {[
+                                    { icon: CalendarDays, label: 'Convenient Online Booking' },
+                                    { icon: Layers3, label: 'Automated Queue Management' },
+                                    { icon: Workflow, label: 'Streamlined Yard Transactions' },
+                                    { icon: FileCheck2, label: 'Accessible Digital Records' },
+                                ].map(({ icon: Icon, label }) => (
+                                    <li key={label}>
+                                    <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                                        <span>{label}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <a className="apx-about-link" href="#services">
+                                See Our Services
+                                <ArrowRight size={17} aria-hidden="true" />
+                            </a>
+                        </div>
                     </div>
                 </section>
 
@@ -764,7 +1092,7 @@ export default function Home({ company }: { company: Company }) {
                         </h2>
                         <p data-reveal>
                             Everything you need to book, pay, queue, track, and
-                            complete yard transactions—all in one organized
+                            complete yard transactions — all in one organized
                             system.
                         </p>
                         <a href="#operations" className="apx-text-link">
