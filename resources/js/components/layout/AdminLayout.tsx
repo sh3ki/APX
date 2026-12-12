@@ -25,7 +25,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <aside className="admin-sidebar">
                 <Link href="/" className="footer-logo-tile admin-logo">
                     <img
-                        src="/images/branding/apx-logo.webp"
+                        src="/images/branding/apx%20logo.png"
                         alt="APX Systems Logistics"
                     />
                 </Link>
