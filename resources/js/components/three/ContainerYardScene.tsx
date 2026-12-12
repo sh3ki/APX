@@ -489,7 +489,11 @@ function Yard({ timeRef }: { timeRef: React.MutableRefObject<number> }) {
     );
 }
 
-export default function ContainerYardScene() {
+export default function ContainerYardScene({
+    image = '/images/home/hero-yard.webp',
+}: {
+    image?: string;
+}) {
     const [reduced, setReduced] = useState(false);
     const [playing, setPlaying] = useState(true);
     const [visible, setVisible] = useState(true);
@@ -504,7 +508,7 @@ export default function ContainerYardScene() {
         return () => query.removeEventListener('change', update);
     }, []);
     useEffect(() => {
-        const hero = document.querySelector('.home-hero');
+        const hero = document.querySelector('.home-hero, .apx-hero');
         if (!hero || !('IntersectionObserver' in window)) return;
         const observer = new IntersectionObserver(
             ([entry]) => setVisible(entry.isIntersecting),
@@ -515,11 +519,21 @@ export default function ContainerYardScene() {
     }, []);
 
     if (reduced || failed)
-        return <div className="hero-static-image" aria-hidden="true" />;
+        return (
+            <div
+                className="hero-static-image"
+                style={{ backgroundImage: `url('${image}')` }}
+                aria-hidden="true"
+            />
+        );
 
     return (
         <>
-            <div className="hero-static-image" aria-hidden="true" />
+            <div
+                className="hero-static-image"
+                style={{ backgroundImage: `url('${image}')` }}
+                aria-hidden="true"
+            />
             <SceneBoundary onError={fail}>
                 <Canvas
                     className="yard-canvas"
