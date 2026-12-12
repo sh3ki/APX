@@ -7,9 +7,9 @@ export default function Seo({
     title: string;
     description: string;
 }) {
-    const { appUrl, url } = usePage<{ appUrl?: string }>();
-    const origin = (appUrl || '').replace(/\/$/, '');
-    const canonicalPath = (url || '/').split('?')[0];
+    const page = usePage<{ appUrl?: string }>();
+    const origin = (page.props.appUrl || '').replace(/\/$/, '');
+    const canonicalPath = (page.url || '/').split('?')[0];
 
     return (
         <Head title={title}>
@@ -26,10 +26,7 @@ export default function Seo({
                 property="og:image"
                 content={`${origin}/images/home/hero-yard.webp`}
             />
-            <link
-                rel="canonical"
-                href={`${origin}${canonicalPath}`}
-            />
+            <link rel="canonical" href={`${origin}${canonicalPath}`} />
         </Head>
     );
 }
