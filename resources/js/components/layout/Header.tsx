@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { CalendarDays, Menu, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -19,6 +19,96 @@ export default function Header({ active }: { active?: string }) {
     const [activeSection, setActiveSection] = useState('home');
     const menuButton = useRef<HTMLButtonElement>(null);
     const firstLink = useRef<HTMLAnchorElement>(null);
+    const scrollTween = useRef<gsap.core.Tween | null>(null);
+    const previousScrollBehavior = useRef<string | null>(null);
+
+    const restoreScrollBehavior = () => {
+        if (previousScrollBehavior.current === null) return;
+        document.documentElement.style.scrollBehavior =
+            previousScrollBehavior.current;
+        previousScrollBehavior.current = null;
+    };
+
+    const cancelSmoothScroll = () => {
+        scrollTween.current?.kill();
+        scrollTween.current = null;
+        restoreScrollBehavior();
+    };
+
+    const navigateToSection = (
+        event: ReactMouseEvent<HTMLAnchorElement>,
+        href: string,
+    ) => {
+        const destination = new URL(href, window.location.href);
+        if (destination.pathname !== window.location.pathname) return;
+        const section = document.querySelector<HTMLElement>(destination.hash);
+        if (!section) return;
+
+        event.preventDefault();
+        setOpen(false);
+        cancelSmoothScroll();
+
+        const headerHeight =
+            document.querySelector('.site-header')?.getBoundingClientRect()
+                .height ?? 72;
+        const destinationY = Math.max(
+            0,
+            section.getBoundingClientRect().top + window.scrollY - headerHeight,
+        );
+        window.history.pushState(
+            null,
+            '',
+            `${destination.pathname}${destination.hash}`,
+        );
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            window.scrollTo({ top: destinationY, behavior: 'auto' });
+            return;
+        }
+
+        const rootStyle = document.documentElement.style;
+        previousScrollBehavior.current = rootStyle.scrollBehavior;
+        rootStyle.scrollBehavior = 'auto';
+        const scrollPosition = { y: window.scrollY };
+        const distance = Math.abs(destinationY - scrollPosition.y);
+        scrollTween.current = gsap.to(scrollPosition, {
+            y: destinationY,
+            duration: gsap.utils.clamp(1.15, 2.25, distance / 1500),
+            ease: 'power2.inOut',
+            overwrite: true,
+            onUpdate: () => window.scrollTo(0, scrollPosition.y),
+            onComplete: () => {
+                scrollTween.current = null;
+                restoreScrollBehavior();
+                window.scrollTo(0, destinationY);
+            },
+        });
+    };
+
+    useEffect(() => {
+        const interrupt = () => {
+            if (!scrollTween.current) return;
+            cancelSmoothScroll();
+        };
+        const interruptOnKey = (event: KeyboardEvent) => {
+            if (
+                ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(
+                    event.key,
+                )
+            ) {
+                interrupt();
+            }
+        };
+
+        window.addEventListener('wheel', interrupt, { passive: true });
+        window.addEventListener('touchstart', interrupt, { passive: true });
+        window.addEventListener('keydown', interruptOnKey);
+        return () => {
+            window.removeEventListener('wheel', interrupt);
+            window.removeEventListener('touchstart', interrupt);
+            window.removeEventListener('keydown', interruptOnKey);
+            cancelSmoothScroll();
+        };
+    }, []);
 
     useEffect(() => {
         const sectionOrder = [
@@ -34,7 +124,10 @@ export default function Header({ active }: { active?: string }) {
             const headerOffset =
                 document.querySelector('.site-header')?.getBoundingClientRect()
                     .height ?? 72;
-            const marker = window.scrollY + headerOffset + 84;
+            const marker =
+                window.scrollY +
+                headerOffset +
+                (window.innerHeight - headerOffset) * 0.45;
             let active = 'home';
             sectionOrder.forEach((id) => {
                 const section = document.getElementById(id);
@@ -62,11 +155,13 @@ export default function Header({ active }: { active?: string }) {
         window.addEventListener('scroll', updateActive, { passive: true });
         window.addEventListener('resize', updateActive);
         window.addEventListener('hashchange', updateActive);
+        window.addEventListener('popstate', updateActive);
         updateActive();
         return () => {
             window.removeEventListener('scroll', updateActive);
             window.removeEventListener('resize', updateActive);
             window.removeEventListener('hashchange', updateActive);
+            window.removeEventListener('popstate', updateActive);
         };
     }, []);
 
@@ -187,6 +282,9 @@ export default function Header({ active }: { active?: string }) {
                             aria-current={
                                 activeSection === key ? 'location' : undefined
                             }
+                            onClick={(event) =>
+                                navigateToSection(event, href)
+                            }
                         >
                             {label}
                         </a>
@@ -246,7 +344,10 @@ export default function Header({ active }: { active?: string }) {
                             aria-current={
                                 activeSection === key ? 'location' : undefined
                             }
-                            onClick={() => setOpen(false)}
+                            onClick={(event) => {
+                                setOpen(false);
+                                navigateToSection(event, href);
+                            }}
                         >
                             {label}
                         </a>
