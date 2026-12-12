@@ -17,7 +17,7 @@ export default function PublicLayout({
             <a className="skip-link" href="#main-content">
                 Skip to content
             </a>
-            <Header active={active} logo={company?.logo_path || undefined} />
+            <Header active={active} />
             <main id="main-content">{children}</main>
             <Footer company={company} />
         </>
