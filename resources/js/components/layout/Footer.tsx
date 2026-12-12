@@ -13,10 +13,10 @@ export default function Footer({ company = {} }: { company?: Company }) {
                         aria-label="APX Systems Logistics home"
                     >
                         <img
-                            src="/images/branding/apx%20logo.png"
-                            alt="APX Systems Logistics"
-                            width="139"
-                            height="61"
+                            src="/images/branding/APX%20Infinity%20Truck%20Logo%20Icon.png"
+                            alt="APX Systems Logistics icon"
+                            width="108"
+                            height="72"
                         />
                     </Link>
                     <p>
