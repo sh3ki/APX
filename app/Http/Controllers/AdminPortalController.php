@@ -178,16 +178,7 @@ class AdminPortalController extends Controller
             'office_hours' => ['nullable', 'string', 'max:180'],
             'map_url' => ['nullable', 'url', 'max:1000'],
             'notification_email' => ['nullable', 'email', 'max:254'],
-            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
-        if ($request->hasFile('logo')) {
-            $old = CompanySetting::where('key', 'logo_path')->value('value');
-            if ($old && str_starts_with($old, 'storage/')) {
-                Storage::disk('public')->delete(substr($old, 8));
-            }
-            $data['logo_path'] = 'storage/'.$request->file('logo')->store('branding', 'public');
-        }
-        unset($data['logo']);
         foreach ($data as $key => $value) {
             CompanySetting::updateOrCreate(['key' => $key], ['value' => $value]);
         }
