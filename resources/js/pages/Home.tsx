@@ -1,341 +1,789 @@
 import { Link } from '@inertiajs/react';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
     ArrowDown,
     ArrowRight,
-    ArrowUpRight,
-    CalendarClock,
     CalendarDays,
     Check,
-    ClipboardCheck,
-    Container,
-    Gauge,
-    MapPin,
-    QrCode,
-    ShieldCheck,
+    CheckCircle2,
+    Clock3,
+    CreditCard,
+    Layers3,
     Truck,
+    Container,
     Warehouse,
+    Workflow,
 } from 'lucide-react';
-import { useEffect } from 'react';
-import { useReducedMotion } from 'motion/react';
 import PublicLayout from '@/components/layout/PublicLayout';
 import SectionLabel from '@/components/shared/SectionLabel';
 import Seo from '@/components/shared/Seo';
 import type { Company } from '@/types/apx';
 
-const benefits = [
-    {
-        number: '01',
-        icon: CalendarClock,
-        title: 'Plan the arrival before the truck rolls',
-        body: 'Choose a yard and an available time window in advance. A confirmed schedule gives dispatchers, drivers, and the yard team a shared plan for the move.',
-        tag: 'ADVANCE SCHEDULING',
-    },
-    {
-        number: '02',
-        icon: Gauge,
-        title: 'Keep arrivals moving in a better rhythm',
-        body: 'Automated queueing helps organize arrivals around booked slots, easing the pressure that builds when too many trucks reach the gate together.',
-        tag: 'AUTOMATED QUEUEING',
-    },
-    {
-        number: '03',
-        icon: ClipboardCheck,
-        title: 'Give every move a clearer record',
-        body: 'Booking details and status updates create a useful operational trail, so teams can check the plan and follow the container through the process.',
-        tag: 'OPERATIONAL VISIBILITY',
-    },
-];
+// Keep the home page photography in one place so supplied APX assets can be
+// swapped in without changing the section components.
+const landingAssets = {
+    hero: '/images/home/hero-yard.webp',
+    about: '/images/home/about-yard.webp',
+    aboutDetail: '/images/about/company-story-yard.webp',
+    returns: '/images/services/yard-lanes.webp',
+    withdrawals: '/images/services/container-handling.webp',
+    safekeeping: '/images/services/yard-operations.webp',
+    worker: '/images/contact/contact-yard.webp',
+    platform: '/images/home/booking-ui.png',
+    operations: '/images/home/operations-sunset.webp',
+};
 
-const yardServices = [
+const services = [
     {
-        title: 'Empty container returns',
-        description: 'Reserve an arrival window and coordinate the return at the selected yard.',
-        image: '/images/services/yard-operations.webp',
+        title: 'Empty Container Returns',
+        text: 'Reserve an arrival window and coordinate the return at the selected yard.',
+        image: landingAssets.returns,
         icon: Container,
     },
     {
-        title: 'Empty container withdrawals',
-        description: 'Plan container collection and truck activity with the yard team.',
-        image: '/images/services/container-handling.webp',
+        title: 'Empty Container Withdrawals',
+        text: 'Plan container collection and truck activity with the yard team.',
+        image: landingAssets.withdrawals,
         icon: Truck,
     },
     {
-        title: 'Container safekeeping',
-        description: 'Coordinate yard storage as part of the container’s movement plan.',
-        image: '/images/services/yard-lanes.webp',
+        title: 'Container Safekeeping',
+        text: 'Coordinate yard storage as part of your container movement plan.',
+        image: landingAssets.safekeeping,
         icon: Warehouse,
     },
 ];
 
-const features = [
+const steps = [
     {
-        number: '01',
+        title: 'Reserve Your Booking',
+        text: 'Select your container yard, transaction type, date, and available timeslot.',
         icon: CalendarDays,
-        title: 'Schedule by yard and time',
-        body: 'Organize container movements around a selected yard and available schedule. Each booking starts with the details operations need to prepare.',
-        detail: 'YARD + SLOT + MOVE',
     },
     {
-        number: '02',
-        icon: Gauge,
-        title: 'Automated queue coordination',
-        body: 'Bring booked arrivals into a more orderly queue flow. Scheduling helps spread truck activity and supports smoother gate and yard coordination.',
-        detail: 'ARRIVAL FLOW',
+        title: 'Pay Online',
+        text: 'Complete the required payment through the online system.',
+        icon: CreditCard,
     },
     {
-        number: '03',
-        icon: QrCode,
-        title: 'Digital booking presentation',
-        body: 'Present booking information digitally at the yard, with a scannable reference that helps teams identify the planned transaction faster.',
-        detail: 'BOOKING REFERENCE',
+        title: 'Get Queued',
+        text: 'Your queue assignment follows the reserved booking timeslot.',
+        icon: Layers3,
     },
     {
-        number: '04',
-        icon: ClipboardCheck,
-        title: 'Systemized yard operations',
-        body: 'Connect the booking to the work that follows: verify the move, coordinate the truck, record the transaction, and keep its status visible to the right people.',
-        detail: 'ONE CONNECTED PROCESS',
+        title: 'Go to Yard on Schedule',
+        text: 'Arrive at the selected yard according to your booking and yard instructions.',
+        icon: Truck,
     },
     {
-        number: '05',
-        icon: MapPin,
-        title: 'A traceable movement record',
-        body: 'Keep key booking and movement details together to support follow-up, status checks, and clearer handoffs between logistics partners and yard teams.',
-        detail: 'STATUS + HISTORY',
-    },
-    {
-        number: '06',
-        icon: ShieldCheck,
-        title: 'Support for safekeeping',
-        body: 'Coordinate container safekeeping alongside yard movements, giving storage requirements a place in the same organized operations conversation.',
-        detail: 'YARD STORAGE',
+        title: 'Complete Transaction',
+        text: 'Complete your container transaction and retain its digital record.',
+        icon: CheckCircle2,
     },
 ];
 
-const steps = [
-    ['01', 'Select the move', 'Choose a container yard and the operation you need.'],
-    ['02', 'Reserve a schedule', 'Review available time windows and plan the truck arrival.'],
-    ['03', 'Present the booking', 'Bring the booking reference to the yard for verification.'],
-    ['04', 'Complete the yard activity', 'The team records and coordinates the container movement.'],
+const benefits = [
+    [
+        'Time-Saving',
+        'Plan ahead and help reduce avoidable waiting around the yard.',
+    ],
+    [
+        'Automated Queueing',
+        'Keep truck arrivals organized around reserved timeslots.',
+    ],
+    ['Online Payments', 'Complete transaction payments conveniently online.'],
+    [
+        'Digitalized Records',
+        'Keep booking and transaction information organized.',
+    ],
+    [
+        'Operational Efficiency',
+        'Reduce manual coordination between each handoff.',
+    ],
+    [
+        'Smoother Transactions',
+        'Connect booking, payment, queueing, and yard activity.',
+    ],
 ];
+
+const features = [
+    [
+        'Online Scheduling',
+        'Book by yard, transaction type, date, and available time slot.',
+        CalendarDays,
+    ],
+    [
+        'Automated Queueing',
+        'Keep truck arrivals organized around reserved booking times.',
+        Layers3,
+    ],
+    [
+        'Online Payments',
+        'Manage required transaction payments through the system.',
+        CreditCard,
+    ],
+    [
+        'Digitalized Records',
+        'Access booking and transaction information in one place.',
+        Check,
+    ],
+    [
+        'Operational Visibility',
+        'Follow the status of a planned yard transaction.',
+        Clock3,
+    ],
+    [
+        'Systemized Operations',
+        'Coordinate the move from booking through completion.',
+        Workflow,
+    ],
+] as const;
 
 export default function Home({ company }: { company: Company }) {
-    const reduceMotion = useReducedMotion();
+    const pageRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-            elements.forEach((element) => element.classList.add('is-visible'));
+        const root = pageRef.current;
+        if (!root) return;
+        const reduceMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+        ).matches;
+        if (reduceMotion) {
+            root.querySelector<HTMLVideoElement>('.apx-hero-video')?.pause();
             return;
         }
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
+        gsap.registerPlugin(ScrollTrigger);
+        const context = gsap.context(() => {
+            gsap.fromTo(
+                '[data-hero-reveal]',
+                { y: 22, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.68,
+                    stagger: 0.11,
+                    ease: 'power3.out',
+                    delay: 0.12,
+                },
+            );
+
+            gsap.to('.apx-hero-diagonal', {
+                yPercent: 12,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 0.7,
+                },
+            });
+            gsap.to('.apx-hero-copy', {
+                y: 54,
+                opacity: 0.38,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 0.7,
+                },
+            });
+            gsap.to('.apx-scroll-cue', {
+                autoAlpha: 0,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: 'top top',
+                    end: '+=180',
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                },
+            });
+
+            root.querySelectorAll<HTMLElement>('[data-reveal]').forEach(
+                (element) => {
+                    gsap.fromTo(
+                        element,
+                        { y: 26, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.68,
+                            ease: 'power3.out',
+                            immediateRender: false,
+                            scrollTrigger: {
+                                trigger: element,
+                                start: 'top 88%',
+                                toggleActions: 'play none none reverse',
+                            },
+                        },
+                    );
+                },
+            );
+
+            gsap.fromTo(
+                '.apx-about-photo',
+                { clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)' },
+                {
+                    clipPath: 'polygon(0 0, 100% 0, 84% 100%, 0 100%)',
+                    ease: 'none',
+                    immediateRender: false,
+                    scrollTrigger: {
+                        trigger: '#about',
+                        start: 'top 78%',
+                        end: 'center 46%',
+                        scrub: 0.6,
+                    },
+                },
+            );
+            gsap.fromTo(
+                '.apx-about-geometry',
+                { xPercent: -28 },
+                {
+                    xPercent: 0,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#about',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.8,
+                    },
+                },
+            );
+
+            gsap.fromTo(
+                '.apx-service-card',
+                { x: 36, opacity: 0 },
+                {
+                    x: 0,
+                    opacity: 1,
+                    duration: 0.62,
+                    stagger: 0.12,
+                    ease: 'power3.out',
+                    immediateRender: false,
+                    scrollTrigger: {
+                        trigger: '#services',
+                        start: 'top 76%',
+                        toggleActions: 'play none none reverse',
+                    },
+                },
+            );
+            root.querySelectorAll<HTMLElement>(
+                '.apx-service-card > img',
+            ).forEach((image, index) => {
+                gsap.to(image, {
+                    yPercent: 4 + index * 2,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: image.parentElement,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.6,
+                    },
                 });
-            },
-            { threshold: 0.16, rootMargin: '0px 0px -36px 0px' },
-        );
-        elements.forEach((element) => observer.observe(element));
-        return () => observer.disconnect();
-    }, [reduceMotion]);
+            });
+
+            const verticalProcess =
+                window.matchMedia('(max-width: 760px)').matches;
+            gsap.fromTo(
+                '.apx-process-line-fill',
+                verticalProcess ? { scaleY: 0 } : { scaleX: 0 },
+                {
+                    ...(verticalProcess ? { scaleY: 1 } : { scaleX: 1 }),
+                    ease: 'none',
+                    transformOrigin: verticalProcess
+                        ? 'top center'
+                        : 'left center',
+                    scrollTrigger: {
+                        trigger: '#how-it-works',
+                        start: 'top 62%',
+                        end: 'bottom 52%',
+                        scrub: 0.45,
+                    },
+                },
+            );
+            const processIsMobile =
+                window.matchMedia('(max-width: 760px)').matches;
+            root.querySelectorAll<HTMLElement>('.apx-step').forEach(
+                (step, index) => {
+                    gsap.fromTo(
+                        step,
+                        { y: 15, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.48,
+                            ease: 'power2.out',
+                            immediateRender: false,
+                            scrollTrigger: {
+                                trigger: processIsMobile
+                                    ? step
+                                    : '#how-it-works',
+                                start: processIsMobile
+                                    ? 'top 85%'
+                                    : `top ${78 - index * 7}%`,
+                                toggleActions: 'play none none reverse',
+                            },
+                        },
+                    );
+                    ScrollTrigger.create({
+                        trigger: processIsMobile ? step : '#how-it-works',
+                        start: processIsMobile
+                            ? 'top 64%'
+                            : `top ${72 - index * 7}%`,
+                        end: processIsMobile ? 'bottom 42%' : undefined,
+                        onToggle: (self) =>
+                            step.classList.toggle('is-active', self.isActive),
+                    });
+                },
+            );
+
+            gsap.fromTo(
+                '.apx-benefit-photo',
+                { clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)' },
+                {
+                    clipPath: 'polygon(0 0, 100% 0, 83% 100%, 0 100%)',
+                    ease: 'none',
+                    immediateRender: false,
+                    scrollTrigger: {
+                        trigger: '#benefits',
+                        start: 'top 80%',
+                        end: 'center 50%',
+                        scrub: 0.55,
+                    },
+                },
+            );
+            gsap.fromTo(
+                '.apx-benefit-row',
+                { x: 22, opacity: 0 },
+                {
+                    x: 0,
+                    opacity: 1,
+                    duration: 0.55,
+                    stagger: 0.09,
+                    ease: 'power2.out',
+                    immediateRender: false,
+                    scrollTrigger: {
+                        trigger: '#benefits',
+                        start: 'top 72%',
+                        toggleActions: 'play none none reverse',
+                    },
+                },
+            );
+            root.querySelectorAll<HTMLElement>('.apx-benefit-row').forEach(
+                (row) => {
+                    ScrollTrigger.create({
+                        trigger: row,
+                        start: 'top 68%',
+                        end: 'bottom 38%',
+                        onToggle: (self) =>
+                            row.classList.toggle('is-active', self.isActive),
+                    });
+                },
+            );
+
+            gsap.fromTo(
+                '.apx-device-photo',
+                { x: 64, y: 24, opacity: 0 },
+                {
+                    x: 0,
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.85,
+                    ease: 'power3.out',
+                    immediateRender: false,
+                    scrollTrigger: {
+                        trigger: '#features',
+                        start: 'top 70%',
+                        toggleActions: 'play none none reverse',
+                    },
+                },
+            );
+            root.querySelectorAll<HTMLElement>('.apx-feature-row').forEach(
+                (feature) => {
+                    ScrollTrigger.create({
+                        trigger: feature,
+                        start: 'top 70%',
+                        end: 'bottom 38%',
+                        onToggle: (self) =>
+                            feature.classList.toggle(
+                                'is-active',
+                                self.isActive,
+                            ),
+                    });
+                },
+            );
+
+            gsap.to('.apx-operations-photo', {
+                yPercent: 10,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#operations',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 0.75,
+                },
+            });
+            gsap.fromTo(
+                '.apx-cta-shape',
+                { xPercent: 34, opacity: 0.25 },
+                {
+                    xPercent: 0,
+                    opacity: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#final-cta',
+                        start: 'top bottom',
+                        end: 'center center',
+                        scrub: 0.55,
+                    },
+                },
+            );
+            const footer = document.querySelector<HTMLElement>(
+                '.site-footer#contact',
+            );
+            if (footer) {
+                gsap.fromTo(
+                    footer,
+                    { y: 14, opacity: 0.88 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.55,
+                        ease: 'power2.out',
+                        immediateRender: false,
+                        scrollTrigger: {
+                            trigger: footer,
+                            start: 'top 92%',
+                            toggleActions: 'play none none reverse',
+                        },
+                    },
+                );
+            }
+        }, root);
+
+        return () => context.revert();
+    }, []);
 
     return (
         <PublicLayout active="home" company={company}>
             <Seo
-                title="APX Logistics | Book the Move. Shape the Flow."
-                description="Schedule container returns, withdrawals, and safekeeping with coordinated yard operations, automated queueing, and digital booking visibility from APX Systems Logistics."
+                title="APX Logistics | Book Smarter. Move Faster."
+                description={`Experience a smarter way to manage container yard transactions. Reserve your schedule, pay online, and get automatically queued\u2014all in one seamless digital process designed to save time and keep your business moving.`}
             />
-            <section className="home-hero booking-hero">
-                <div className="hero-fallback" aria-hidden="true" />
-                <div className="home-hero-shade" aria-hidden="true" />
-                <div className="home-hero-content container">
-                    <SectionLabel light>
-                        CONTAINER YARD BOOKING &amp; OPERATIONS
-                    </SectionLabel>
-                    <h1>
-                        Book the move.
-                        <br />
-                        Shape the flow.
-                    </h1>
-                    <p className="hero-subhead">
-                        A clearer schedule for every container.
-                    </p>
-                    <p className="hero-description">
-                        Plan empty container returns and withdrawals, coordinate
-                        truck arrivals, and arrange safekeeping through a more
-                        organized yard process.
-                    </p>
-                    <div className="hero-actions">
-                        <Link href="/login" className="button button-primary">
-                            <CalendarDays size={17} /> Book Now
-                        </Link>
-                        <a href="#about" className="button button-outline-light">
-                            Explore the process <ArrowDown size={16} />
-                        </a>
-                    </div>
-                </div>
-                <div className="hero-scroll-cue" aria-hidden="true">
-                    SCROLL TO EXPLORE <span />
-                </div>
-            </section>
-
-            <div className="capabilities booking-capabilities">
-                <div className="capabilities-inner container">
-                    {[
-                        ['Empty Returns', Container],
-                        ['Container Withdrawal', Truck],
-                        ['Automated Queueing', Gauge],
-                        ['Safekeeping', Warehouse],
-                    ].map(([label, Icon]) => (
-                        <div className="capability" key={label as string}>
-                            <Icon size={29} strokeWidth={1.8} aria-hidden="true" />
-                            <strong>{label as string}</strong>
+            <div className="apx-landing" ref={pageRef}>
+                <section
+                    className="apx-hero"
+                    id="home"
+                    aria-labelledby="hero-title"
+                >
+                    <div
+                        className="hero-static-image"
+                        style={{
+                            backgroundImage: `url('${landingAssets.hero}')`,
+                        }}
+                        aria-hidden="true"
+                    />
+                    <video
+                        className="apx-hero-video"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        poster={landingAssets.hero}
+                        aria-hidden="true"
+                        tabIndex={-1}
+                    >
+                        <source src="/images/home/apx.mp4" type="video/mp4" />
+                    </video>
+                    <div className="apx-hero-wash" aria-hidden="true" />
+                    <div className="apx-hero-diagonal" aria-hidden="true" />
+                    <div className="apx-hero-copy container">
+                        <SectionLabel light>
+                            CONTAINER YARD BOOKING &amp; OPERATIONS
+                        </SectionLabel>
+                        <h1 id="hero-title" data-hero-reveal>
+                            <em>Book Smarter.</em>
+                            <span>Move Faster.</span>
+                        </h1>
+                        <p data-hero-reveal>
+                            Experience a smarter way to manage container yard
+                            transactions. Reserve your schedule, pay online, and
+                            get automatically queued&mdash;all in one seamless
+                            digital process designed to save time and keep your
+                            business moving.
+                        </p>
+                        <div className="apx-hero-actions" data-hero-reveal>
+                            <Link
+                                href="/login"
+                                className="button button-primary"
+                            >
+                                <CalendarDays size={17} />
+                                Book Now
+                                <ArrowRight size={16} />
+                            </Link>
+                            <a
+                                href="#how-it-works"
+                                className="button button-outline-light"
+                            >
+                                How It Works
+                                <ArrowDown size={16} />
+                            </a>
                         </div>
-                    ))}
-                </div>
-            </div>
+                    </div>
+                    <div className="apx-hero-bottom">
+                        <a className="apx-scroll-cue" href="#about">
+                            <span className="apx-scroll-cue-icon">
+                                <ArrowDown size={16} aria-hidden="true" />
+                            </span>
+                            <span>Scroll to explore</span>
+                        </a>
+                        <ol
+                            className="apx-hero-journey"
+                            aria-label="APX yard services"
+                        >
+                            {[
+                                {
+                                    icon: Container,
+                                    title: 'Container Returns',
+                                    detail: 'Reserve your return timeslot',
+                                },
+                                {
+                                    icon: Truck,
+                                    title: 'Container Withdrawals',
+                                    detail: 'Plan your pickup online',
+                                },
+                                {
+                                    icon: Warehouse,
+                                    title: 'Yard Safekeeping',
+                                    detail: 'Coordinate secure yard storage',
+                                },
+                            ].map(({ icon: Icon, title, detail }) => (
+                                <li
+                                    className="apx-hero-journey-step"
+                                    key={title}
+                                    data-hero-reveal
+                                >
+                                    <Icon size={19} aria-hidden="true" />
+                                    <span>
+                                        <strong>{title}</strong>
+                                        <small>{detail}</small>
+                                    </span>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </section>
 
-            <section className="section booking-about" id="about">
-                <div className="editorial-split container">
-                    <div className="editorial-image angular-image about-booking-image" data-reveal="left">
+                <section
+                    className="apx-about"
+                    id="about"
+                    aria-labelledby="about-title"
+                >
+                    <div className="apx-about-art" aria-hidden="true">
+                        <div className="apx-about-photo">
+                            <img
+                                src={landingAssets.about}
+                                alt=""
+                                loading="lazy"
+                                width="970"
+                                height="406"
+                            />
+                        </div>
                         <img
-                            src="/images/home/about-yard.webp"
-                            alt="Organized container yard lanes prepared for truck and container movements"
+                            className="apx-about-detail"
+                            src={landingAssets.aboutDetail}
+                            alt=""
                             loading="lazy"
                             width="970"
                             height="406"
                         />
-                        <div className="image-coordinate" aria-hidden="true">
-                            <span>YARD OPERATIONS</span>
-                            <i />
-                            <span>BUILT AROUND THE BOOKING</span>
-                        </div>
-                        <span aria-hidden="true" />
+                        <span className="apx-about-geometry" />
                     </div>
-                    <div className="editorial-copy" data-reveal="right">
-                        <SectionLabel>01 / THE BOOKING-LED YARD</SectionLabel>
-                        <h2>One schedule. A more connected yard move.</h2>
-                        <p>
-                            A container move involves more than a truck arriving at a
-                            gate. It takes a workable time, clear movement details,
-                            and coordination between the people preparing and
-                            receiving the container.
+                    <div className="apx-about-copy">
+                        <SectionLabel>ABOUT APX</SectionLabel>
+                        <h2 id="about-title" data-reveal>
+                            Transforming Yard Transactions into a Connected,
+                            Digital Experience.
+                        </h2>
+                        <p data-reveal>
+                            APX Systems Logistics brings together booking,
+                            payment, queueing, and yard operations in one
+                            streamlined process—helping you move containers with
+                            more speed, control, and confidence.
                         </p>
-                        <p>
-                            APX brings those steps into a booking-led process for
-                            returning empty containers, withdrawing empties, and
-                            coordinating safekeeping within container yards.
-                        </p>
-                        <div className="about-service-list">
+                        <ul className="apx-proof-list" data-reveal>
                             {[
-                                'Return empty containers',
-                                'Withdraw empty containers',
-                                'Arrange container safekeeping',
+                                'Organized yard transactions',
+        'Digital and convenient processes',
+                                'Built for efficiency and reliability',
                             ].map((item) => (
-                                <div key={item}>
-                                    <Check size={16} aria-hidden="true" /> {item}
-                                </div>
+                                <li key={item}>
+                                    <CheckCircle2 size={17} />
+                                    {item}
+                                </li>
                             ))}
+                        </ul>
+                    </div>
+                </section>
+
+                <section
+                    className="apx-services"
+                    id="services"
+                    aria-labelledby="services-title"
+                >
+                    <div className="apx-services-inner container">
+                        <div className="apx-services-intro" data-reveal>
+                            <SectionLabel>OUR SERVICES</SectionLabel>
+                            <h2 id="services-title">
+                                Every Container Move Starts Here.
+                            </h2>
+                            <p>
+                                Book the yard activity you need, then coordinate
+                                arrivals and handling through a clearer
+                                operating process.
+                            </p>
+                        </div>
+                        <div className="apx-service-grid">
+                            {services.map(
+                                ({ title, text, image, icon: Icon }) => (
+                                    <Link
+                                        href="/login"
+                                        className="apx-service-card"
+                                        key={title}
+                                    >
+                                        <img
+                                            src={image}
+                                            alt=""
+                                            loading="lazy"
+                                            width="700"
+                                            height="430"
+                                        />
+                                        <span className="apx-service-shade" />
+                                        <span className="apx-service-title">
+                                            <Icon size={27} />
+                                            <strong>{title}</strong>
+                                            <ArrowRight size={17} />
+                                        </span>
+                                        <span className="apx-service-description">
+                                            {text}
+                                        </span>
+                                    </Link>
+                                ),
+                            )}
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section className="flow-strip" aria-label="Booking process overview">
-                <div className="container flow-strip-inner" data-reveal="up">
-                    <span className="flow-strip-label">A MOVE, MADE CLEARER</span>
-                    <div><b>BOOK</b><i /></div>
-                    <div><b>QUEUE</b><i /></div>
-                    <div><b>VERIFY</b><i /></div>
-                    <div><b>MOVE</b></div>
-                    <p>One connected path from planned arrival to yard activity.</p>
-                </div>
-            </section>
-
-            <section className="section yard-services-section">
-                <div className="container">
-                    <div className="section-heading-row" data-reveal="up">
-                        <div>
-                            <SectionLabel>YARD SERVICES / THE MOVES WE COORDINATE</SectionLabel>
-                            <h2>One yard partner for the container’s next step.</h2>
-                        </div>
-                        <p className="section-heading-note">
-                            Book the yard activity you need, then coordinate
-                            arrivals and handling through a clearer operating
-                            process.
-                        </p>
-                    </div>
-                    <div className="yard-service-grid">
-                        {yardServices.map(({ title, description, image, icon: Icon }, index) => (
-                            <article className="yard-service-card" key={title} data-reveal="up" data-reveal-delay={index + 1}>
-                                <img src={image} alt="" loading="lazy" />
-                                <div className="yard-service-shade" aria-hidden="true" />
-                                <div className="yard-service-copy">
-                                    <span className="yard-service-icon"><Icon size={23} strokeWidth={1.7} aria-hidden="true" /></span>
-                                    <h3>{title}</h3>
-                                    <p>{description}</p>
-                                </div>
-                                <span className="yard-service-index">0{index + 1} / APX YARD OPERATIONS</span>
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section className="section benefit-section" id="benefits">
-                <div className="container">
-                    <div className="section-heading-row benefit-heading" data-reveal="up">
-                        <div>
-                            <SectionLabel>02 / WHY SCHEDULE AHEAD</SectionLabel>
-                            <h2>Better timing changes the pace of the yard.</h2>
-                        </div>
-                        <p className="section-heading-note">
-                            A shared schedule helps logistics partners prepare,
-                            helps the yard anticipate demand, and gives truck
-                            arrivals a more deliberate rhythm.
-                        </p>
-                    </div>
-                    <div className="benefit-grid">
-                        {benefits.map(({ number, icon: Icon, title, body, tag }, index) => (
-                            <article
-                                className="benefit-card"
-                                key={number}
-                                data-reveal="up"
-                                data-reveal-delay={index + 1}
-                            >
-                                <div className="benefit-card-top">
-                                    <span>{number}</span>
-                                    <Icon size={25} strokeWidth={1.65} aria-hidden="true" />
-                                </div>
-                                <span className="benefit-tag">{tag}</span>
-                                <h3>{title}</h3>
-                                <p>{body}</p>
-                                <div className="benefit-rule" aria-hidden="true" />
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section className="workflow-section booking-process">
-                <div className="workflow-layout container">
-                    <div className="workflow-heading" data-reveal="left">
-                        <SectionLabel>THE BOOKING JOURNEY</SectionLabel>
-                        <h2>From a planned slot to a completed move.</h2>
+                <section
+                    className="apx-process"
+                    id="how-it-works"
+                    aria-labelledby="process-title"
+                >
+                    <div className="apx-process-intro">
+                        <SectionLabel light>HOW IT WORKS</SectionLabel>
+                        <h2 id="process-title">
+                            From Booking to Yard Completion.
+                        </h2>
                         <p>
-                            Booking captures the plan up front, then gives each
-                            next step a clear place in the yard workflow.
+                            A simple, connected flow that keeps your container
+                            transactions organized and on schedule.
                         </p>
                     </div>
-                    <div className="booking-timeline">
-                        {steps.map(([number, title, text], index) => (
-                            <article className="timeline-step" key={number} data-reveal="up" data-reveal-delay={index + 1}>
-                                <div className="timeline-marker"><span>{number}</span></div>
+                    <div className="apx-process-track">
+                        <div className="apx-process-line">
+                            <span className="apx-process-line-fill" />
+                        </div>
+                        {steps.map(({ title, text, icon: Icon }, index) => (
+                            <article className="apx-step" key={title}>
+                                <span className="apx-step-icon">
+                                    <Icon size={27} strokeWidth={1.8} />
+                                </span>
+                                <span className="apx-step-number">
+                                    0{index + 1}
+                                </span>
+                                <h3>{title}</h3>
+                                <p>{text}</p>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                <section
+                    className="apx-benefits"
+                    id="benefits"
+                    aria-labelledby="benefits-title"
+                >
+                    <div className="apx-benefit-photo">
+                        <img
+                            src={landingAssets.worker}
+                            alt="APX yard team member coordinating a container move"
+                            loading="lazy"
+                            width="700"
+                            height="430"
+                        />
+                    </div>
+                    <div className="apx-benefit-heading">
+                        <SectionLabel>WHY SCHEDULE AHEAD</SectionLabel>
+                        <h2 id="benefits-title" data-reveal>
+                            Better Timing Keeps Business Moving.
+                        </h2>
+                        <p data-reveal>
+                            A shared schedule helps reduce waiting, improve
+                            coordination, and give you a smoother, more reliable
+                            yard experience.
+                        </p>
+                    </div>
+                    <div className="apx-benefit-list">
+                        {benefits.map(([title, text], index) => (
+                            <article className="apx-benefit-row" key={title}>
+                                <span>0{index + 1}</span>
+                                <div>
+                                    <h3>{title}</h3>
+                                    <p>{text}</p>
+                                </div>
+                                <ArrowRight size={17} />
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                <section
+                    className="apx-features"
+                    id="features"
+                    aria-labelledby="features-title"
+                >
+                    <div className="apx-feature-intro">
+                        <SectionLabel>THE OPERATIONAL TOOLKIT</SectionLabel>
+                        <h2 id="features-title" data-reveal>
+                            Connected Tools for Real Yard Work.
+                        </h2>
+                        <p data-reveal>
+                            Everything you need to book, pay, queue, track, and
+                            complete yard transactions—all in one organized
+                            system.
+                        </p>
+                        <a href="#operations" className="apx-text-link">
+                            Explore the workflow <ArrowRight size={16} />
+                        </a>
+                    </div>
+                    <div className="apx-device-photo">
+                        <img
+                            src={landingAssets.platform}
+                            alt="Screenshot of the APX booking form and scheduling workflow"
+                            loading="lazy"
+                            width="1440"
+                            height="2700"
+                        />
+                    </div>
+                    <div className="apx-feature-panel">
+                        {features.map(([title, text, Icon]) => (
+                            <article className="apx-feature-row" key={title}>
+                                <Icon size={21} />
                                 <div>
                                     <h3>{title}</h3>
                                     <p>{text}</p>
@@ -343,136 +791,87 @@ export default function Home({ company }: { company: Company }) {
                             </article>
                         ))}
                     </div>
-                    <div className="workflow-action process-action" data-reveal="right">
-                        <div className="process-note">
-                            <CalendarClock size={24} aria-hidden="true" />
-                            <span>PLAN BEFORE<br />ARRIVAL</span>
+                </section>
+
+                <section
+                    className="apx-operations"
+                    id="operations"
+                    aria-labelledby="operations-title"
+                >
+                    <div
+                        className="apx-operations-photo"
+                        style={{
+                            backgroundImage: `url('${landingAssets.operations}')`,
+                        }}
+                        aria-hidden="true"
+                    />
+                    <div className="apx-operations-shade" aria-hidden="true" />
+                    <div className="apx-operations-copy container">
+                        <div data-reveal>
+                            <SectionLabel light>
+                                OPERATIONS, CONNECTED
+                            </SectionLabel>
+                            <h2 id="operations-title">
+                                One Connected Journey.
+                                <br />
+                                <em>From Booking to Completion.</em>
+                            </h2>
+                            <p>
+                                Booking, payment, queueing, and yard operations
+                                work together to give you a clearer, faster, and
+                                more reliable container transaction.
+                            </p>
                         </div>
-                        <Link href="/login" className="button button-primary">
-                            <CalendarDays size={17} /> Book Now
-                        </Link>
+                        <div className="apx-signals">
+                            {[
+                                { icon: CalendarDays, label: 'Book Online' },
+                                { icon: CreditCard, label: 'Pay Online' },
+                                { icon: Truck, label: 'Move on Schedule' },
+                            ].map(({ icon: Icon, label }) => (
+                                <div key={label}>
+                                    <Icon size={27} />
+                                    <strong>{label}</strong>
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section
-                className="operations-showcase feature-showcase"
-                style={{
-                    backgroundImage:
-                        'linear-gradient(90deg,rgba(7,31,58,.96) 0%,rgba(7,31,58,.82) 46%,rgba(7,31,58,.12) 100%),url("/images/services/services-hero.webp")',
-                }}
-            >
-                <div className="operations-content container" data-reveal="left">
-                    <SectionLabel light>OPERATIONS, CONNECTED</SectionLabel>
-                    <h2>Less guesswork at the gate. More clarity across the move.</h2>
-                    <p>
-                        Booking information, queue coordination, and yard
-                        activity work together to give every participant a
-                        clearer view of what is expected next.
-                    </p>
-                    <div className="showcase-signals">
-                        <span><i /> SCHEDULED ARRIVAL</span>
-                        <span><i /> VERIFIED BOOKING</span>
-                        <span><i /> RECORDED MOVEMENT</span>
-                    </div>
-                </div>
-                <div className="showcase-index" aria-hidden="true">APX / YARD FLOW / 01</div>
-            </section>
-
-            <section className="section features-section" id="features">
-                <div className="container">
-                    <div className="section-heading-row features-heading" data-reveal="up">
+                <section
+                    className="apx-cta"
+                    id="final-cta"
+                    aria-labelledby="cta-title"
+                >
+                    <div className="apx-cta-shape" aria-hidden="true" />
+                    <div className="apx-cta-inner container">
                         <div>
-                            <SectionLabel>03 / THE OPERATIONAL TOOLKIT</SectionLabel>
-                            <h2>Connected tools for real yard work.</h2>
+                            <SectionLabel>
+                                MAKE THE NEXT MOVE COUNT
+                            </SectionLabel>
+                            <h2 id="cta-title" data-reveal>
+                                Start with a Schedule
+                                <br />
+                                That Works.
+                            </h2>
                         </div>
-                        <p className="section-heading-note">
-                            Practical features support the whole movement—from
-                            booking a slot to managing queue flow, verification,
-                            visibility, and container care.
+                        <span className="apx-cta-rule" aria-hidden="true" />
+                        <p data-reveal>
+                            Plan your container yard activity with APX Systems
+                            Logistics and experience a more organized,
+                            efficient, and convenient process.
                         </p>
-                    </div>
-                    <div className="feature-grid">
-                        {features.map(({ number, icon: Icon, title, body, detail }, index) => (
-                            <article
-                                className="platform-feature"
-                                key={number}
-                                data-reveal="up"
-                                data-reveal-delay={(index % 3) + 1}
-                            >
-                                <div className="platform-feature-head">
-                                    <div className="platform-feature-icon"><Icon size={23} strokeWidth={1.7} aria-hidden="true" /></div>
-                                    <span>{number}</span>
-                                </div>
-                                <h3>{title}</h3>
-                                <p>{body}</p>
-                                <div className="platform-feature-foot">
-                                    <span>{detail}</span><ArrowUpRight size={16} aria-hidden="true" />
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section className="section operations-principles">
-                <div className="approach-layout container">
-                    <div className="approach-lead" data-reveal="left">
-                        <SectionLabel>THE APX OPERATING PRINCIPLE</SectionLabel>
-                        <h2>Order is built into every handoff.</h2>
-                        <p>
-                            The booking is the starting point. Clear information
-                            and a systemized process help each team act on the
-                            same plan as the container moves through the yard.
-                        </p>
-                        <img
-                            src="/images/home/approach-containers.webp"
-                            alt="Container stacks arranged in an orderly yard"
-                            loading="lazy"
-                            width="390"
-                            height="280"
-                        />
-                    </div>
-                    <div className="approach-rows">
-                        {[
-                            ['01', 'One plan to work from', 'Booking details give the driver and yard team a consistent reference.'],
-                            ['02', 'A queue with context', 'Scheduled arrivals help operations prepare around expected demand.'],
-                            ['03', 'A record that follows through', 'Status and transaction details support better follow-up and handoffs.'],
-                            ['04', 'Care beyond the gate', 'Return, withdrawal, and safekeeping needs fit within the yard service picture.'],
-                        ].map(([number, title, text], index) => (
-                            <div className="approach-row" key={number} data-reveal="right" data-reveal-delay={index + 1}>
-                                <span>{number}</span><h3>{title}</h3><p>{text}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section
-                className="final-cta booking-final-cta"
-                style={{
-                    backgroundImage:
-                        'linear-gradient(90deg,#064aaf 0%,rgba(5,65,151,.97) 54%,rgba(9,43,83,.48) 100%),url("/images/booking/booking-support.webp")',
-                }}
-            >
-                <div className="final-cta-inner container" data-reveal="up">
-                    <div>
-                        <SectionLabel light>MAKE THE NEXT MOVE COUNT</SectionLabel>
-                        <h2>Start with a schedule that works.</h2>
-                    </div>
-                    <p>
-                        Plan your container yard activity with APX Systems
-                        Logistics and give your operation a clearer starting
-                        point.
-                    </p>
-                    <div className="final-cta-actions">
-                        <Link href="/login" className="button button-white">
-                            <CalendarDays size={17} /> Book Now <ArrowRight size={16} />
+                        <Link
+                            href="/login"
+                            className="button button-primary"
+                            data-reveal
+                        >
+                            <CalendarDays size={17} />
+                            Book Now
+                            <ArrowRight size={17} />
                         </Link>
                     </div>
-                    <Container className="cta-geometry" aria-hidden="true" />
-                </div>
-            </section>
+                </section>
+            </div>
         </PublicLayout>
     );
 }
