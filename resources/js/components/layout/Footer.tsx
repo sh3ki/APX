@@ -4,8 +4,8 @@ import type { Company } from '@/types/apx';
 
 export default function Footer({ company = {} }: { company?: Company }) {
     return (
-        <footer className="site-footer">
-            <div className="footer-main container landing-footer-main">
+        <footer className="site-footer" id="contact">
+            <div className="footer-main landing-footer-main container">
                 <div className="footer-brand">
                     <Link
                         href="/"
@@ -13,19 +13,29 @@ export default function Footer({ company = {} }: { company?: Company }) {
                         aria-label="APX Systems Logistics home"
                     >
                         <img
-                            src={`/${(company.logo_path || 'images/branding/apx-logo.webp').replace(/^\//, '')}`}
+                            src="/images/branding/apx%20logo.png"
                             alt="APX Systems Logistics"
                             width="139"
                             height="61"
                         />
                     </Link>
-                    <p>Container yard scheduling, movement, and safekeeping—coordinated with purpose.</p>
+                    <p>
+                        Container yard scheduling, movement, and
+                        safekeeping—coordinated with purpose.
+                    </p>
                 </div>
-                <nav className="footer-column landing-footer-nav" aria-label="Page sections">
+                <nav
+                    className="footer-column landing-footer-nav"
+                    aria-label="Page sections"
+                >
                     <h2>Explore APX</h2>
+                    <a href="/#home">Home</a>
                     <a href="/#about">About</a>
                     <a href="/#benefits">Benefits</a>
+                    <a href="/#services">Services</a>
+                    <a href="/#how-it-works">How It Works</a>
                     <a href="/#features">Features</a>
+                    <a href="/#contact">Contact</a>
                 </nav>
                 <div className="footer-column footer-contact">
                     <h2>APX Systems Logistics</h2>
@@ -41,13 +51,17 @@ export default function Footer({ company = {} }: { company?: Company }) {
                     )}
                     {(company.office_address || company.yard_address) && (
                         <span>
-                            <MapPin size={14} /> {company.office_address || company.yard_address}
+                            <MapPin size={14} />{' '}
+                            {company.office_address || company.yard_address}
                         </span>
                     )}
                 </div>
             </div>
             <div className="footer-bottom container">
-                <span>© {new Date().getFullYear()} APX Systems Logistics. All rights reserved.</span>
+                <span>
+                    © {new Date().getFullYear()} APX Systems Logistics. All
+                    rights reserved.
+                </span>
                 <div>
                     <Link href="/privacy-policy">Privacy Policy</Link>
                     <i aria-hidden="true" />
