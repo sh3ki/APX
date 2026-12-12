@@ -162,7 +162,6 @@ p {
     transform-origin: left;
     transition: transform 0.2s ease;
 }
-.nav-link:hover::after,
 .nav-link.active::after {
     transform: scaleX(1);
 }
@@ -922,14 +921,15 @@ p {
     object-fit: contain;
 }
 .landing-footer-main .footer-logo-tile {
-    width: 150px;
-    height: auto;
+    width: 108px;
+    height: 72px;
     justify-content: flex-start;
     background: transparent;
 }
 .landing-footer-main .footer-logo-tile img {
-    width: 150px;
-    height: auto;
+    width: 108px;
+    height: 72px;
+    object-fit: contain;
 }
 .footer-brand p {
     max-width: 255px;
@@ -3349,6 +3349,121 @@ p {
 }
 
 /* Booking-led public landing page */
+.apx-page-loader {
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(15, 91, 169, 0.24),
+            transparent 37%
+        ),
+        #071d35;
+    opacity: 1;
+    transition:
+        opacity 320ms ease,
+        visibility 320ms ease;
+}
+.apx-page-loader.is-exiting {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+.apx-page-loader-content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    animation: apx-loader-content-in 520ms ease both;
+}
+.apx-page-loader-mark {
+    position: relative;
+    width: 104px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(184, 231, 255, 0.24);
+    border-radius: 14px;
+    color: #b8e7ff;
+    background: #fff;
+    box-shadow: 0 14px 38px rgba(25, 116, 203, 0.24);
+    animation: apx-loader-mark-glow 2.4s ease-in-out infinite;
+}
+.apx-page-loader-mark img {
+    width: 96px;
+    height: 60px;
+    object-fit: contain;
+}
+.apx-page-loader-brand {
+    margin: 23px 0 0;
+    color: #a8dcff;
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: 0.13em;
+}
+.apx-page-loader-brand span {
+    color: #fff;
+    font-weight: 650;
+    letter-spacing: 0.015em;
+}
+.apx-page-loader-message {
+    margin: 12px 0 24px;
+    color: rgba(231, 241, 251, 0.78);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.apx-page-loader-track {
+    position: relative;
+    width: min(230px, 60vw);
+    height: 2px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.14);
+}
+.apx-page-loader-track > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 32%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #1672d2, #b8e7ff);
+    box-shadow: 0 0 12px rgba(101, 189, 255, 0.8);
+    animation: apx-loader-travel 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes apx-loader-mark-glow {
+    0%,
+    100% {
+        box-shadow: 0 14px 38px rgba(25, 116, 203, 0.2);
+    }
+    50% {
+        box-shadow:
+            0 0 0 7px rgba(101, 189, 255, 0.055),
+            0 16px 44px rgba(25, 116, 203, 0.32);
+    }
+}
+@keyframes apx-loader-travel {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(210%);
+    }
+}
+@keyframes apx-loader-content-in {
+    from {
+        transform: translateY(9px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
 .booking-hero {
     min-height: 520px;
     background-position: center 54%;
@@ -4243,68 +4358,128 @@ html {
         transform: translate(-50%, 5px);
     }
 }
-.apx-hero-journey {
+.apx-hero-flow-wrap {
     position: absolute;
-    top: 51%;
-    right: max(36px, calc((100vw - 1500px) / 2));
-    width: clamp(300px, 28vw, 420px);
-    display: grid;
-    grid-template-columns: 1fr;
-    margin: 0;
-    padding: 8px 10px 8px 20px;
-    border-left: 1px solid rgba(184, 231, 255, 0.65);
-    background: linear-gradient(
-        90deg,
-        rgba(8, 31, 55, 0.08),
-        rgba(8, 31, 55, 0.46)
-    );
-    transform: translateY(-50%);
+    top: 50%;
+    right: max(58px, calc((100vw - 1450px) / 2));
+    width: clamp(330px, 24vw, 390px);
+    transform: translateY(-50%) perspective(1000px) rotateY(-12deg)
+        rotateZ(-2deg);
+    transform-origin: right center;
+    animation: apx-hero-flow-float 6s ease-in-out infinite;
     pointer-events: auto;
+}
+.apx-hero-flow {
+    position: relative;
+    padding: 18px 23px 16px;
+    border: 1px solid rgba(226, 242, 255, 0.58);
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        rgba(216, 237, 255, 0.2),
+        rgba(8, 37, 68, 0.65) 78%
+    );
+    box-shadow:
+        0 24px 60px rgba(3, 19, 37, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+.apx-hero-flow-wrap:hover {
+    animation-play-state: paused;
+}
+@keyframes apx-hero-flow-float {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -7px;
+    }
+}
+.apx-hero-flow-kicker {
+    margin: 0 0 9px 8px;
+    color: rgba(220, 240, 255, 0.8);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+}
+.apx-hero-flow ol {
+    display: grid;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
-.apx-hero-journey-step {
+.apx-hero-flow-label {
+    display: inline-block;
+    white-space: nowrap;
+}
+.apx-hero-flow-step {
     min-width: 0;
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr) 20px;
     align-items: center;
-    gap: 13px;
-    min-height: 78px;
-    padding: 12px 14px;
+    gap: 10px;
+    min-height: 62px;
+    padding: 9px 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-    color: #c4e7ff;
-    transition:
-        background 220ms ease,
-        transform 220ms ease;
+    color: #fff;
+    transition: transform 220ms ease;
 }
-.apx-hero-journey-step:last-child {
+.apx-hero-flow-step:last-child {
     border-bottom: 0;
 }
-.apx-hero-journey-step:hover {
+.apx-hero-flow-step:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.08);
 }
-.apx-hero-journey-step > svg {
-    width: 40px;
-    height: 40px;
+.apx-hero-flow-step > svg:first-child {
+    width: 42px;
+    height: 42px;
     padding: 9px;
-    border: 1px solid rgba(186, 226, 255, 0.58);
-    border-radius: 12px;
-    background: rgba(7, 80, 180, 0.32);
+    border: 1px solid rgba(186, 226, 255, 0.42);
+    border-radius: 9px;
+    color: #d5efff;
+    background: rgba(7, 80, 180, 0.24);
 }
-.apx-hero-journey-step strong,
-.apx-hero-journey-step small {
-    display: block;
-}
-.apx-hero-journey-step strong {
-    color: #fff;
-    font-size: 14px;
+.apx-hero-flow-step strong {
+    color: #f8fbff;
+    font-size: 16px;
     line-height: 1.25;
 }
-.apx-hero-journey-step small {
-    margin-top: 3px;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 12px;
+.apx-hero-flow-step > svg:last-child {
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    border-radius: 50%;
+    color: #fff;
+    stroke: #fff;
+    stroke-width: 3;
+    background: #16b981;
+    filter: drop-shadow(0 0 6px rgba(22, 185, 129, 0.35));
+}
+.apx-hero-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    max-width: min(610px, 47vw);
+    margin: 18px 0 0;
+    padding: 0;
+    color: #f6fbff;
+    list-style: none;
+}
+.apx-hero-checks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 650;
     line-height: 1.3;
+}
+.apx-hero-checks svg {
+    flex: none;
+    color: #69e2c6;
 }
 .apx-hero-copy .section-label {
     margin: 0 0 15px;
@@ -4341,7 +4516,7 @@ html {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 26px;
+    margin-top: 21px;
 }
 .apx-hero-actions .button {
     min-width: 145px;
@@ -4358,92 +4533,158 @@ html {
 }
 
 .apx-about {
-    min-height: 320px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-    align-items: stretch;
+    min-height: 0 !important;
+    padding: clamp(20px, 1.7vw, 32px) 0;
     background: #f8fafc;
 }
+.apx-landing > section.apx-about#about {
+    scroll-margin-top: 0;
+}
+.apx-about-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(38px, 5.2vw, 76px);
+}
 .apx-about-art {
-    min-height: 320px;
     position: relative;
-    overflow: hidden;
-    background: #dce8f3;
+    min-width: 0;
+    min-height: 420px;
+    aspect-ratio: 1.32 / 1;
 }
 .apx-about-photo {
     position: absolute;
-    inset: 0 7% 0 0;
+    inset: 0 5% 0 0;
     overflow: hidden;
-    clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+    clip-path: polygon(0 0, 98% 0, 93% 100%, 0 100%);
+    background: #dbe5ee;
 }
-.apx-about-photo img,
-.apx-about-detail {
+.apx-about-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-.apx-about-photo img {
     object-position: center 52%;
+    transform: scale(1.07);
 }
 .apx-about-detail {
     position: absolute;
-    inset: 0;
-    z-index: 0;
-    opacity: 0.22;
-    mix-blend-mode: multiply;
+    z-index: 2;
+    right: 0;
+    bottom: 8%;
+    width: 48%;
+    height: 46%;
+    overflow: hidden;
+    border: 4px solid #f8fafc;
+    background: #dce7f0;
+    box-shadow: 0 12px 26px rgba(10, 31, 53, 0.16);
 }
-.apx-about-geometry {
+.apx-about-detail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 38%;
+}
+.apx-about-caption {
     position: absolute;
-    z-index: 1;
-    inset: 0 9% 0 auto;
-    width: 24%;
-    background: linear-gradient(
-        105deg,
-        rgba(8, 81, 174, 0.9),
-        rgba(8, 62, 133, 0.72)
-    );
-    clip-path: polygon(55% 0, 100% 0, 47% 100%, 0 100%);
-    pointer-events: none;
+    z-index: 4;
+    bottom: 11%;
+    left: 0;
+    display: grid;
+    gap: 4px;
+    padding-left: 12px;
+    border-left: 3px solid #0b63c7;
+    color: #fff;
+    text-shadow: 0 1px 8px rgba(5, 24, 44, 0.72);
+}
+.apx-about-caption strong {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+.apx-about-caption span {
+    font-size: 9px;
+    letter-spacing: 0.12em;
 }
 .apx-about-copy {
     align-self: center;
-    max-width: 730px;
-    padding: 38px clamp(32px, 5vw, 82px) 38px clamp(8px, 2.2vw, 30px);
+    min-width: 0;
+    max-width: 660px;
+}
+.apx-about-copy > .section-label {
+    margin-bottom: 17px;
+    font-size: clamp(12px, 0.9vw, 14px);
 }
 .apx-about-copy h2 {
-    max-width: 680px;
-    margin: 5px 0 12px;
+    margin: 0 0 17px;
     color: #10243a;
-    font-size: clamp(28px, 2.6vw, 38px);
-    line-height: 1.08;
-    letter-spacing: -0.045em;
+    font-size: clamp(36px, 3.2vw, 50px);
+    line-height: 1.06;
+    letter-spacing: -0.052em;
+}
+.apx-about-title-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+}
+.apx-about-title-line > span {
+    display: block;
+}
+.apx-about-title-accent {
+    color: #0750b4;
 }
 .apx-about-copy > p {
-    max-width: 660px;
-    margin: 0;
+    max-width: 620px;
+    margin: 0 0 17px;
     color: #364455;
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: clamp(15px, 1.05vw, 17px);
+    line-height: 1.65;
 }
 .apx-proof-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px 20px;
-    margin: 17px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    margin: 0;
     padding: 0;
+    border-top: 1px solid #d9e1e9;
     list-style: none;
 }
 .apx-proof-list li {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 12px;
+    min-height: 66px;
+    padding: 14px 0;
+    border-bottom: 1px solid #d9e1e9;
     color: #162a41;
-    font-size: 11px;
-    font-weight: 650;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
 }
 .apx-proof-list svg {
     flex: none;
+    width: 26px;
+    height: 26px;
     color: #0750b4;
+}
+.apx-proof-list li:nth-last-child(-n + 2) {
+    border-bottom: 0;
+}
+.apx-about-link {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    color: #0750b4;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.apx-about-link svg {
+    transition: transform 180ms ease;
+}
+.apx-about-link:hover svg,
+.apx-about-link:focus-visible svg {
+    transform: translateX(4px);
 }
 
 .apx-services {
@@ -5031,15 +5272,18 @@ html {
     .apx-about {
         grid-template-columns: 1fr 1fr;
     }
+    .apx-about-inner {
+        gap: 30px;
+    }
     .apx-about-art {
         min-height: 300px;
     }
     .apx-about-copy {
-        padding: 30px 26px 30px 4px;
+        padding: 0;
     }
     .apx-proof-list {
         display: grid;
-        gap: 7px;
+        column-gap: 14px;
     }
     .apx-services-inner {
         grid-template-columns: 1fr;
@@ -5104,6 +5348,22 @@ html {
     .apx-cta-inner {
         grid-template-columns: minmax(220px, 1fr) 1px minmax(200px, 1fr) auto;
         gap: 18px;
+    }
+}
+@media (max-width: 900px) {
+    .apx-about-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .apx-about-art {
+        min-height: 0;
+        aspect-ratio: 1.55 / 1;
+    }
+    .apx-about-photo {
+        inset: 0 4% 0 0;
+    }
+    .apx-about-copy {
+        max-width: 760px;
     }
 }
 @media (max-width: 760px) {
@@ -5182,7 +5442,7 @@ html {
         opacity: 0.6;
     }
     .apx-hero-copy {
-        padding-block: 55px 190px;
+        padding-block: 55px 112px;
     }
     .apx-hero-bottom {
         inset: 0;
@@ -5195,40 +5455,6 @@ html {
     .apx-scroll-cue-icon {
         width: 30px;
         height: 44px;
-    }
-    .apx-hero-journey {
-        top: auto;
-        right: 18px;
-        bottom: 62px;
-        left: 18px;
-        width: auto;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        padding: 0;
-        border: 0;
-        background: none;
-        transform: none;
-    }
-    .apx-hero-journey-step {
-        min-height: 60px;
-        grid-template-columns: 32px minmax(0, 1fr);
-        gap: 7px;
-        padding: 8px;
-        border-right: 1px solid rgba(255, 255, 255, 0.22);
-        border-bottom: 0;
-    }
-    .apx-hero-journey-step:last-child {
-        border-right: 0;
-    }
-    .apx-hero-journey-step > svg {
-        width: 30px;
-        height: 30px;
-        padding: 6px;
-    }
-    .apx-hero-journey-step strong {
-        font-size: 12px;
-    }
-    .apx-hero-journey-step small {
-        font-size: 10px;
     }
     .apx-hero h1 {
         font-size: clamp(47px, 12vw, 70px);
@@ -5248,21 +5474,20 @@ html {
     }
     .apx-about-art {
         min-height: 240px;
+        aspect-ratio: 1.48 / 1;
     }
     .apx-about-photo {
-        inset: 0 9% 0 0;
-    }
-    .apx-about-detail {
-        opacity: 0.14;
+        inset: 0 4% 0 0;
     }
     .apx-about-copy {
-        padding: 28px 18px 31px;
+        padding: 0;
     }
     .apx-about-copy h2 {
-        font-size: clamp(28px, 8vw, 38px);
+        font-size: clamp(32px, 7.5vw, 40px);
     }
     .apx-proof-list {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
     }
     .apx-services {
         padding: 34px 0;
@@ -5456,26 +5681,21 @@ html {
         grid-column: 1/-1;
     }
 }
-@media (max-width: 560px) {
-    .apx-hero-journey-step {
-        min-height: 82px;
-        grid-template-columns: 1fr;
-        align-content: center;
-        justify-items: center;
-        gap: 6px;
-        padding: 8px 4px;
-        text-align: center;
-    }
-    .apx-hero-journey-step > svg {
-        width: 28px;
-        height: 28px;
-        padding: 5px;
-    }
-    .apx-hero-journey-step strong {
-        font-size: 11px;
-    }
-    .apx-hero-journey-step small {
+@media (max-width: 1020px) {
+    .apx-hero-flow-wrap {
         display: none;
+    }
+    .apx-hero-checks {
+        max-width: min(560px, 88vw);
+    }
+}
+@media (max-width: 560px) {
+    .apx-hero-checks {
+        gap: 7px 12px;
+        margin-top: 14px;
+    }
+    .apx-hero-checks li {
+        font-size: 12px;
     }
 }
 @media (max-width: 400px) {
@@ -5516,34 +5736,6 @@ html {
 @media (max-width: 850px) and (min-width: 761px) {
     .apx-scroll-cue {
         bottom: 18px;
-    }
-    .apx-hero-journey {
-        top: auto;
-        right: 24px;
-        bottom: 68px;
-        left: 24px;
-        width: auto;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        padding: 0;
-        border: 0;
-        background: none;
-        transform: none;
-    }
-    .apx-hero-journey-step {
-        min-height: 66px;
-        grid-template-columns: 34px minmax(0, 1fr);
-        gap: 8px;
-        padding: 8px 12px;
-        border-right: 1px solid rgba(255, 255, 255, 0.24);
-        border-bottom: 0;
-    }
-    .apx-hero-journey-step:last-child {
-        border-right: 0;
-    }
-    .apx-hero-journey-step > svg {
-        width: 32px;
-        height: 32px;
-        padding: 6px;
     }
     .desktop-nav {
         display: none;
@@ -5610,21 +5802,6 @@ html {
         width: 32px;
         height: 46px;
     }
-    .apx-hero-journey-step {
-        grid-template-columns: 42px minmax(0, 1fr);
-        gap: 13px;
-        padding: 10px 22px;
-    }
-    .apx-hero-journey-step > svg {
-        width: 40px;
-        height: 40px;
-    }
-    .apx-hero-journey-step strong {
-        font-size: clamp(14px, 0.78vw, 16px);
-    }
-    .apx-hero-journey-step small {
-        font-size: clamp(12px, 0.66vw, 14px);
-    }
     .apx-about-copy h2 {
         font-size: clamp(42px, 2.9vw, 56px);
     }
@@ -5632,7 +5809,7 @@ html {
         font-size: clamp(16px, 0.92vw, 19px);
     }
     .apx-proof-list li {
-        font-size: clamp(13px, 0.72vw, 15px);
+        font-size: clamp(18px, 0.9vw, 20px);
     }
     .apx-services-intro h2 {
         font-size: clamp(36px, 2.7vw, 52px);
@@ -5762,11 +5939,14 @@ html {
     .apx-hero .hero-static-image,
     .apx-hero-copy,
     .apx-about-photo,
-    .apx-about-geometry,
     .apx-operations-photo,
     .apx-cta-shape,
     .apx-service-card > img {
         transform: none !important;
+    }
+    .apx-hero-flow-wrap {
+        animation: none !important;
+        translate: none !important;
     }
     .apx-service-card > img,
     .apx-hero-actions .button,
