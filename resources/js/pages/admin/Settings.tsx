@@ -9,9 +9,8 @@ type SettingsData = {
     office_hours: string;
     map_url: string;
     notification_email: string;
-    logo: File | null;
 };
-type SettingKey = Exclude<keyof SettingsData, 'logo'>;
+type SettingKey = keyof SettingsData;
 export default function Settings({
     settings,
 }: {
@@ -26,7 +25,6 @@ export default function Settings({
         office_hours: settings.office_hours ?? '',
         map_url: settings.map_url ?? '',
         notification_email: settings.notification_email ?? '',
-        logo: null,
     });
     const fields: [SettingKey, string, string?][] = [
         ['public_display_name', 'Public display name'],
@@ -72,25 +70,12 @@ export default function Settings({
                             />
                         </label>
                     ))}
-                    <label>
-                        Approved APX logo
-                        <input
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp"
-                            onChange={(event) =>
-                                form.setData(
-                                    'logo',
-                                    event.target.files?.[0] ?? null,
-                                )
-                            }
-                        />
-                    </label>
                 </div>
                 <p className="admin-note">
                     Contact details stay hidden on the public website until you
                     enter them here. The notification email is never shared with
-                    website visitors. Logo uploads replace the public brand
-                    image.
+                        website visitors. The approved APX logo is used across
+                        the site.
                 </p>
                 <button
                     className="button button-primary"
