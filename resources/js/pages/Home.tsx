@@ -5,9 +5,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
     ArrowDown,
     ArrowRight,
+    ArrowUp,
     CalendarDays,
     Check,
     CheckCircle2,
+    CircleChevronsDown,
     Clock3,
     CreditCard,
     FileCheck2,
@@ -28,30 +30,30 @@ const landingAssets = {
     hero: '/images/home/hero-yard.webp',
     about: '/images/home/about-yard-sunset.png',
     aboutDetail: '/images/home/about-yard-operations.png',
-    returns: '/images/services/yard-lanes.webp',
-    withdrawals: '/images/services/container-handling.webp',
-    safekeeping: '/images/services/yard-operations.webp',
-    worker: '/images/contact/contact-yard.webp',
+    returns: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_35_51%20AM.png',
+    withdrawals: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_54%20AM.png',
+    safekeeping: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_49%20AM.png',
+    worker: '/images/home/68aeef93-b868-4bab-b242-c9405a6982da.png',
     platform: '/images/home/booking-ui.png',
     operations: '/images/home/operations-sunset.webp',
 };
 
 const services = [
     {
-        title: 'Empty Container Returns',
-        text: 'Reserve an arrival window and coordinate the return at the selected yard.',
+        title: 'Return Empty Containers',
+        text: 'Reserve a slot and coordinate the return at the yard.',
         image: landingAssets.returns,
         icon: Container,
     },
     {
-        title: 'Empty Container Withdrawals',
-        text: 'Plan container collection and truck activity with the yard team.',
+        title: 'Withdraw Empty Containers',
+        text: 'Reserve a slot and coordinate the withdrawal at the yard.',
         image: landingAssets.withdrawals,
         icon: Truck,
     },
     {
         title: 'Container Safekeeping',
-        text: 'Coordinate yard storage as part of your container movement plan.',
+        text: 'Reserve a slot and coordinate safekeeping at the yard.',
         image: landingAssets.safekeeping,
         icon: Warehouse,
     },
@@ -89,25 +91,30 @@ const benefits = [
     [
         'Time-Saving',
         'Plan ahead and help reduce avoidable waiting around the yard.',
+        Clock3,
     ],
     [
         'Automated Queueing',
         'Keep truck arrivals organized around reserved timeslots.',
+        Layers3,
     ],
-    ['Online Payments', 'Complete transaction payments conveniently online.'],
+    ['Online Payments', 'Complete transaction payments conveniently online.', CreditCard],
     [
         'Digitalized Records',
         'Keep booking and transaction information organized.',
+        FileCheck2,
     ],
     [
         'Operational Efficiency',
         'Reduce manual coordination between each handoff.',
+        Workflow,
     ],
     [
         'Smoother Transactions',
         'Connect booking, payment, queueing, and yard activity.',
+        CheckCircle2,
     ],
-];
+] as const;
 
 const features = [
     [
@@ -146,6 +153,14 @@ export default function Home({ company }: { company: Company }) {
     const pageRef = useRef<HTMLDivElement>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [isLoaderExiting, setIsLoaderExiting] = useState(false);
+    const [showBackToTop, setShowBackToTop] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => setShowBackToTop(window.scrollY > 120);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     useEffect(() => {
         let cancelled = false;
@@ -411,11 +426,18 @@ export default function Home({ company }: { company: Company }) {
                     trigger: '#about',
                     start: 'top bottom',
                     end: () => {
-                        const headerHeight =
-                            document
-                                .querySelector('.site-header')
-                                ?.getBoundingClientRect().height ?? 72;
-                        return `top ${headerHeight + 10}px`;
+                        const header = root.querySelector<HTMLElement>(
+                            '.site-header, header',
+                        );
+                        const headerHeight = header?.getBoundingClientRect().height ?? 0;
+                        const usableViewport = Math.max(
+                            window.innerHeight - headerHeight,
+                            1,
+                        );
+                        // Five-sevenths measured upward from the bottom of
+                        // the usable viewport leaves the section top at 2/7
+                        // from the top, below the fixed navigation.
+                        return `top ${headerHeight + usableViewport * (2 / 7)}px`;
                     },
                     scrub: true,
                     invalidateOnRefresh: true,
@@ -429,7 +451,7 @@ export default function Home({ company }: { company: Company }) {
                     },
                     {
                         clipPath:
-                            'polygon(0 0, 98% 0, 93% 100%, 0 100%)',
+                            'polygon(0 0, 94% 0, 88% 100%, 0 100%)',
                         duration: 1.15,
                         ease: 'none',
                     },
@@ -437,9 +459,33 @@ export default function Home({ company }: { company: Company }) {
                 )
                 .fromTo(
                     '.apx-about-detail',
-                    { x: compactAboutMotion ? 20 : 42, opacity: 0 },
-                    { x: 0, opacity: 1, duration: 0.9, ease: 'none' },
-                    0.16,
+                    {
+                        x: compactAboutMotion ? 28 : 112,
+                        opacity: 0,
+                        rotate: 3,
+                        scale: 0.96,
+                    },
+                    {
+                        x: 0,
+                        opacity: 1,
+                        rotate: 0,
+                        scale: 1,
+                        duration: 1.15,
+                        ease: 'power3.out',
+                    },
+                    0,
+                )
+                .fromTo(
+                    '.apx-about-stripe-light',
+                    { x: 18, opacity: 0 },
+                    { x: 0, opacity: 0.68, duration: 0.7, ease: 'none' },
+                    0.12,
+                )
+                .fromTo(
+                    '.apx-about-stripe-blue',
+                    { x: 26, opacity: 0 },
+                    { x: 0, opacity: 0.68, duration: 0.7, ease: 'none' },
+                    0.2,
                 )
                 .from(
                     '.apx-about-title-line > span',
@@ -495,22 +541,36 @@ export default function Home({ company }: { company: Company }) {
                 });
             }
 
-            gsap.fromTo(
-                '.apx-service-card',
-                { x: 36, opacity: 0 },
-                {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.62,
-                    stagger: 0.12,
-                    ease: 'power3.out',
-                    immediateRender: false,
-                    scrollTrigger: {
-                        trigger: '#services',
-                        start: 'top 76%',
-                        toggleActions: 'play none none reverse',
-                    },
+            const servicesTimeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.apx-service-grid',
+                    start: 'top bottom',
+                    end: 'top 33.3333%',
+                    scrub: true,
+                    invalidateOnRefresh: true,
                 },
+            });
+            const servicesAreMobile = window.matchMedia(
+                '(max-width: 1000px)',
+            ).matches;
+            gsap.set('.apx-service-card', { visibility: 'hidden' });
+            servicesTimeline.set('.apx-service-card', {
+                visibility: 'visible',
+            }, 0);
+            servicesTimeline.from(
+                '.apx-service-card',
+                {
+                    x: servicesAreMobile
+                        ? 180
+                        : () => Math.min(window.innerWidth * 0.42, 620),
+                    y: servicesAreMobile
+                        ? 260
+                        : () => Math.max(window.innerHeight * 0.7, 420),
+                    rotation: -7,
+                    stagger: 0.28,
+                    ease: 'power2.out',
+                },
+                0,
             );
             root.querySelectorAll<HTMLElement>(
                 '.apx-service-card > img',
@@ -578,50 +638,6 @@ export default function Home({ company }: { company: Company }) {
                         end: processIsMobile ? 'bottom 42%' : undefined,
                         onToggle: (self) =>
                             step.classList.toggle('is-active', self.isActive),
-                    });
-                },
-            );
-
-            gsap.fromTo(
-                '.apx-benefit-photo',
-                { clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)' },
-                {
-                    clipPath: 'polygon(0 0, 100% 0, 83% 100%, 0 100%)',
-                    ease: 'none',
-                    immediateRender: false,
-                    scrollTrigger: {
-                        trigger: '#benefits',
-                        start: 'top 80%',
-                        end: 'center 50%',
-                        scrub: 0.55,
-                    },
-                },
-            );
-            gsap.fromTo(
-                '.apx-benefit-row',
-                { x: 22, opacity: 0 },
-                {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.55,
-                    stagger: 0.09,
-                    ease: 'power2.out',
-                    immediateRender: false,
-                    scrollTrigger: {
-                        trigger: '#benefits',
-                        start: 'top 72%',
-                        toggleActions: 'play none none reverse',
-                    },
-                },
-            );
-            root.querySelectorAll<HTMLElement>('.apx-benefit-row').forEach(
-                (row) => {
-                    ScrollTrigger.create({
-                        trigger: row,
-                        start: 'top 68%',
-                        end: 'bottom 38%',
-                        onToggle: (self) =>
-                            row.classList.toggle('is-active', self.isActive),
                     });
                 },
             );
@@ -724,7 +740,7 @@ export default function Home({ company }: { company: Company }) {
                     <div className="apx-page-loader-content">
                         <span className="apx-page-loader-mark">
                             <img
-                                src="/images/branding/APX%20Infinity%20Truck%20Logo%20Icon.png"
+                                src="/images/home/APX%20Logistics%20transparent%20logo.png"
                                 alt=""
                                 width="96"
                                 height="60"
@@ -793,7 +809,7 @@ export default function Home({ company }: { company: Company }) {
                             {[
                                 'Return Container',
                                 'Withdraw Container',
-                                'Safe Keeping',
+                                'Safe Keeping Container',
                             ].map((label) => (
                                 <li key={label}>
                                     <CheckCircle2
@@ -805,6 +821,13 @@ export default function Home({ company }: { company: Company }) {
                             ))}
                         </ul>
                         <div className="apx-hero-actions" data-hero-reveal>
+                            <a
+                                href="#how-it-works"
+                                className="button button-outline-light"
+                            >
+                                How It Works
+                                <ArrowDown size={16} />
+                            </a>
                             <Link
                                 href="/login"
                                 className="button button-primary"
@@ -813,19 +836,74 @@ export default function Home({ company }: { company: Company }) {
                                 Book Now
                                 <ArrowRight size={16} />
                             </Link>
-                            <a
-                                href="#how-it-works"
-                                className="button button-outline-light"
-                            >
-                                How It Works
-                                <ArrowDown size={16} />
-                            </a>
                         </div>
                     </div>
                     <div className="apx-hero-bottom">
-                        <a className="apx-scroll-cue" href="#about">
+                        <a
+                            className="apx-scroll-cue"
+                            href="/#about"
+                            onClick={(event) => {
+                                const section = document.getElementById('about');
+                                if (!section) return;
+
+                                event.preventDefault();
+                                const headerHeight =
+                                    document
+                                        .querySelector('.site-header')
+                                        ?.getBoundingClientRect().height ?? 72;
+                                const destinationY = Math.max(
+                                    0,
+                                    section.getBoundingClientRect().top +
+                                        window.scrollY -
+                                        headerHeight,
+                                );
+                                window.history.pushState(
+                                    null,
+                                    '',
+                                    `${window.location.pathname}#about`,
+                                );
+
+                                if (
+                                    window.matchMedia(
+                                        '(prefers-reduced-motion: reduce)',
+                                    ).matches
+                                ) {
+                                    window.scrollTo({
+                                        top: destinationY,
+                                        behavior: 'auto',
+                                    });
+                                    return;
+                                }
+
+                                const rootStyle = document.documentElement.style;
+                                const previousScrollBehavior =
+                                    rootStyle.scrollBehavior;
+                                rootStyle.scrollBehavior = 'auto';
+                                const scrollPosition = { y: window.scrollY };
+                                const distance = Math.abs(
+                                    destinationY - scrollPosition.y,
+                                );
+                                gsap.to(scrollPosition, {
+                                    y: destinationY,
+                                    duration: gsap.utils.clamp(
+                                        1.15,
+                                        2.25,
+                                        distance / 1500,
+                                    ),
+                                    ease: 'power2.inOut',
+                                    overwrite: true,
+                                    onUpdate: () =>
+                                        window.scrollTo(0, scrollPosition.y),
+                                    onComplete: () => {
+                                        rootStyle.scrollBehavior =
+                                            previousScrollBehavior;
+                                        window.scrollTo(0, destinationY);
+                                    },
+                                });
+                            }}
+                        >
                             <span className="apx-scroll-cue-icon">
-                                <ArrowDown size={16} aria-hidden="true" />
+                                <CircleChevronsDown size={32} strokeWidth={1.5} aria-hidden="true" />
                             </span>
                             <span>Scroll to explore</span>
                         </a>
@@ -902,6 +980,8 @@ export default function Home({ company }: { company: Company }) {
                                     width="1400"
                                     height="520"
                                 />
+                                <span className="apx-about-stripe-light" />
+                                <span className="apx-about-stripe-blue" />
                             </div>
                             <div className="apx-about-detail">
                                 <img
@@ -941,8 +1021,8 @@ export default function Home({ company }: { company: Company }) {
                             <ul className="apx-proof-list">
                                 {[
                                     { icon: CalendarDays, label: 'Convenient Online Booking' },
-                                    { icon: Layers3, label: 'Automated Queue Management' },
-                                    { icon: Workflow, label: 'Streamlined Yard Transactions' },
+                                    { icon: Layers3, label: 'Automated Queueing' },
+                                    { icon: Workflow, label: 'Streamlined Transactions' },
                                     { icon: FileCheck2, label: 'Accessible Digital Records' },
                                 ].map(({ icon: Icon, label }) => (
                                     <li key={label}>
@@ -957,6 +1037,76 @@ export default function Home({ company }: { company: Company }) {
                             </a>
                         </div>
                     </div>
+                    <div className="apx-about-feature-banner">
+                        <div className="apx-about-feature-label">FEATURES</div>
+                        <div className="apx-about-feature-marquee">
+                            <div className="apx-about-feature-track">
+                                {[...[
+                                    [CalendarDays, 'Online Yard Booking'],
+                                    [Clock3, 'Real-Time Slot Availability'],
+                                    [CreditCard, 'Digital Payments'],
+                                    [Layers3, 'Automated Queue Assignment'],
+                                    [Container, 'Container Return Scheduling'],
+                                    [Truck, 'Container Withdrawal Scheduling'],
+                                    [Warehouse, 'Yard Safekeeping Management'],
+                                    [CheckCircle2, 'Driver and Truck Registration'],
+                                    [FileCheck2, 'Digital Transaction Records'],
+                                    [Workflow, 'Booking Status Notifications'],
+                                ], ...[
+                                    [CalendarDays, 'Online Yard Booking'],
+                                    [Clock3, 'Real-Time Slot Availability'],
+                                    [CreditCard, 'Digital Payments'],
+                                    [Layers3, 'Automated Queue Assignment'],
+                                    [Container, 'Container Return Scheduling'],
+                                    [Truck, 'Container Withdrawal Scheduling'],
+                                    [Warehouse, 'Yard Safekeeping Management'],
+                                    [CheckCircle2, 'Driver and Truck Registration'],
+                                    [FileCheck2, 'Digital Transaction Records'],
+                                    [Workflow, 'Booking Status Notifications'],
+                                ]].map(([Icon, label], index) => {
+                                    const FeatureIcon = Icon as typeof CalendarDays;
+                                    return (
+                                        <span className="apx-about-feature-item" key={`${label}-${index}`}>
+                                            <FeatureIcon size={21} aria-hidden="true" />
+                                            <strong>{String(label)}</strong>
+                                        </span>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section
+                    className="apx-features-legacy"
+                    id="features-legacy"
+                    aria-labelledby="features-title"
+                >
+                    <div className="apx-feature-intro">
+                        <SectionLabel>THE OPERATIONAL TOOLKIT</SectionLabel>
+                        <h2 id="features-title" data-reveal>
+                            Connected Tools for Real Yard Work.
+                        </h2>
+                        <p data-reveal>
+                            Everything you need to book, pay, queue, track, and
+                            complete yard transactions — all in one organized
+                            system.
+                        </p>
+                        <a href="#operations" className="apx-text-link">
+                            Explore the workflow <ArrowRight size={16} />
+                        </a>
+                    </div>
+                    <div className="apx-device-photo">
+                        <img src={landingAssets.platform} alt="Screenshot of the APX booking form and scheduling workflow" loading="lazy" width="1440" height="2700" />
+                    </div>
+                    <div className="apx-feature-panel">
+                        {features.map(([title, text, Icon]) => (
+                            <article className="apx-feature-row" key={title}>
+                                <Icon size={21} />
+                                <div><h3>{title}</h3><p>{text}</p></div>
+                            </article>
+                        ))}
+                    </div>
                 </section>
 
                 <section
@@ -968,23 +1118,28 @@ export default function Home({ company }: { company: Company }) {
                         <div className="apx-services-intro" data-reveal>
                             <SectionLabel>OUR SERVICES</SectionLabel>
                             <h2 id="services-title">
-                                Every Container Move Starts Here.
+                                The Right Service for Every Move.
                             </h2>
                             <p>
-                                Book the yard activity you need, then coordinate
-                                arrivals and handling through a clearer
-                                operating process.
+                                Choose the yard service you need and coordinate
+                                each container transaction through one clear,
+                                connected process.
                             </p>
                         </div>
                         <div className="apx-service-grid">
                             {services.map(
-                                ({ title, text, image, icon: Icon }) => (
+                                ({ title, text, image, icon: Icon }, index) => (
                                     <Link
                                         href="/login"
-                                        className="apx-service-card"
+                                        className={`apx-service-card apx-service-card-${index + 1}`}
                                         key={title}
                                     >
                                         <img
+                                            className={
+                                                index > 0
+                                                    ? 'apx-service-image apx-service-image-flipped'
+                                                    : 'apx-service-image'
+                                            }
                                             src={image}
                                             alt=""
                                             loading="lazy"
@@ -995,15 +1150,62 @@ export default function Home({ company }: { company: Company }) {
                                         <span className="apx-service-title">
                                             <Icon size={27} />
                                             <strong>{title}</strong>
-                                            <ArrowRight size={17} />
                                         </span>
                                         <span className="apx-service-description">
                                             {text}
+                                        </span>
+                                        <span className="apx-service-action">
+                                            Select service
+                                            <ArrowRight size={15} />
                                         </span>
                                     </Link>
                                 ),
                             )}
                         </div>
+                    </div>
+                </section>
+
+                <section
+                    className="apx-benefits"
+                    id="benefits"
+                    aria-labelledby="benefits-title"
+                >
+                    <div className="apx-benefit-photo">
+                        <img
+                            src={landingAssets.worker}
+                            alt="APX yard team member coordinating a container move"
+                            loading="lazy"
+                            width="700"
+                            height="430"
+                        />
+                    </div>
+                    <div className="apx-benefit-heading">
+                        <SectionLabel>WHY SCHEDULE AHEAD</SectionLabel>
+                        <h2 id="benefits-title" data-reveal>
+                            Better Timing Keeps
+                            <br />
+                            <em>Business Moving.</em>
+                        </h2>
+                        <p data-reveal>
+                            A shared schedule helps reduce waiting, improve
+                            coordination, and give you a smoother, more reliable
+                            yard experience.
+                        </p>
+                        <a className="apx-benefit-link" href="#how-it-works">
+                            Explore how it works <ArrowRight size={18} />
+                        </a>
+                    </div>
+                    <div className="apx-benefit-list">
+                        {benefits.map(([title, text, Icon], index) => (
+                            <article className="apx-benefit-row" key={title}>
+                                <Icon size={42} strokeWidth={1.7} aria-hidden="true" />
+                                <div>
+                                    <h3>{title}</h3>
+                                    <p>{text}</p>
+                                </div>
+                                <ArrowRight size={17} />
+                            </article>
+                        ))}
                     </div>
                 </section>
 
@@ -1042,47 +1244,8 @@ export default function Home({ company }: { company: Company }) {
                 </section>
 
                 <section
-                    className="apx-benefits"
-                    id="benefits"
-                    aria-labelledby="benefits-title"
-                >
-                    <div className="apx-benefit-photo">
-                        <img
-                            src={landingAssets.worker}
-                            alt="APX yard team member coordinating a container move"
-                            loading="lazy"
-                            width="700"
-                            height="430"
-                        />
-                    </div>
-                    <div className="apx-benefit-heading">
-                        <SectionLabel>WHY SCHEDULE AHEAD</SectionLabel>
-                        <h2 id="benefits-title" data-reveal>
-                            Better Timing Keeps Business Moving.
-                        </h2>
-                        <p data-reveal>
-                            A shared schedule helps reduce waiting, improve
-                            coordination, and give you a smoother, more reliable
-                            yard experience.
-                        </p>
-                    </div>
-                    <div className="apx-benefit-list">
-                        {benefits.map(([title, text], index) => (
-                            <article className="apx-benefit-row" key={title}>
-                                <span>0{index + 1}</span>
-                                <div>
-                                    <h3>{title}</h3>
-                                    <p>{text}</p>
-                                </div>
-                                <ArrowRight size={17} />
-                            </article>
-                        ))}
-                    </div>
-                </section>
-
-                <section
-                    className="apx-features"
-                    id="features"
+                    className="apx-features-legacy"
+                    id="features-legacy"
                     aria-labelledby="features-title"
                 >
                     <div className="apx-feature-intro">
@@ -1200,6 +1363,46 @@ export default function Home({ company }: { company: Company }) {
                     </div>
                 </section>
             </div>
+            <button
+                type="button"
+                className={`apx-back-to-top${showBackToTop ? ' is-visible' : ''}`}
+                aria-label="Back to top"
+                aria-hidden={!showBackToTop}
+                tabIndex={showBackToTop ? 0 : -1}
+                onClick={() => {
+                    if (
+                        window.matchMedia(
+                            '(prefers-reduced-motion: reduce)',
+                        ).matches
+                    ) {
+                        window.scrollTo({ top: 0, behavior: 'auto' });
+                        return;
+                    }
+
+                    const rootStyle = document.documentElement.style;
+                    const previousScrollBehavior = rootStyle.scrollBehavior;
+                    rootStyle.scrollBehavior = 'auto';
+                    const scrollPosition = { y: window.scrollY };
+                    const distance = Math.abs(scrollPosition.y);
+                    gsap.to(scrollPosition, {
+                        y: 0,
+                        duration: gsap.utils.clamp(
+                            1.15,
+                            2.25,
+                            distance / 1500,
+                        ),
+                        ease: 'power2.inOut',
+                        overwrite: true,
+                        onUpdate: () => window.scrollTo(0, scrollPosition.y),
+                        onComplete: () => {
+                            rootStyle.scrollBehavior = previousScrollBehavior;
+                            window.scrollTo(0, 0);
+                        },
+                    });
+                }}
+            >
+                <ArrowUp size={19} strokeWidth={2.2} aria-hidden="true" />
+            </button>
         </PublicLayout>
     );
 }
