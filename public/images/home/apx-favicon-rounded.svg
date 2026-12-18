@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="rounded">
+      <rect width="64" height="64" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" ry="14" fill="#fff"/>
+  <image
+    href="/images/home/APX%20logo%20on%20white%20background.png"
+    width="64"
+    height="64"
+    preserveAspectRatio="xMidYMid slice"
+    clip-path="url(#rounded)"
+  />
+</svg>
