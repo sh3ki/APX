@@ -13,7 +13,7 @@ export default function Footer({ company = {} }: { company?: Company }) {
                         aria-label="APX Systems Logistics home"
                     >
                         <img
-                            src="/images/branding/APX%20Infinity%20Truck%20Logo%20Icon.png"
+                            src="/images/home/ad39ba28-abb3-4caa-9f06-5f915c541954.jpg"
                             alt="APX Systems Logistics icon"
                             width="108"
                             height="72"
