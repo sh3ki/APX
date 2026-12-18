@@ -7,10 +7,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const items = [
     ['Home', '/#home', 'home'],
     ['About', '/#about', 'about'],
-    ['Benefits', '/#benefits', 'benefits'],
     ['Services', '/#services', 'services'],
+    ['Benefits', '/#benefits', 'benefits'],
     ['How It Works', '/#how-it-works', 'how-it-works'],
-    ['Features', '/#features', 'features'],
     ['Contact', '/#contact', 'contact'],
 ] as const;
 
@@ -117,7 +116,6 @@ export default function Header({ active }: { active?: string }) {
             'services',
             'how-it-works',
             'benefits',
-            'features',
             'contact',
         ];
         const updateActive = () => {
@@ -263,7 +261,7 @@ export default function Header({ active }: { active?: string }) {
                     aria-label="APX Systems Logistics home"
                 >
                     <img
-                        src="/images/branding/apx%20logo.png"
+                        src="/images/home/APX%20Logistics%20transparent%20logo.png"
                         alt="APX Systems Logistics"
                         width="139"
                         height="61"
