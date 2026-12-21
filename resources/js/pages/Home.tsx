@@ -518,6 +518,39 @@ export default function Home({ company }: { company: Company }) {
                     0.72,
                 );
 
+            const benefitsTimeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '#benefits',
+                    start: 'top bottom',
+                    end: () => {
+                        const header = root.querySelector<HTMLElement>(
+                            '.site-header, header',
+                        );
+                        const headerHeight = header?.getBoundingClientRect().height ?? 0;
+                        const usableViewport = Math.max(
+                            window.innerHeight - headerHeight,
+                            1,
+                        );
+                        return `top ${headerHeight + usableViewport * (2 / 7)}px`;
+                    },
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                },
+            });
+            benefitsTimeline
+                .fromTo(
+                    '.apx-benefit-photo img',
+                    {
+                        clipPath:
+                            'polygon(16% 0, 16% 0, 0 100%, 0 100%)',
+                    },
+                    {
+                        clipPath: 'polygon(16% 0, 100% 0, 84% 100%, 0 100%)',
+                        ease: 'none',
+                    },
+                    0,
+                );
+
             if (!compactAboutMotion) {
                 gsap.to('.apx-about-photo img', {
                     yPercent: -3.5,
