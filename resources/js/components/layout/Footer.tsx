@@ -7,23 +7,28 @@ export default function Footer({ company = {} }: { company?: Company }) {
         <footer className="site-footer" id="footer">
             <div className="footer-main landing-footer-main container">
                 <div className="footer-brand">
-                    <Link
-                        href="/"
-                        className="footer-logo-tile"
-                        aria-label="APX Systems Logistics home"
-                    >
-                        <img
-                            src="/images/home/ad39ba28-abb3-4caa-9f06-5f915c541954.jpg"
-                            alt="APX Systems Logistics icon"
-                            width="108"
-                            height="72"
-                        />
-                    </Link>
+                    <div className="footer-brand-top">
+                        <Link
+                            href="/"
+                            className="footer-logo-tile"
+                            aria-label="APX Systems Logistics home"
+                        >
+                            <img
+                                src="/images/home/ad39ba28-abb3-4caa-9f06-5f915c541954.jpg"
+                                alt="APX Systems Logistics icon"
+                                width="108"
+                                height="72"
+                            />
+                        </Link>
+                        <strong className="footer-brand-tagline">
+                            <span>Book smarter.</span>
+                            <span>Move faster.</span>
+                        </strong>
+                    </div>
                     <p>
                         Container yard scheduling, movement, and
                         safekeeping—coordinated with purpose, all in one platform.
                     </p>
-                    <strong className="footer-brand-tagline">Book smarter. Move faster.</strong>
                 </div>
                 <nav
                     className="footer-column landing-footer-nav"
@@ -59,7 +64,10 @@ export default function Footer({ company = {} }: { company?: Company }) {
                         <PhoneCall size={14} /> 123-4567
                     </a>
                     <a href="https://www.facebook.com/apxlogisticsph" target="_blank" rel="noreferrer">
-                        <span className="apx-facebook-icon" aria-hidden="true">f</span> Facebook
+                        <svg className="apx-facebook-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 8h3V4h-3c-3.3 0-5 1.8-5 5v3H6v4h3v6h4v-6h3.2l.8-4H13V9c0-.7.3-1 1-1Z" />
+                        </svg>
+                        Facebook
                     </a>
                 </div>
                 <div className="footer-column footer-visit">
@@ -78,9 +86,9 @@ export default function Footer({ company = {} }: { company?: Company }) {
                     rights reserved.
                 </span>
                 <div>
-                    <Link href="/privacy-policy">Privacy Policy</Link>
+                    <a href="/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a>
                     <i aria-hidden="true" />
-                    <Link href="/terms-of-use">Terms of Use</Link>
+                    <a href="/terms-of-use" target="_blank" rel="noreferrer">Terms of Use</a>
                 </div>
             </div>
         </footer>
