@@ -7337,6 +7337,11 @@ html {
     padding-block: 28px 24px;
 }
 .site-footer#footer .footer-brand { max-width: 310px; }
+.site-footer#footer .footer-brand-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
 .site-footer#footer .landing-footer-main .footer-logo-tile {
     width: 112px;
     height: 66px;
@@ -7356,10 +7361,14 @@ html {
 }
 .site-footer#footer .footer-brand-tagline {
     display: block;
-    margin-top: 18px;
+    margin-top: 0;
     color: #8ed8ff;
     font-size: 13px;
     letter-spacing: 0.04em;
+}
+.site-footer#footer .footer-brand-tagline span { display: block; }
+@media (max-width: 560px) {
+    .site-footer#footer .footer-brand-top { align-items: flex-start; flex-direction: column; gap: 12px; }
 }
 .site-footer#footer .landing-footer-nav,
 .site-footer#footer .footer-contact,
@@ -7410,13 +7419,16 @@ html {
 .site-footer#footer .footer-contact { gap: 7px; }
 .site-footer#footer .footer-contact h2 { margin-bottom: 4px; }
 .site-footer#footer .apx-facebook-icon {
-    width: 18px;
-    height: 18px;
-    color: transparent;
-    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.95);
-    font-size: 20px;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    color: rgba(255, 255, 255, 0.9);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
-.site-footer#footer .footer-contact a:has(.apx-facebook-icon) { text-decoration: none; }
 .site-footer#footer .footer-visit { gap: 12px; }
 .site-footer#footer .footer-visit a:first-of-type {
     display: flex;
