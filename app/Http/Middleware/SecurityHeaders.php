@@ -23,10 +23,11 @@ class SecurityHeaders
         $fontPolicy = "'self' data:{$viteDevOrigin}";
         $stylePolicy = "'self' 'unsafe-inline'{$viteDevOrigin}";
         $connectPolicy = "'self'{$viteDevOrigin}".($viteDevOrigin ? ' ws://127.0.0.1:5173' : '');
+        $framePolicy = "'self' https://www.openstreetmap.org";
 
         $response->headers->set(
             'Content-Security-Policy',
-            "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src {$imagePolicy}; font-src {$fontPolicy}; style-src {$stylePolicy}; script-src {$scriptPolicy}; connect-src {$connectPolicy}; worker-src 'self' blob:"
+            "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src {$framePolicy}; object-src 'none'; img-src {$imagePolicy}; font-src {$fontPolicy}; style-src {$stylePolicy}; script-src {$scriptPolicy}; connect-src {$connectPolicy}; worker-src 'self' blob:"
         );
 
         if ($request->isSecure()) {
