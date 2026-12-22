@@ -5,8 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <meta name="theme-color" content="#0750b4">
-        <link rel="icon" href="/images/home/apx-favicon-rounded.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/images/home/APX%20logo%20on%20white%20background.png">
+        <link rel="icon" href="/images/home/apx-favicon-rounded.png" type="image/png">
+        <link rel="apple-touch-icon" href="/images/home/apx-favicon-rounded.png">
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
