@@ -15,7 +15,7 @@ const items = [
 
 export default function Header({ active }: { active?: string }) {
     const [open, setOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState('home');
+    const [activeSection, setActiveSection] = useState(active ?? '');
     const menuButton = useRef<HTMLButtonElement>(null);
     const firstLink = useRef<HTMLAnchorElement>(null);
     const scrollTween = useRef<gsap.core.Tween | null>(null);
@@ -119,6 +119,10 @@ export default function Header({ active }: { active?: string }) {
             'contact',
         ];
         const updateActive = () => {
+            if (active !== 'home' && !document.getElementById('home')) {
+                setActiveSection(active ?? '');
+                return;
+            }
             const headerOffset =
                 document.querySelector('.site-header')?.getBoundingClientRect()
                     .height ?? 72;
@@ -126,7 +130,7 @@ export default function Header({ active }: { active?: string }) {
                 window.scrollY +
                 headerOffset +
                 (window.innerHeight - headerOffset) * 0.45;
-            let active = 'home';
+            let detectedActive = 'home';
             sectionOrder.forEach((id) => {
                 const section = document.getElementById(id);
                 if (
@@ -134,7 +138,7 @@ export default function Header({ active }: { active?: string }) {
                     section.getBoundingClientRect().top + window.scrollY <=
                         marker
                 ) {
-                    active = id;
+                    detectedActive = id;
                 }
             });
             if (
@@ -144,10 +148,10 @@ export default function Header({ active }: { active?: string }) {
                     .top ?? Infinity) <
                     window.innerHeight * 0.9
             ) {
-                active = 'contact';
+                detectedActive = 'contact';
             }
             setActiveSection((current) =>
-                current === active ? current : active,
+                current === detectedActive ? current : detectedActive,
             );
         };
         window.addEventListener('scroll', updateActive, { passive: true });
