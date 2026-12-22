@@ -114,8 +114,8 @@ export default function Header({ active }: { active?: string }) {
             'home',
             'about',
             'services',
-            'how-it-works',
             'benefits',
+            'how-it-works',
             'contact',
         ];
         const updateActive = () => {
