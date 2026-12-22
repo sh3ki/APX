@@ -34,7 +34,7 @@ import type { Company } from '@/types/apx';
 // Keep the home page photography in one place so supplied APX assets can be
 // swapped in without changing the section components.
 const landingAssets = {
-    hero: '/images/home/hero-yard.webp',
+    hero: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_54%20AM.png',
     about: '/images/home/about-yard-sunset.png',
     aboutDetail: '/images/home/about-yard-operations.png',
     returns: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_35_51%20AM.png',
@@ -851,23 +851,25 @@ export default function Home({ company }: { company: Company }) {
                 },
             );
 
-            gsap.fromTo(
-                '.apx-device-photo',
-                { x: 64, y: 24, opacity: 0 },
-                {
-                    x: 0,
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.85,
-                    ease: 'power3.out',
-                    immediateRender: false,
-                    scrollTrigger: {
-                        trigger: '#features',
-                        start: 'top 70%',
-                        toggleActions: 'play none none reverse',
+            if (root.querySelector('#features') && root.querySelector('.apx-device-photo')) {
+                gsap.fromTo(
+                    '.apx-device-photo',
+                    { x: 64, y: 24, opacity: 0 },
+                    {
+                        x: 0,
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.85,
+                        ease: 'power3.out',
+                        immediateRender: false,
+                        scrollTrigger: {
+                            trigger: '#features',
+                            start: 'top 70%',
+                            toggleActions: 'play none none reverse',
+                        },
                     },
-                },
-            );
+                );
+            }
             root.querySelectorAll<HTMLElement>('.apx-feature-row').forEach(
                 (feature) => {
                     ScrollTrigger.create({
@@ -1120,7 +1122,6 @@ export default function Home({ company }: { company: Company }) {
                             className="apx-hero-flow-wrap"
                             role="group"
                             aria-label="Booking to completion"
-                            data-hero-reveal
                         >
                             <div className="apx-hero-flow">
                                 <p className="apx-hero-flow-kicker">
