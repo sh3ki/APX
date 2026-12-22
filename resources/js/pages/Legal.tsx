@@ -21,7 +21,7 @@ export default function Legal({
             />
             <PageHero
                 compact
-                image="/images/about/about-hero.webp"
+                image="/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_54%20AM.png"
                 label="APX SYSTEMS LOGISTICS"
                 title={kind}
                 description="Information about the use of this website and submitted service requests."
