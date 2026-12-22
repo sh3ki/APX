@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -44,6 +44,49 @@ const landingAssets = {
     platform: '/images/home/booking-ui.png',
     operations: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_22%20AM.png',
 };
+
+function handleLandingSectionLink(
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+) {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    event.preventDefault();
+    const headerHeight =
+        document.querySelector('.site-header')?.getBoundingClientRect().height ?? 72;
+    const destinationY = Math.max(
+        0,
+        section.getBoundingClientRect().top + window.scrollY - headerHeight,
+    );
+    window.history.pushState(
+        null,
+        '',
+        `${window.location.pathname}#${sectionId}`,
+    );
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.scrollTo({ top: destinationY, behavior: 'auto' });
+        return;
+    }
+
+    const rootStyle = document.documentElement.style;
+    const previousScrollBehavior = rootStyle.scrollBehavior;
+    rootStyle.scrollBehavior = 'auto';
+    const scrollPosition = { y: window.scrollY };
+    const distance = Math.abs(destinationY - scrollPosition.y);
+    gsap.to(scrollPosition, {
+        y: destinationY,
+        duration: gsap.utils.clamp(1.15, 2.25, distance / 1500),
+        ease: 'power2.inOut',
+        overwrite: true,
+        onUpdate: () => window.scrollTo(0, scrollPosition.y),
+        onComplete: () => {
+            rootStyle.scrollBehavior = previousScrollBehavior;
+            window.scrollTo(0, destinationY);
+        },
+    });
+}
 
 const inquiryOptions = [
     ['booking', 'Booking and scheduling'],
@@ -1197,7 +1240,11 @@ export default function Home({ company }: { company: Company }) {
                                     </li>
                                 ))}
                             </ul>
-                            <a className="apx-about-link" href="#services">
+                            <a
+                                className="apx-about-link"
+                                href="#services"
+                                onClick={(event) => handleLandingSectionLink(event, 'services')}
+                            >
                                 See Our Services
                                 <ArrowRight size={17} aria-hidden="true" />
                             </a>
@@ -1358,7 +1405,11 @@ export default function Home({ company }: { company: Company }) {
                                 and keep each yard transaction on schedule.
                             </p>
                         </div>
-                        <a className="apx-benefit-link" href="#how-it-works">
+                        <a
+                            className="apx-benefit-link"
+                            href="#how-it-works"
+                            onClick={(event) => handleLandingSectionLink(event, 'how-it-works')}
+                        >
                             Explore how it works <ArrowRight size={18} />
                         </a>
                     </div>
