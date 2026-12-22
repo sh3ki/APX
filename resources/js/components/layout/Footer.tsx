@@ -1,10 +1,10 @@
 import { Link } from '@inertiajs/react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone, PhoneCall, Smartphone } from 'lucide-react';
 import type { Company } from '@/types/apx';
 
 export default function Footer({ company = {} }: { company?: Company }) {
     return (
-        <footer className="site-footer" id="contact">
+        <footer className="site-footer" id="footer">
             <div className="footer-main landing-footer-main container">
                 <div className="footer-brand">
                     <Link
@@ -39,22 +39,24 @@ export default function Footer({ company = {} }: { company?: Company }) {
                 </nav>
                 <div className="footer-column footer-contact">
                     <h2>APX Systems Logistics</h2>
-                    {company.contact_email && (
-                        <a href={`mailto:${company.contact_email}`}>
-                            <Mail size={14} /> {company.contact_email}
-                        </a>
-                    )}
-                    {company.contact_phone && (
-                        <a href={`tel:${company.contact_phone}`}>
-                            <Phone size={14} /> {company.contact_phone}
-                        </a>
-                    )}
-                    {(company.office_address || company.yard_address) && (
-                        <span>
-                            <MapPin size={14} />{' '}
-                            {company.office_address || company.yard_address}
-                        </span>
-                    )}
+                    <a href="mailto:apxlogistics@gmail.com">
+                        <Mail size={14} /> apxlogistics@gmail.com
+                    </a>
+                    <a href="mailto:info@apxlogistics.com">
+                        <Mail size={14} /> info@apxlogistics.com
+                    </a>
+                    <a href="tel:09123456879">
+                        <Smartphone size={14} /> 09123456879
+                    </a>
+                    <a href="tel:1234567">
+                        <PhoneCall size={14} /> 123-4567
+                    </a>
+                    <a href="https://www.facebook.com/apxlogisticsph" target="_blank" rel="noreferrer">
+                        <span className="apx-facebook-icon" aria-hidden="true">f</span> Facebook
+                    </a>
+                    <a href="https://maps.app.goo.gl/uhWCzdsJyzPTsnRv7" target="_blank" rel="noreferrer">
+                        <MapPin size={14} /> Front of Toyota Phils beside Daystar Industrial, Pulong, Brgy. Sta. Cruz, Sta. Rosa, Laguna
+                    </a>
                 </div>
             </div>
             <div className="footer-bottom container">
