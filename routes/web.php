@@ -9,6 +9,7 @@ Route::controller(PublicSiteController::class)->group(function () {
     Route::get('/', 'home')->name('home');
     Route::get('/privacy-policy', 'privacy')->name('privacy');
     Route::get('/terms-of-use', 'terms')->name('terms');
+    Route::post('/contact', 'submitInquiry')->name('contact.submit');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdministrator::class])->controller(AdminPortalController::class)->group(function () {
