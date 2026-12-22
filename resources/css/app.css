@@ -7138,7 +7138,8 @@ html {
 }
 .apx-contact-form .button {
     grid-column: 1 / -1;
-    justify-self: start;
+    width: 100%;
+    justify-self: stretch;
     min-height: 46px;
 }
 .apx-contact-map {
