@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,12 +12,19 @@ import {
     CircleChevronsDown,
     Clock3,
     CreditCard,
+    ChevronDown,
     FileCheck2,
     Layers3,
     Truck,
     Container,
     Warehouse,
     Workflow,
+    Mail,
+    MapPin,
+    Phone,
+    PhoneCall,
+    Smartphone,
+    Send,
 } from 'lucide-react';
 import PublicLayout from '@/components/layout/PublicLayout';
 import SectionLabel from '@/components/shared/SectionLabel';
@@ -35,8 +42,114 @@ const landingAssets = {
     safekeeping: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_49%20AM.png',
     worker: '/images/home/68aeef93-b868-4bab-b242-c9405a6982da.png',
     platform: '/images/home/booking-ui.png',
-    operations: '/images/home/operations-sunset.webp',
+    operations: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_22%20AM.png',
 };
+
+const inquiryOptions = [
+    ['booking', 'Booking and scheduling'],
+    ['payments', 'Payments'],
+    ['yard-operations', 'Yard operations'],
+    ['partnership', 'Partnership'],
+    ['other', 'Other'],
+] as const;
+
+function InquiryTypeSelect({ name }: { name: string }) {
+    const [open, setOpen] = useState(false);
+    const [value, setValue] = useState('');
+    const wrapperRef = useRef<HTMLDivElement>(null);
+    const selected = inquiryOptions.find(([option]) => option === value)?.[1];
+
+    useEffect(() => {
+        const handlePointerDown = (event: PointerEvent) => {
+            if (!wrapperRef.current?.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        };
+        document.addEventListener('pointerdown', handlePointerDown);
+        return () => document.removeEventListener('pointerdown', handlePointerDown);
+    }, []);
+
+    return (
+        <div className={`apx-select${open ? ' is-open' : ''}`} ref={wrapperRef}>
+            <button
+                type="button"
+                className="apx-select-trigger"
+                aria-haspopup="listbox"
+                aria-expanded={open}
+                onClick={() => setOpen((current) => !current)}
+            >
+                <span className={!selected ? 'is-placeholder' : ''}>
+                    {selected || 'Select an inquiry type'}
+                </span>
+                <ChevronDown size={18} aria-hidden="true" />
+            </button>
+            {open && (
+                <div className="apx-select-menu" role="listbox">
+                    {inquiryOptions.map(([option, label]) => (
+                        <button
+                            type="button"
+                            role="option"
+                            aria-selected={value === option}
+                            className={value === option ? 'is-selected' : ''}
+                            key={option}
+                            onClick={() => {
+                                setValue(option);
+                                setOpen(false);
+                            }}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+            )}
+            <input type="hidden" name={name} value={value} required />
+        </div>
+    );
+}
+
+function MobilePhoneInput() {
+    const [value, setValue] = useState('09');
+
+    const formatPhone = (input: string) => {
+        let digits = input.replace(/\D/g, '');
+        if (!digits.startsWith('09')) {
+            digits = `09${digits.replace(/^0+/, '')}`;
+        }
+        digits = digits.slice(0, 11);
+        return digits.replace(
+            /^(\d{4})(\d{0,3})(\d{0,4}).*$/,
+            (_, first, middle, last) =>
+                [first, middle, last].filter(Boolean).join(' '),
+        );
+    };
+
+    return (
+        <div className="apx-phone-input-wrap">
+            <input
+                type="text"
+                name="phone"
+                value={value}
+                required
+                inputMode="numeric"
+                autoComplete="tel"
+                maxLength={14}
+                placeholder="12 345 6789"
+                onChange={(event) => setValue(formatPhone(event.target.value))}
+                onKeyDown={(event) => {
+                    if (
+                        !/[0-9]/.test(event.key) &&
+                        !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(event.key)
+                    ) {
+                        event.preventDefault();
+                    }
+                }}
+            />
+            {value === '09' && (
+                <span className="apx-phone-hint" aria-hidden="true">00 000 0000</span>
+            )}
+        </div>
+    );
+}
 
 const services = [
     {
@@ -550,6 +663,27 @@ export default function Home({ company }: { company: Company }) {
                     },
                     0,
                 );
+            root.querySelectorAll<HTMLElement>('.apx-benefit-row').forEach(
+                (row, index) => {
+                    gsap.fromTo(
+                        row,
+                        { y: 22, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.55,
+                            delay: index * 0.06,
+                            ease: 'power2.out',
+                            immediateRender: false,
+                            scrollTrigger: {
+                                trigger: row,
+                                start: 'top 88%',
+                                toggleActions: 'play none none reverse',
+                            },
+                        },
+                    );
+                },
+            );
 
             if (!compactAboutMotion) {
                 gsap.to('.apx-about-photo img', {
@@ -620,27 +754,12 @@ export default function Home({ company }: { company: Company }) {
                 });
             });
 
-            const verticalProcess =
-                window.matchMedia('(max-width: 760px)').matches;
-            gsap.fromTo(
-                '.apx-process-line-fill',
-                verticalProcess ? { scaleY: 0 } : { scaleX: 0 },
-                {
-                    ...(verticalProcess ? { scaleY: 1 } : { scaleX: 1 }),
-                    ease: 'none',
-                    transformOrigin: verticalProcess
-                        ? 'top center'
-                        : 'left center',
-                    scrollTrigger: {
-                        trigger: '#how-it-works',
-                        start: 'top 62%',
-                        end: 'bottom 52%',
-                        scrub: 0.45,
-                    },
-                },
+            const processSteps = Array.from(
+                root.querySelectorAll<HTMLElement>('.apx-step'),
             );
-            const processIsMobile =
-                window.matchMedia('(max-width: 760px)').matches;
+            const processLineFill = root.querySelector<HTMLElement>(
+                '.apx-process-line-fill',
+            );
             root.querySelectorAll<HTMLElement>('.apx-step').forEach(
                 (step, index) => {
                     gsap.fromTo(
@@ -653,24 +772,38 @@ export default function Home({ company }: { company: Company }) {
                             ease: 'power2.out',
                             immediateRender: false,
                             scrollTrigger: {
-                                trigger: processIsMobile
-                                    ? step
-                                    : '#how-it-works',
-                                start: processIsMobile
-                                    ? 'top 85%'
-                                    : `top ${78 - index * 7}%`,
+                                trigger: step,
+                                start: 'top 80%',
                                 toggleActions: 'play none none reverse',
                             },
                         },
                     );
                     ScrollTrigger.create({
-                        trigger: processIsMobile ? step : '#how-it-works',
-                        start: processIsMobile
-                            ? 'top 64%'
-                            : `top ${72 - index * 7}%`,
-                        end: processIsMobile ? 'bottom 42%' : undefined,
-                        onToggle: (self) =>
-                            step.classList.toggle('is-active', self.isActive),
+                        trigger: step,
+                        start: 'top 60%',
+                        onEnter: () => {
+                            step.classList.add('is-active');
+                            if (processLineFill) {
+                                gsap.to(processLineFill, {
+                                    scaleY: (index + 1) / processSteps.length,
+                                    duration: 0.45,
+                                    delay: 0.25,
+                                    ease: 'power2.out',
+                                    overwrite: 'auto',
+                                });
+                            }
+                        },
+                        onLeaveBack: () => {
+                            step.classList.remove('is-active');
+                            if (processLineFill) {
+                                gsap.to(processLineFill, {
+                                    scaleY: index / processSteps.length,
+                                    duration: 0.35,
+                                    ease: 'power2.out',
+                                    overwrite: 'auto',
+                                });
+                            }
+                        },
                     });
                 },
             );
@@ -1027,12 +1160,12 @@ export default function Home({ company }: { company: Company }) {
                             </div>
                             <div className="apx-about-caption">
                                 <strong>APX SYSTEMS LOGISTICS</strong>
-                                <span>CONNECTED YARD OPERATIONS</span>
+                                <span>CONTAINER YARD OPERATIONS</span>
                             </div>
                         </div>
                         <div className="apx-about-copy">
                             <SectionLabel>
-                                ABOUT APX &mdash; CONNECTED YARD OPERATIONS
+                                ABOUT APX &mdash; CONTAINER YARD OPERATIONS
                             </SectionLabel>
                             <h2 id="about-title">
                                 <span className="apx-about-title-line">
@@ -1214,16 +1347,17 @@ export default function Home({ company }: { company: Company }) {
                     </div>
                     <div className="apx-benefit-heading">
                         <SectionLabel>WHY SCHEDULE AHEAD</SectionLabel>
-                        <h2 id="benefits-title" data-reveal>
-                            Better Timing Keeps
-                            <br />
-                            <em>Business Moving.</em>
-                        </h2>
-                        <p data-reveal>
-                            A shared schedule helps reduce waiting, improve
-                            coordination, and give you a smoother, more reliable
-                            yard experience.
-                        </p>
+                        <div data-reveal>
+                            <h2 id="benefits-title">
+                                Better Planning.
+                                <br />
+                                <em>Smoother Operations.</em>
+                            </h2>
+                            <p>
+                                Reserve your timeslot, reduce unnecessary waiting,
+                                and keep each yard transaction on schedule.
+                            </p>
+                        </div>
                         <a className="apx-benefit-link" href="#how-it-works">
                             Explore how it works <ArrowRight size={18} />
                         </a>
@@ -1236,7 +1370,6 @@ export default function Home({ company }: { company: Company }) {
                                     <h3>{title}</h3>
                                     <p>{text}</p>
                                 </div>
-                                <ArrowRight size={17} />
                             </article>
                         ))}
                     </div>
@@ -1249,13 +1382,18 @@ export default function Home({ company }: { company: Company }) {
                 >
                     <div className="apx-process-intro">
                         <SectionLabel light>HOW IT WORKS</SectionLabel>
-                        <h2 id="process-title">
-                            From Booking to Yard Completion.
-                        </h2>
-                        <p>
-                            A simple, connected flow that keeps your container
-                            transactions organized and on schedule.
-                        </p>
+                        <div data-reveal>
+                            <h2 id="process-title">
+                                From Booking to{' '}
+                                <span className="apx-process-title-nowrap">
+                                    Yard Completion.
+                                </span>
+                            </h2>
+                            <p>
+                                Each step is designed to reduce delays and keep your
+                                container move on track.
+                            </p>
+                        </div>
                     </div>
                     <div className="apx-process-track">
                         <div className="apx-process-line">
@@ -1266,10 +1404,12 @@ export default function Home({ company }: { company: Company }) {
                                 <span className="apx-step-icon">
                                     <Icon size={27} strokeWidth={1.8} />
                                 </span>
-                                <span className="apx-step-number">
-                                    0{index + 1}
-                                </span>
-                                <h3>{title}</h3>
+                                <div className="apx-step-heading">
+                                    <span className="apx-step-number">
+                                        0{index + 1}
+                                    </span>
+                                    <h3>{title}</h3>
+                                </div>
                                 <p>{text}</p>
                             </article>
                         ))}
@@ -1330,20 +1470,27 @@ export default function Home({ company }: { company: Company }) {
                         aria-hidden="true"
                     />
                     <div className="apx-operations-shade" aria-hidden="true" />
+                    <span
+                        className="apx-operations-stripe-light"
+                        aria-hidden="true"
+                    />
+                    <span
+                        className="apx-operations-stripe-blue"
+                        aria-hidden="true"
+                    />
                     <div className="apx-operations-copy container">
                         <div data-reveal>
                             <SectionLabel light>
-                                OPERATIONS, CONNECTED
+                                APX LOGISTICS
                             </SectionLabel>
                             <h2 id="operations-title">
-                                One Connected Journey.
+                                One Platform.
                                 <br />
-                                <em>From Booking to Completion.</em>
+                                <em>Book, Coordinate, Complete.</em>
                             </h2>
                             <p>
-                                Booking, payment, queueing, and yard operations
-                                work together to give you a clearer, faster, and
-                                more reliable container transaction.
+                                Manage each yard step through a simpler, more
+                                efficient operating process.
                             </p>
                         </div>
                         <div className="apx-signals">
@@ -1357,6 +1504,90 @@ export default function Home({ company }: { company: Company }) {
                                     <strong>{label}</strong>
                                 </div>
                             ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section
+                    className="apx-contact"
+                    id="contact"
+                    aria-labelledby="contact-title"
+                >
+                    <div className="apx-contact-inner container">
+                        <div className="apx-contact-info">
+                            <SectionLabel>CONTACT APX LOGISTICS</SectionLabel>
+                            <h2 id="contact-title">
+                                Connect With the APX Team.
+                            </h2>
+                            <p>
+                                Have a question about booking, payments, or yard
+                                operations? Our team is ready to help.
+                            </p>
+                            <div className="apx-contact-details">
+                                <a href="mailto:apxlogistics@gmail.com">
+                                    <Mail size={20} />
+                                    <span>apxlogistics@gmail.com</span>
+                                </a>
+                                <a href="mailto:info@apxlogistics.com">
+                                    <Mail size={20} />
+                                    <span>info@apxlogistics.com</span>
+                                </a>
+                                <a href="tel:09123456879">
+                                    <Smartphone size={20} />
+                                    <span>09123456879</span>
+                                </a>
+                                <a href="tel:1234567">
+                                    <PhoneCall size={20} />
+                                    <span>123-4567</span>
+                                </a>
+                                <a href="https://www.facebook.com/apxlogisticsph" target="_blank" rel="noreferrer">
+                                    <span className="apx-facebook-icon" aria-hidden="true">f</span>
+                                    <span>facebook.com/apxlogisticsph</span>
+                                </a>
+                                <a href="https://maps.app.goo.gl/uhWCzdsJyzPTsnRv7" target="_blank" rel="noreferrer">
+                                    <MapPin size={20} />
+                                    <span>Front of Toyota Phils beside Daystar Industrial, Pulong, Brgy. Sta. Cruz, Sta. Rosa, Laguna</span>
+                                </a>
+                            </div>
+                            <div className="apx-contact-map" aria-label="APX Logistics location map">
+                                <iframe
+                                    title="APX Logistics location"
+                                    src="https://www.openstreetmap.org/export/embed.html?bbox=121.080605%2C14.272566%2C121.083805%2C14.274966&layer=mapnik&marker=14.273766%2C121.082205"
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                />
+                            </div>
+                        </div>
+                        <div className="apx-contact-panel">
+                            <form
+                                className="apx-contact-form"
+                                onSubmit={(event) => {
+                                    event.preventDefault();
+                                    router.post('/contact', new FormData(event.currentTarget), {
+                                        preserveScroll: true,
+                                    });
+                                }}
+                            >
+                                <label>
+                                    <span>Email <b aria-hidden="true">*</b></span>
+                                    <input type="email" name="email" required placeholder="youremail@domain.com" />
+                                </label>
+                                <label>
+                                    <span>Phone number <b aria-hidden="true">*</b></span>
+                                    <MobilePhoneInput />
+                                </label>
+                                <label className="apx-contact-form-full">
+                                    <span>Inquiry type <b aria-hidden="true">*</b></span>
+                                    <InquiryTypeSelect name="inquiry_type" />
+                                </label>
+                                <label className="apx-contact-form-full">
+                                    <span>Message <b aria-hidden="true">*</b></span>
+                                    <textarea name="message" required rows={5} placeholder="How can we help?" />
+                                </label>
+                                <button type="submit" className="button button-primary">
+                                    Send inquiry <Send size={17} />
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </section>
