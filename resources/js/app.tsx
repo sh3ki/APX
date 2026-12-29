@@ -16,7 +16,9 @@ const appName = import.meta.env.VITE_APP_NAME || 'APX Logistics';
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) =>
-        name.startsWith('auth/')
+        name === 'auth/forgot-password'
+            ? null
+            : name.startsWith('auth/')
             ? AuthLayout
             : name.startsWith('admin/')
               ? AdminLayout
