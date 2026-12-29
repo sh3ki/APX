@@ -19,7 +19,7 @@ export default function Login({ status, canResetPassword }: Props) {
             <Head title="Log in" />
 
             <Form
-                action="/admin/login"
+                action="/login"
                 method="post"
                 resetOnSuccess={['password']}
                 className="flex flex-col gap-6"
@@ -47,7 +47,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     <Label htmlFor="password">Password</Label>
                                     {canResetPassword && (
                                         <TextLink
-                                            href="/admin/forgot-password"
+                                            href="/forgot-password"
                                             className="ml-auto text-sm"
                                             tabIndex={5}
                                         >
