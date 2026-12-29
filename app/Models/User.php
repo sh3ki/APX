@@ -27,7 +27,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password', 'role', 'is_active'])]
+#[Fillable(['name', 'email', 'username', 'password', 'role', 'is_active', 'company_name', 'business_address', 'company_type', 'contact_person', 'position', 'mobile_number', 'registration_status'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
@@ -37,6 +37,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function isAdministrator(): bool
     {
         return $this->is_active && $this->role === 'admin';
+    }
+
+    public function registrationAttachments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(RegistrationAttachment::class);
     }
 
     /**
