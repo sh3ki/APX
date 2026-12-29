@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminPortalController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Middleware\EnsureAdministrator;
+use App\Http\Controllers\GoogleAuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(PublicSiteController::class)->group(function () {
@@ -11,6 +12,9 @@ Route::controller(PublicSiteController::class)->group(function () {
     Route::get('/terms-of-use', 'terms')->name('terms');
     Route::post('/contact', 'submitInquiry')->name('contact.submit');
 });
+
+Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('google.redirect');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('google.callback');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdministrator::class])->controller(AdminPortalController::class)->group(function () {
     Route::get('/dashboard', 'dashboard')->name('dashboard');
