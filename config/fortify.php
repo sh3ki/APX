@@ -86,7 +86,7 @@ return [
     |
     */
 
-    'prefix' => 'admin',
+    'prefix' => '',
 
     'domain' => null,
 
@@ -161,6 +161,7 @@ return [
     */
 
     'features' => [
+        Features::registration(),
         Features::resetPasswords(),
     ],
 
