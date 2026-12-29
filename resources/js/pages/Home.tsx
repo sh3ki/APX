@@ -1622,7 +1622,7 @@ export default function Home({ company }: { company: Company }) {
                             >
                                 <label>
                                     <span>Email <b aria-hidden="true">*</b></span>
-                                    <input type="email" name="email" required placeholder="youremail@domain.com" />
+                                    <input type="email" name="email" required placeholder="company@email.com" />
                                 </label>
                                 <label>
                                     <span>Phone number <b aria-hidden="true">*</b></span>
