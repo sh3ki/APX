@@ -18,9 +18,17 @@ class ClientDashboardController extends Controller
 {
     public function __invoke(Request $request): Response|\Illuminate\Http\RedirectResponse
     {
-        return $request->user()?->isAdministrator()
-            ? redirect('/admin/dashboard')
-            : $this->home($request);
+        $user = $request->user();
+
+        if ($user?->isContainerYardAdministrator() && $user->containerYard) {
+            return redirect('/'.$user->containerYard->code.'/dashboard');
+        }
+
+        if ($user?->isAdministrator()) {
+            return redirect('/admin/dashboard');
+        }
+
+        return $this->home($request);
     }
 
     public function home(Request $request): Response
@@ -34,7 +42,7 @@ class ClientDashboardController extends Controller
                 ->where('user_id', $user->id)->latest()->get(),
             'bookingOptions' => [
                 'yards' => ContainerYard::where('is_active', true)->orderBy('name')->get(['id', 'name', 'code']),
-                'shippingLines' => ShippingLine::where('is_active', true)->orderBy('name')->get(['id', 'name', 'code']),
+                'shippingLines' => ShippingLine::where('is_active', true)->orderBy('name')->get(['id', 'name', 'code', 'container_yard_id']),
                 'containerTypes' => ContainerType::where('is_active', true)->orderBy('name')->get(['id', 'name', 'code', 'size', 'type']),
                 'affiliations' => Affiliation::where('is_active', true)->orderBy('name')->get(['id', 'name', 'code']),
                 'slots' => ContainerYardBookingSlot::where('is_available', true)
@@ -67,6 +75,7 @@ class ClientDashboardController extends Controller
             abort_unless($slot->container_yard_id === (int) $data['container_yard_id'], 422, 'The selected slot does not belong to that yard.');
             abort_unless($slot->is_available && $slot->reserved_count < $slot->capacity, 422, 'The selected time slot is no longer available.');
             abort_unless(ContainerYard::whereKey($data['container_yard_id'])->where('is_active', true)->exists(), 422, 'The selected yard is unavailable.');
+            abort_unless(ShippingLine::whereKey($data['shipping_line_id'])->where('is_active', true)->where(function ($query) use ($data) { $query->whereNull('container_yard_id')->orWhere('container_yard_id', $data['container_yard_id']); })->exists(), 422, 'The selected shipping line is not available for that yard.');
 
             $booking = YardBooking::create([
                 ...$data,
