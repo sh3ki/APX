@@ -43,6 +43,8 @@ class CreateNewUser implements CreatesNewUsers
                 'username' => strtolower($input['username']),
                 'password' => $input['password'],
                 'role' => 'client',
+                'is_admin' => false,
+                'is_container_yard_admin' => false,
                 'is_active' => false,
                 'company_name' => $input['company_name'],
                 'business_address' => $input['business_address'],
