@@ -5,6 +5,7 @@ namespace App\Actions\Fortify;
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
 use App\Models\User;
+use App\Models\Wallet;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -49,8 +50,9 @@ class CreateNewUser implements CreatesNewUsers
                 'contact_person' => $input['contact_person'],
                 'position' => $input['position'],
                 'mobile_number' => $input['mobile_number'],
-                'registration_status' => 'pending',
+                'registration_status' => User::REGISTRATION_PENDING,
             ]);
+            Wallet::create(['user_id' => $user->id, 'balance' => 0, 'currency' => 'PHP']);
 
             foreach ($input['attachments'] ?? [] as $attachment) {
                 $path = $attachment->store("registration-documents/{$user->id}", 'private');
