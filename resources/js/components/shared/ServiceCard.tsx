@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 import type { Service } from '@/types/apx';
 import ServiceIcon from '@/components/shared/ServiceIcon';
@@ -33,14 +33,6 @@ export default function ServiceCard({ service }: { service: Service }) {
                         className="text-link"
                     >
                         Learn More <ArrowRight size={16} />
-                    </Link>
-                    <Link
-                        href={`/booking?service=${encodeURIComponent(service.slug)}`}
-                        className="service-book"
-                        aria-label={`Book ${service.name}`}
-                    >
-                        <CalendarDays size={14} />
-                        Book this service
                     </Link>
                 </div>
             </div>
