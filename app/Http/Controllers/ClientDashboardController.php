@@ -36,7 +36,7 @@ class ClientDashboardController extends Controller
         $user = $request->user();
         $wallet = Wallet::firstOrCreate(['user_id' => $user->id], ['balance' => 0, 'currency' => 'PHP']);
 
-        return Inertia::render('client/Dashboard', [
+        return Inertia::render('client/BookingDashboard', [
             'wallet' => $wallet,
             'bookings' => YardBooking::with(['yard', 'shippingLine', 'containerType', 'bookingSlot', 'affiliation'])
                 ->where('user_id', $user->id)->latest()->get(),
