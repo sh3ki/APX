@@ -52,11 +52,15 @@
 .apx-confirm-modal { position: relative; width: min(420px,100%); padding: 28px; border: 1px solid #d9e4ef; border-radius: 12px; background: #fff; box-shadow: 0 24px 70px rgba(0,16,40,.35); color: #132940; }
 .apx-confirm-modal h2 { margin: 0 0 8px; font-size: 22px; }
 .apx-confirm-modal p { margin: 0; color: #60748c; line-height: 1.55; }
+.apx-confirm-title { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+.apx-confirm-icon { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; border-radius: 50%; background: #fff0f0; color: #c62828; }
+.apx-confirm-title h2 { margin: 0; }
 .apx-confirm-close { position: absolute; top: 14px; right: 14px; border: 0; background: transparent; color: #6c7f94; cursor: pointer; }
 .apx-confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
 .apx-confirm-actions button { min-height: 40px; padding: 9px 16px; border-radius: 5px; font-weight: 800; cursor: pointer; }
 .apx-confirm-cancel { border: 1px solid #c8d7e8; background: #fff; color: #53677d; }
-.apx-confirm-primary { border: 0; background: #c62828; color: #fff; }
+.apx-confirm-primary { display: inline-flex; align-items: center; gap: 7px; border: 0; background: #c62828; color: #fff; }
+.apx-confirm-primary:hover { background: #a91f1f; }
 .apx-client-dashboard { min-height: 100vh; background: #eef5ff; }
 .client-dashboard-content { max-width: 1320px; margin: 0 auto; padding: 46px 28px 70px; }
 .client-dashboard-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
@@ -6597,7 +6601,7 @@ html {
     overflow: hidden;
     color: #fff;
     background:
-        linear-gradient(110deg, rgba(4, 31, 65, .94), rgba(5, 64, 137, .78) 48%, rgba(5, 28, 59, .92)),
+        linear-gradient(110deg, rgba(4, 31, 65, .985), rgba(5, 64, 137, .93) 48%, rgba(5, 28, 59, .975)),
         url('/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_54%20AM.png') center / cover fixed;
 }
 .apx-client-dashboard::before,
