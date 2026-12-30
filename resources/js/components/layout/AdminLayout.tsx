@@ -3,6 +3,8 @@ import {
     ClipboardList,
     LayoutDashboard,
     Mail,
+    UserCheck,
+    Users,
     Settings,
     Wrench,
 } from 'lucide-react';
@@ -13,6 +15,8 @@ const links = [
     ['/admin/dashboard', 'Dashboard', LayoutDashboard],
     ['/admin/bookings', 'Bookings', ClipboardList],
     ['/admin/inquiries', 'Inquiries', Mail],
+    ['/admin/users', 'Users', Users],
+    ['/admin/registrations', 'Registrations', UserCheck],
     ['/admin/services', 'Services', Wrench],
     ['/admin/settings', 'Settings', Settings],
 ] as const;
