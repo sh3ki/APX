@@ -27,7 +27,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'profile_picture_path', 'google_id', 'username', 'password', 'role', 'is_active', 'is_container_yard_admin', 'container_yard_id', 'company_name', 'business_address', 'company_type', 'contact_person', 'position', 'mobile_number', 'registration_status'])]
+#[Fillable(['name', 'email', 'profile_picture_path', 'google_id', 'username', 'password', 'role', 'is_active', 'is_admin', 'is_container_yard_admin', 'container_yard_id', 'company_name', 'business_address', 'company_type', 'contact_person', 'position', 'mobile_number', 'registration_status'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
@@ -43,9 +43,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     protected static function booted(): void
     {
         static::saving(function (self $user): void {
-            if ($user->is_container_yard_admin) {
+            if ($user->is_admin && $user->is_container_yard_admin) {
+                throw new \InvalidArgumentException('A user cannot be both an admin and a container-yard admin.');
+            }
+            if ($user->is_admin) {
+                $user->role = 'admin';
+            } elseif ($user->is_container_yard_admin) {
                 $user->role = 'yard_admin';
-            } elseif ($user->role === 'yard_admin') {
+            } else {
                 $user->role = 'client';
             }
         });
@@ -53,12 +58,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     public function isAdministrator(): bool
     {
-        return $this->is_active && $this->role === 'admin';
+        return $this->is_active && $this->is_admin && ! $this->is_container_yard_admin;
     }
 
     public function isContainerYardAdministrator(): bool
     {
-        return $this->is_active && $this->is_container_yard_admin && $this->role === 'yard_admin';
+        return $this->is_active && $this->is_container_yard_admin && ! $this->is_admin;
     }
 
     public function registrationAttachments(): \Illuminate\Database\Eloquent\Relations\HasMany
@@ -91,6 +96,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return [
             'email_verified_at' => 'datetime',
             'is_active' => 'boolean',
+            'is_admin' => 'boolean',
             'is_container_yard_admin' => 'boolean',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
