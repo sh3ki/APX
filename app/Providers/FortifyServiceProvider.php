@@ -37,7 +37,7 @@ class FortifyServiceProvider extends ServiceProvider
                 ->orWhereRaw('LOWER(username) = ?', [$identity])
                 ->first();
 
-            return $user && $user->isAdministrator() && Hash::check((string) $request->input('password'), $user->password) ? $user : null;
+            return $user && $user->is_active && Hash::check((string) $request->input('password'), $user->password) ? $user : null;
         });
         $this->configureActions();
         $this->configureViews();
