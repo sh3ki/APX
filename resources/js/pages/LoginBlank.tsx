@@ -1,7 +1,9 @@
-import { Form, Head, Link } from '@inertiajs/react';
-import { ArrowRight, ChevronDown, Clock3, Eye, EyeOff, FileCheck2, Layers3, LogIn, Send, Upload, X } from 'lucide-react';
+import { Form, Head, Link, usePage } from '@inertiajs/react';
+import { ArrowRight, ChevronDown, Clock3, Eye, EyeOff, FileCheck2, Layers3, LoaderCircle, LogIn, Send, Upload, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Header from '@/components/layout/Header';
+import { Toaster } from '@/components/ui/sonner';
+import { toast } from 'sonner';
 
 export default function LoginBlank() {
     const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -11,6 +13,7 @@ export default function LoginBlank() {
     const [companyType, setCompanyType] = useState('');
     const [companyTypeOpen, setCompanyTypeOpen] = useState(false);
     const companyTypeRef = useRef<HTMLDivElement>(null);
+    const page = usePage<{ flash?: { success?: string } }>();
 
     useEffect(() => {
         const closeDropdown = (event: PointerEvent) => {
@@ -19,6 +22,10 @@ export default function LoginBlank() {
         document.addEventListener('pointerdown', closeDropdown);
         return () => document.removeEventListener('pointerdown', closeDropdown);
     }, []);
+
+    useEffect(() => {
+        if (page.props.flash?.success) toast.success(page.props.flash.success);
+    }, [page.props.flash?.success]);
 
     const formatMobileNumber = (value: string) => {
         let digits = value.replace(/\D/g, '');
@@ -33,6 +40,7 @@ export default function LoginBlank() {
         <>
             <Head title="Log in" />
             <main className="apx-login-page">
+                <Toaster position="top-right" />
                 <div className="apx-login-backdrop" aria-hidden="true" />
                 <div className="apx-login-diagonal" aria-hidden="true" />
                 <Header />
@@ -55,7 +63,7 @@ export default function LoginBlank() {
                         </div>
                         <h1 id="login-title">{mode === 'login' ? 'Welcome to APX.' : 'Register to APX'}</h1>
                         <p>{mode === 'login' ? 'Log in to manage bookings, wallets, and container transactions.' : 'Submit all the details below for account approval'}</p>
-                        <Form action={mode === 'login' ? '/login' : '/register'} method="post" encType="multipart/form-data" resetOnSuccess={['password', 'password_confirmation']}>
+                        <Form action={mode === 'login' ? '/login' : '/register'} method="post" encType="multipart/form-data" resetOnSuccess={['password', 'password_confirmation']} onError={() => toast.error(mode === 'register' ? 'Please correct the highlighted registration fields.' : 'Unable to sign in with those credentials.')}>
                         {({ processing, errors }) => (
                             <div className={`apx-login-fields${mode === 'register' ? ' apx-registration-fields' : ''}`}>
                                 {mode === 'register' && (
@@ -101,7 +109,7 @@ export default function LoginBlank() {
                                 )}
                                 {mode === 'register' && <label><span>Company documents <small className="apx-upload-hint">(PDF only · max 10 MB each · up to 3 files)</small></span><input className="apx-file-input" type="file" name="attachments[]" accept="application/pdf,.pdf" multiple onChange={(event) => setAttachments(Array.from(event.target.files ?? []).slice(0, 3))} />{attachments.length > 0 && <div className="apx-upload-list">{attachments.map((file, index) => <span key={`${file.name}-${index}`}><Upload size={14} />{file.name}<button type="button" aria-label={`Remove ${file.name}`} onClick={() => setAttachments((current) => current.filter((_, fileIndex) => fileIndex !== index))}><X size={14} /></button></span>)}</div>}{errors.attachments && <small>{errors.attachments}</small>}{errors['attachments.0'] && <small>{errors['attachments.0']}</small>}</label>}
                                 <button className="apx-login-submit" type="submit" disabled={processing}>
-                                    {mode === 'login' ? <LogIn size={17} /> : <Send size={17} />} {processing ? (mode === 'login' ? 'Signing in...' : 'Submitting registration...') : (mode === 'login' ? 'Log in' : 'Submit Registration')}
+                                    {processing ? <LoaderCircle className="apx-submit-spinner" size={17} /> : (mode === 'login' ? <LogIn size={17} /> : <Send size={17} />)} {processing ? (mode === 'login' ? 'Signing in...' : 'Submitting registration...') : (mode === 'login' ? 'Log in' : 'Submit Registration')}
                                 </button>
                                 <div className="apx-auth-divider"><span>or continue with</span></div>
                                 <button className="apx-google-button" type="button" onClick={() => { window.location.href = '/auth/google'; }}>
