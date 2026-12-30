@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        DB::table('users')->updateOrInsert(
+            ['email' => 'admin@tbscontainermnl.com'],
+            [
+                'name' => 'System Administrator',
+                'username' => 'admin',
+                'password' => Hash::make('admin123'),
+                'role' => 'admin',
+                'is_active' => true,
+                'is_admin' => true,
+                'is_container_yard_admin' => false,
+                'email_verified_at' => now(),
+                'registration_status' => 'approved',
+                'updated_at' => now(),
+                'created_at' => now(),
+            ],
+        );
+    }
+
+    public function down(): void
+    {
+        DB::table('users')->where('email', 'admin@tbscontainermnl.com')->delete();
+    }
+};
