@@ -8,7 +8,6 @@ use App\Models\User;
 use App\Models\Wallet;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
@@ -22,6 +21,12 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
+        // The registration form collects the contact person as the account's
+        // display name. Normalize that into Fortify's shared `name` field so
+        // the registration contract remains valid without requiring a hidden
+        // duplicate input in the browser.
+        $input['name'] = $input['name'] ?? $input['contact_person'] ?? null;
+
         Validator::make($input, [
             ...$this->profileRules(),
             'username' => ['required', 'string', 'alpha_dash', 'min:3', 'max:40', 'unique:users,username'],
