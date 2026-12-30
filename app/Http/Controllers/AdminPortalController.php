@@ -3,11 +3,48 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\ContactInquiry;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class AdminPortalController extends Controller
 {
+    public function inquiries(Request $request)
+    {
+        $search = trim((string) $request->string('search'));
+        $status = (string) $request->input('status', '');
+        $inquiries = ContactInquiry::query()
+            ->when($search, fn ($query) => $query->where(function ($q) use ($search) {
+                $q->where('reference_number', 'like', "%{$search}%")
+                    ->orWhere('full_name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            }))
+            ->when($status, fn ($query) => $query->where('status', $status))
+            ->latest()->paginate(20)->withQueryString();
+
+        return Inertia::render('admin/Inquiries', [
+            'inquiries' => $inquiries,
+            'filters' => ['search' => $search, 'status' => $status],
+            'statuses' => ContactInquiry::STATUSES,
+        ]);
+    }
+
+    public function inquiry(ContactInquiry $inquiry)
+    {
+        return Inertia::render('admin/InquiryDetail', ['inquiry' => $inquiry]);
+    }
+
+    public function updateInquiry(Request $request, ContactInquiry $inquiry)
+    {
+        $data = $request->validate(['status' => ['required', Rule::in(ContactInquiry::STATUSES)]]);
+        $inquiry->update([
+            'status' => $data['status'],
+            'replied_at' => $data['status'] === 'Replied' ? ($inquiry->replied_at ?? now()) : $inquiry->replied_at,
+        ]);
+
+        return back()->with('success', 'Inquiry status updated.');
+    }
     public function dashboard()
     {
         return Inertia::render('admin/Dashboard');
