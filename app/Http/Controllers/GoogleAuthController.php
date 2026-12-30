@@ -54,7 +54,7 @@ class GoogleAuthController extends Controller
 
                 Auth::login($user, true);
 
-                return redirect()->intended('/dashboard');
+                return redirect('/my-bookings');
             }
 
             if (! $user->google_id) {
@@ -68,7 +68,10 @@ class GoogleAuthController extends Controller
 
             Auth::login($user, true);
 
-            return redirect()->intended($user->isAdministrator() ? '/admin/dashboard' : '/dashboard');
+            if ($user->isContainerYardAdministrator() && $user->containerYard) {
+                return redirect('/'.$user->containerYard->code.'/dashboard');
+            }
+            return redirect($user->isAdministrator() ? '/admin/dashboard' : '/my-bookings');
         } catch (Throwable $exception) {
             Log::error('Google sign-in callback failed.', [
                 'message' => $exception->getMessage(),
