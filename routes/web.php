@@ -27,6 +27,12 @@ Route::patch('/my-account', [ProfileController::class, 'update'])->middleware('a
 Route::post('/client/bookings', [ClientDashboardController::class, 'storeBooking'])->middleware('auth')->name('client.bookings.store');
 Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdministrator::class])->controller(AdminPortalController::class)->group(function () {
     Route::get('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/users', 'users')->name('users');
+    Route::get('/users/{user}/edit', 'editUser')->name('users.edit');
+    Route::patch('/users/{user}', 'updateUser')->name('users.update');
+    Route::delete('/users/{user}', 'destroyUser')->name('users.destroy');
+    Route::get('/registrations', 'registrations')->name('registrations');
+    Route::patch('/registrations/{user}', 'updateRegistration')->name('registrations.update');
 });
 
 Route::get('/{containerYardCode}/dashboard', YardAdminDashboardController::class)
