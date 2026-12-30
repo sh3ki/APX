@@ -5,6 +5,7 @@ use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\ClientDashboardController;
 use App\Http\Controllers\YardAdminDashboardController;
 use App\Http\Controllers\ClientWalletController;
+use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Middleware\EnsureAdministrator;
 use App\Http\Controllers\GoogleAuthController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,8 @@ Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->
 
 Route::get('/my-bookings', ClientDashboardController::class)->middleware('auth')->name('dashboard');
 Route::get('/my-wallet', ClientWalletController::class)->middleware('auth')->name('wallet');
+Route::get('/my-account', [ProfileController::class, 'edit'])->middleware('auth')->name('client.account');
+Route::patch('/my-account', [ProfileController::class, 'update'])->middleware('auth')->name('client.account.update');
 Route::post('/client/bookings', [ClientDashboardController::class, 'storeBooking'])->middleware('auth')->name('client.bookings.store');
 Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdministrator::class])->controller(AdminPortalController::class)->group(function () {
     Route::get('/dashboard', 'dashboard')->name('dashboard');
