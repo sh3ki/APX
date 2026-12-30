@@ -8,9 +8,11 @@ import { Pagination } from '@/pages/admin/Bookings';
 export default function Inquiries({
     inquiries,
     filters,
+    statuses = ['New', 'Replied', 'Completed', 'To Follow', 'Closed'],
 }: {
     inquiries: Paginated<Inquiry>;
     filters: Record<string, string>;
+    statuses?: string[];
 }) {
     const [search, setSearch] = useState(filters.search ?? '');
     const [status, setStatus] = useState(filters.status ?? '');
@@ -51,7 +53,7 @@ export default function Inquiries({
                         onChange={(e) => setStatus(e.target.value)}
                     >
                         <option value="">All statuses</option>
-                        {['New', 'Reviewed', 'Responded', 'Archived'].map(
+                        {statuses.map(
                             (s) => (
                                 <option key={s}>{s}</option>
                             ),
@@ -93,7 +95,7 @@ export default function Inquiries({
                                 })
                             }
                         >
-                            {['New', 'Reviewed', 'Responded', 'Archived'].map(
+                            {statuses.map(
                                 (s) => (
                                     <option key={s}>{s}</option>
                                 ),
