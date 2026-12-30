@@ -1,6 +1,7 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { CalendarPlus, ClipboardList, Clock3, FileText, Home, LogOut, MapPin, Search, UserRound, WalletCards, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import LogoutButton from '@/components/shared/LogoutButton';
 
 type Option = { id: number; name: string; code: string };
 type Slot = { id: number; container_yard_id: number; booking_date: string; time_slot: string };
@@ -40,7 +41,7 @@ export default function Dashboard({ wallet, bookings, bookingOptions, operatingH
 
     return <div className="apx-client-dashboard">
         <Head title="Client Dashboard" />
-        <header className="client-dashboard-nav"><Link href="/my-bookings" className="client-dashboard-brand"><img src="/images/home/APX%20Logistics%20transparent%20logo.png" alt="APX Systems Logistics" /></Link><nav><button className="client-dashboard-book" onClick={() => setModalOpen(true)}><CalendarPlus size={17} /> Create new booking</button><Link className="client-dashboard-nav-active" href="/my-bookings"><ClipboardList size={17} /> My bookings</Link><Link href="/my-wallet"><WalletCards size={17} /> My wallet</Link><Link href="/my-account"><UserRound size={17} /> My Account</Link><button className="client-dashboard-logout" onClick={() => router.post('/logout')}><LogOut size={17} /> Logout</button></nav></header>
+        <header className="client-dashboard-nav"><Link href="/my-bookings" className="client-dashboard-brand"><img src="/images/home/APX%20Logistics%20transparent%20logo.png" alt="APX Systems Logistics" /></Link><nav><button className="client-dashboard-book" onClick={() => setModalOpen(true)}><CalendarPlus size={17} /> Create new booking</button><Link className="client-dashboard-nav-active" href="/my-bookings"><ClipboardList size={17} /> My bookings</Link><Link href="/my-wallet"><WalletCards size={17} /> My wallet</Link><a href="/my-account"><UserRound size={17} /> My Account</a><LogoutButton /></nav></header>
         <main className="client-dashboard-content">
             <div className="client-dashboard-heading"><div><span>APX CLIENT PORTAL</span><h1>Welcome back, {page.props.auth?.user?.name ?? 'Client'}.</h1><p>Manage your yard bookings and account activity in one place.</p></div><button className="client-dashboard-book client-dashboard-book-large" onClick={() => setModalOpen(true)}><CalendarPlus size={18} /> Create new booking</button></div>
             {page.props.flash?.success && <div className="client-dashboard-success">{page.props.flash.success}</div>}
