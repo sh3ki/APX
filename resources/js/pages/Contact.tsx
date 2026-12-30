@@ -135,7 +135,8 @@ export default function Contact({ company }: { company: Company }) {
                                     />
                                 </FormField>
                                 <FormField
-                                    label="Company (Optional)"
+                                    label="Company"
+                                    required
                                     error={form.errors.company_name}
                                 >
                                     <input
