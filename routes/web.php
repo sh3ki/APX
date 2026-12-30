@@ -33,6 +33,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdministrator:
     Route::delete('/users/{user}', 'destroyUser')->name('users.destroy');
     Route::get('/registrations', 'registrations')->name('registrations');
     Route::patch('/registrations/{user}', 'updateRegistration')->name('registrations.update');
+    Route::get('/inquiries', 'inquiries')->name('inquiries');
+    Route::get('/inquiries/{inquiry}', 'inquiry')->name('inquiries.show');
+    Route::patch('/inquiries/{inquiry}', 'updateInquiry')->name('inquiries.update');
 });
 
 Route::get('/{containerYardCode}/dashboard', YardAdminDashboardController::class)
