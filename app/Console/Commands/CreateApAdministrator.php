@@ -23,7 +23,7 @@ class CreateApAdministrator extends Command
             return self::FAILURE;
         }
 
-        $user = User::updateOrCreate(['email' => $email], ['name' => $name, 'password' => Hash::make($password), 'role' => 'admin', 'is_active' => true, 'email_verified_at' => now()]);
+        $user = User::updateOrCreate(['email' => $email], ['name' => $name, 'password' => Hash::make($password), 'role' => 'admin', 'is_admin' => true, 'is_container_yard_admin' => false, 'is_active' => true, 'email_verified_at' => now()]);
         $this->info("Administrator account ready: {$user->email}");
 
         return self::SUCCESS;
