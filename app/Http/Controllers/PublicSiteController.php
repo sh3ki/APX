@@ -30,9 +30,15 @@ class PublicSiteController extends Controller
     {
         $identity = 'contact-inquiry:'.$request->ip().'|'.$request->session()->getId();
 
-        if (RateLimiter::tooManyAttempts($identity.':minute', 1)) {
+        if (RateLimiter::tooManyAttempts($identity.':cooldown', 1)) {
             throw ValidationException::withMessages([
-                'email' => 'Please wait one minute before sending another inquiry.',
+                'email' => 'Please wait 15 seconds before sending another inquiry.',
+            ]);
+        }
+
+        if (RateLimiter::tooManyAttempts($identity.':minute', 3)) {
+            throw ValidationException::withMessages([
+                'email' => 'You can send up to 3 inquiries per minute. Please try again shortly.',
             ]);
         }
 
@@ -43,26 +49,42 @@ class PublicSiteController extends Controller
         }
 
         $data = $request->validate([
+            'full_name' => ['nullable', 'string', 'max:160'],
+            'company_name' => ['required', 'string', 'max:180'],
             'email' => ['required', 'email', 'max:254'],
-            'phone' => ['required', 'regex:/^09\d{2} \d{3} \d{4}$/'],
+            'phone' => ['required', 'string', 'regex:/^[0-9+() .-]{7,40}$/'],
             'inquiry_type' => ['required', 'string', 'max:80'],
-            'message' => ['required', 'string', 'max:5000'],
+            'message' => ['required', 'string', 'max:3000'],
+            'consent' => ['sometimes', 'accepted'],
+            'website' => ['nullable', 'max:0'],
         ]);
 
-        RateLimiter::hit($identity.':minute', 60);
-        RateLimiter::hit($identity.':hour', 3600);
-
-        ContactInquiry::create([
-            'reference_number' => 'INQ-'.strtoupper(Str::random(8)),
-            'full_name' => Str::before($data['email'], '@'),
+        $inquiry = ContactInquiry::create([
+            'reference_number' => 'INQ-'.now()->format('Ymd').'-'.strtoupper(Str::random(8)),
+            'full_name' => $data['full_name'] ?? Str::before($data['email'], '@'),
+            'company_name' => $data['company_name'] ?? null,
             'email' => $data['email'],
             'phone' => $data['phone'],
             'inquiry_type' => $data['inquiry_type'],
             'message' => $data['message'],
+            'status' => ContactInquiry::STATUSES[0],
             'consent_at' => now(),
         ]);
 
-        return back()->with('success', 'Your inquiry has been received.');
+        // Count only successfully stored inquiries. The cooldown applies to
+        // the same browser session and IP, preventing rapid duplicate sends.
+        RateLimiter::hit($identity.':cooldown', 15);
+        RateLimiter::hit($identity.':minute', 60);
+        RateLimiter::hit($identity.':hour', 3600);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Your inquiry has been received.',
+                'reference' => $inquiry->reference_number,
+            ], 201);
+        }
+
+        return back()->with('inquirySuccess', ['reference' => $inquiry->reference_number]);
     }
 
     public function privacy(): Response
