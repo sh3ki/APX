@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Wallet;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Str;
 use Throwable;
@@ -45,11 +47,14 @@ class GoogleAuthController extends Controller
                     'profile_picture_path' => $this->downloadProfilePicture($googleUser->getAvatar()),
                     'password' => Hash::make(Str::random(64)),
                     'role' => 'client',
-                    'is_active' => false,
-                    'registration_status' => 'pending',
+                    'is_active' => true,
+                    'registration_status' => User::REGISTRATION_APPROVED,
                 ]);
+                Wallet::create(['user_id' => $user->id, 'balance' => 0, 'currency' => 'PHP']);
 
-                return redirect('/login')->with('status', 'Your APX account was created and is awaiting approval.');
+                Auth::login($user, true);
+
+                return redirect()->intended('/dashboard');
             }
 
             if (! $user->google_id) {
@@ -63,8 +68,13 @@ class GoogleAuthController extends Controller
 
             Auth::login($user, true);
 
-            return redirect()->intended($user->isAdministrator() ? '/admin/dashboard' : '/');
-        } catch (Throwable) {
+            return redirect()->intended($user->isAdministrator() ? '/admin/dashboard' : '/dashboard');
+        } catch (Throwable $exception) {
+            Log::error('Google sign-in callback failed.', [
+                'message' => $exception->getMessage(),
+                'exception' => $exception::class,
+            ]);
+
             return redirect('/login')->withErrors(['email' => 'Google sign-in could not be completed. Please try again.']);
         }
     }
