@@ -1,4 +1,5 @@
 import { Link, router } from '@inertiajs/react';
+import { toast } from 'sonner';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -20,6 +21,7 @@ import {
     Warehouse,
     Workflow,
     Mail,
+    LoaderCircle,
     MapPin,
     Phone,
     PhoneCall,
@@ -310,6 +312,8 @@ export default function Home({ company }: { company: Company }) {
     const [isLoading, setIsLoading] = useState(true);
     const [isLoaderExiting, setIsLoaderExiting] = useState(false);
     const [showBackToTop, setShowBackToTop] = useState(false);
+    const [inquirySending, setInquirySending] = useState(false);
+    const [inquirySent, setInquirySent] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => setShowBackToTop(window.scrollY > 120);
@@ -1611,15 +1615,93 @@ export default function Home({ company }: { company: Company }) {
                             </div>
                         </div>
                         <div className="apx-contact-panel">
-                            <form
+                            {inquirySent ? (
+                                <div className="apx-contact-success" role="status">
+                                    <div className="apx-contact-success-badge">
+                                        <CheckCircle2 size={42} aria-hidden="true" />
+                                        <span>SENT</span>
+                                    </div>
+                                    <h3>Thank you for contacting APX.</h3>
+                                    <p>
+                                        Your inquiry has been received. We will get back to you through your submitted email or phone number as soon as possible.
+                                    </p>
+                                    <button type="button" className="button button-primary" onClick={() => setInquirySent(false)}>
+                                        Send another inquiry <Send size={17} />
+                                    </button>
+                                </div>
+                            ) : <form
                                 className="apx-contact-form"
                                 onSubmit={(event) => {
                                     event.preventDefault();
-                                    router.post('/contact', new FormData(event.currentTarget), {
-                                        preserveScroll: true,
-                                    });
+                                    const form = event.currentTarget;
+                                    const data = new FormData(form);
+                                    const fullName = String(data.get('full_name') ?? '').trim();
+                                    const email = String(data.get('email') ?? '').trim();
+                                    const phone = String(data.get('phone') ?? '').trim();
+                                    const companyName = String(data.get('company_name') ?? '').trim();
+                                    const inquiryType = String(data.get('inquiry_type') ?? '').trim();
+                                    const message = String(data.get('message') ?? '').trim();
+
+                                    if (!fullName) {
+                                        toast.error('Enter your full name.');
+                                        return;
+                                    }
+                                    if (!companyName) {
+                                        toast.error('Enter your company name.');
+                                        return;
+                                    }
+                                    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                                        toast.error('Enter a valid email address.');
+                                        return;
+                                    }
+                                    if (!/^09\d{2} \d{3} \d{4}$/.test(phone)) {
+                                        toast.error('Enter a complete phone number in the format 09XX XXX XXXX.');
+                                        return;
+                                    }
+                                    if (!inquiryType) {
+                                        toast.error('Select an inquiry type.');
+                                        return;
+                                    }
+                                    if (!message) {
+                                        toast.error('Enter a message before sending.');
+                                        return;
+                                    }
+
+                                    setInquirySending(true);
+                                    const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
+                                    fetch('/contact', {
+                                        method: 'POST',
+                                        body: data,
+                                        credentials: 'same-origin',
+                                        headers: {
+                                            Accept: 'application/json',
+                                            'X-Requested-With': 'XMLHttpRequest',
+                                            'X-CSRF-TOKEN': csrf,
+                                        },
+                                    })
+                                        .then(async (response) => {
+                                            const payload = await response.json().catch(() => ({}));
+                                            if (!response.ok) {
+                                                const firstError = Object.values(payload.errors ?? {})[0];
+                                                throw new Error(typeof firstError === 'string' ? firstError : Array.isArray(firstError) ? String(firstError[0]) : payload.message ?? 'Unable to send your inquiry.');
+                                            }
+                                            setInquirySent(true);
+                                            toast.success('Inquiry sent successfully.');
+                                        })
+                                        .catch((error: unknown) => {
+                                            toast.error(error instanceof Error ? error.message : 'Unable to send your inquiry.');
+                                        })
+                                        .finally(() => setInquirySending(false));
                                 }}
                             >
+                                <label>
+                                    <span>Full name <b aria-hidden="true">*</b></span>
+                                    <input type="text" name="full_name" required autoComplete="name" placeholder="Enter your full name" />
+                                </label>
+                                <label>
+                                    <span>Company name <b aria-hidden="true">*</b></span>
+                                    <input type="text" name="company_name" required autoComplete="organization" placeholder="Enter company name" />
+                                </label>
                                 <label>
                                     <span>Email <b aria-hidden="true">*</b></span>
                                     <input type="email" name="email" required placeholder="company@email.com" />
@@ -1636,10 +1718,10 @@ export default function Home({ company }: { company: Company }) {
                                     <span>Message <b aria-hidden="true">*</b></span>
                                     <textarea name="message" required rows={5} placeholder="How can we help?" />
                                 </label>
-                                <button type="submit" className="button button-primary">
-                                    Send inquiry <Send size={17} />
+                                <button type="submit" className="button button-primary" disabled={inquirySending}>
+                                    {inquirySending ? <><LoaderCircle size={17} className="apx-submit-spinner" /> Sending…</> : <>Send inquiry <Send size={17} /></>}
                                 </button>
-                            </form>
+                            </form>}
                         </div>
                     </div>
                 </section>
