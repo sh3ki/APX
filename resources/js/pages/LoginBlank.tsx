@@ -1,5 +1,5 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
-import { ArrowRight, ChevronDown, Clock3, Eye, EyeOff, FileCheck2, Layers3, LoaderCircle, LogIn, Send, Upload, X } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown, CircleAlert, Clock3, Eye, EyeOff, FileCheck2, Layers3, LoaderCircle, LogIn, Send, Upload, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Header from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/sonner';
@@ -11,6 +11,8 @@ export default function LoginBlank() {
     const [attachments, setAttachments] = useState<File[]>([]);
     const [mobileNumber, setMobileNumber] = useState('09');
     const [companyType, setCompanyType] = useState('');
+    const [username, setUsername] = useState('');
+    const [usernameAvailability, setUsernameAvailability] = useState<'idle' | 'checking' | 'available' | 'taken'>('idle');
     const [companyTypeOpen, setCompanyTypeOpen] = useState(false);
     const companyTypeRef = useRef<HTMLDivElement>(null);
     const page = usePage<{ flash?: { success?: string } }>();
@@ -26,6 +28,39 @@ export default function LoginBlank() {
     useEffect(() => {
         if (page.props.flash?.success) toast.success(page.props.flash.success);
     }, [page.props.flash?.success]);
+
+    useEffect(() => {
+        if (mode !== 'register') {
+            setUsernameAvailability('idle');
+            return;
+        }
+
+        const value = username.trim();
+        if (!/^[A-Za-z0-9_-]{3,40}$/.test(value)) {
+            setUsernameAvailability('idle');
+            return;
+        }
+
+        setUsernameAvailability('checking');
+        const controller = new AbortController();
+        const timer = window.setTimeout(async () => {
+            try {
+                const response = await fetch('/username-availability?username=' + encodeURIComponent(value), {
+                    headers: { Accept: 'application/json' },
+                    signal: controller.signal,
+                });
+                const result = await response.json() as { available?: boolean; valid?: boolean };
+                setUsernameAvailability(result.valid && result.available ? 'available' : 'taken');
+            } catch (error) {
+                if ((error as DOMException).name !== 'AbortError') setUsernameAvailability('idle');
+            }
+        }, 450);
+
+        return () => {
+            window.clearTimeout(timer);
+            controller.abort();
+        };
+    }, [mode, username]);
 
     const formatMobileNumber = (value: string) => {
         let digits = value.replace(/\D/g, '');
@@ -77,7 +112,7 @@ export default function LoginBlank() {
                                 {mode === 'register' && <label><span>Company type</span><div className={`apx-select${companyTypeOpen ? ' is-open' : ''}`} ref={companyTypeRef}><button type="button" className="apx-select-trigger" aria-haspopup="listbox" aria-expanded={companyTypeOpen} onClick={() => setCompanyTypeOpen((open) => !open)}><span className={!companyType ? 'is-placeholder' : ''}>{companyType || 'Select company type'}</span><ChevronDown size={18} aria-hidden="true" /></button>{companyTypeOpen && <div className="apx-select-menu" role="listbox">{['Trucking Company', 'Broker', 'Forwarder', 'Consignee', 'Shipping Line'].map((type) => <button type="button" role="option" aria-selected={companyType === type} className={companyType === type ? 'is-selected' : ''} key={type} onClick={() => { setCompanyType(type); setCompanyTypeOpen(false); }}>{type}</button>)}</div>}<input type="hidden" name="company_type" value={companyType} required /></div>{errors.company_type && <small>{errors.company_type}</small>}</label>}
                                 {mode === 'register' && <label><span>Full name</span><input name="name" type="text" required autoComplete="name" placeholder="Full name" />{errors.name && <small>{errors.name}</small>}</label>}
                                 {mode === 'register' && <label><span>Email address</span><input name="email" type="email" required autoComplete="email" placeholder="company@email.com" />{errors.email && <small>{errors.email}</small>}</label>}
-                                {mode === 'register' && <label><span>Username</span><input name="username" type="text" required autoComplete="username" placeholder="Choose a unique username" />{errors.username && <small>{errors.username}</small>}</label>}
+                                {mode === 'register' && <label><span>Username</span><div className="apx-username-field"><input name="username" type="text" required autoComplete="username" placeholder="Choose a unique username" value={username} onChange={(event) => setUsername(event.target.value)} />{usernameAvailability === 'available' && <span className="apx-username-availability available" role="status" aria-label="Username is available"><CheckCircle2 size={19} /><span className="apx-username-tooltip">Username is available.</span></span>}{usernameAvailability === 'taken' && <span className="apx-username-availability taken" role="status" aria-label="Username is already taken"><CircleAlert size={19} /><span className="apx-username-tooltip">Choose another username since it is already taken.</span></span>}</div>{errors.username && <small>{errors.username}</small>}</label>}
                                 {mode === 'register' && <label><span>Position</span><input name="position" type="text" required placeholder="Job title or position" />{errors.position && <small>{errors.position}</small>}</label>}
                                 {mode === 'register' && <label><span>Mobile number</span><div className="apx-phone-input-wrap"><input name="mobile_number" type="tel" inputMode="numeric" required autoComplete="tel-national" placeholder="12 345 6789" value={mobileNumber} onChange={(event) => setMobileNumber(formatMobileNumber(event.target.value))} onKeyDown={(event) => { if (event.key === 'Backspace' && mobileNumber.replace(/\D/g, '') === '09') event.preventDefault(); }} />{mobileNumber.replace(/\D/g, '') === '09' && <span className="apx-phone-hint" aria-hidden="true">00 000 0000</span>}</div>{errors.mobile_number && <small>{errors.mobile_number}</small>}</label>}
                                 {mode === 'login' && <label>
@@ -108,7 +143,7 @@ export default function LoginBlank() {
                                     </label>
                                 )}
                                 {mode === 'register' && <label><span>Company documents <small className="apx-upload-hint">(PDF only · max 10 MB each · up to 3 files)</small></span><input className="apx-file-input" type="file" name="attachments[]" accept="application/pdf,.pdf" multiple onChange={(event) => setAttachments(Array.from(event.target.files ?? []).slice(0, 3))} />{attachments.length > 0 && <div className="apx-upload-list">{attachments.map((file, index) => <span key={`${file.name}-${index}`}><Upload size={14} />{file.name}<button type="button" aria-label={`Remove ${file.name}`} onClick={() => setAttachments((current) => current.filter((_, fileIndex) => fileIndex !== index))}><X size={14} /></button></span>)}</div>}{errors.attachments && <small>{errors.attachments}</small>}{errors['attachments.0'] && <small>{errors['attachments.0']}</small>}</label>}
-                                <button className="apx-login-submit" type="submit" disabled={processing}>
+                                <button className="apx-login-submit" type="submit" disabled={processing || usernameAvailability === 'taken' || usernameAvailability === 'checking'}>
                                     {processing ? <LoaderCircle className="apx-submit-spinner" size={17} /> : (mode === 'login' ? <LogIn size={17} /> : <Send size={17} />)} {processing ? (mode === 'login' ? 'Signing in...' : 'Submitting registration...') : (mode === 'login' ? 'Log in' : 'Submit Registration')}
                                 </button>
                                 <div className="apx-auth-divider"><span>or continue with</span></div>
