@@ -23,7 +23,7 @@ function ShippingLineModal({ yard, selected, open, onClose }: { yard: Yard; sele
                 <div className="admin-modal-form-grid">
                     <label>Name<input required value={form.data.name} onChange={(event) => form.setData('name', event.target.value)} /></label>
                     <label>Code<input required value={form.data.code} onChange={(event) => form.setData('code', event.target.value.toUpperCase())} /></label>
-                    <label className="admin-modal-form-full">Description<textarea value={form.data.description} onChange={(event) => form.setData('description', event.target.value)} rows={3} /></label>
+                    <label className="admin-modal-full">Description<textarea value={form.data.description} onChange={(event) => form.setData('description', event.target.value)} rows={3} /></label>
                 </div>
                 <label className="admin-checkbox"><input type="checkbox" checked={form.data.is_active} onChange={(event) => form.setData('is_active', event.target.checked)} /> Active shipping line</label>
                 {Object.values(form.errors).map((error) => <small className="admin-form-error" key={error}>{error}</small>)}
