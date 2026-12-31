@@ -21,7 +21,7 @@ class NewBookingForAdmin extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('New APX service request — '.$this->booking->reference_number)
+            ->subject('New CARGOSPACE service request — '.$this->booking->reference_number)
             ->greeting('A new service request was submitted.')
             ->line('Reference: '.$this->booking->reference_number)
             ->line('Service: '.$this->booking->service->name)
