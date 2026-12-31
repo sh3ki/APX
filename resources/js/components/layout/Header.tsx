@@ -262,11 +262,11 @@ export default function Header({ active }: { active?: string }) {
                 <Link
                     href="/"
                     className="brand"
-                    aria-label="APX Systems Logistics home"
+                    aria-label="CARGOSPACE BOOKING home"
                 >
                     <img
-                        src="/images/home/APX%20Logistics%20transparent%20logo.png"
-                        alt="APX Systems Logistics"
+                        src="/images/home/Cargospace-Transparent-Landscape.png"
+                        alt="CARGOSPACE BOOKING"
                         width="139"
                         height="61"
                     />
