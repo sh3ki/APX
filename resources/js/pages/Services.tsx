@@ -52,8 +52,8 @@ export default function Services({
     return (
         <PublicLayout active="services" company={company}>
             <Seo
-                title="Container Yard & Logistics Services | APX"
-                description="Explore container yard operations, container handling, truck coordination and logistics support from APX Systems Logistics."
+                title="Container Yard & Logistics Services | CARGOSPACE"
+                description="Explore container yard operations, container handling, truck coordination and logistics support from CARGOSPACE BOOKING."
             />
             <PageHero
                 image="/images/services/services-hero.webp"
@@ -86,7 +86,7 @@ export default function Services({
                         <SectionLabel>01 / OUR SERVICES</SectionLabel>
                         <h2>End-to-End Container &amp; Logistics Services.</h2>
                         <p>
-                            APX Systems Logistics delivers coordinated support
+                            CARGOSPACE BOOKING delivers coordinated support
                             for container yard operations, container handling,
                             truck coordination and related logistics
                             requirements.
