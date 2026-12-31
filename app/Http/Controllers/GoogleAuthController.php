@@ -63,7 +63,7 @@ class GoogleAuthController extends Controller
             }
 
             if (! $user->is_active) {
-                return redirect('/login')->withErrors(['email' => 'This APX account is awaiting approval.']);
+                return redirect('/login')->withErrors(['email' => 'This CARGOSPACE account is awaiting approval.']);
             }
 
             Auth::login($user, true);
