@@ -47,7 +47,7 @@ export default function Bookings({
                     <input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="APX-…"
+                        placeholder="CARGOSPACE-…"
                     />
                 </label>
                 <label>
