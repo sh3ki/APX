@@ -79,7 +79,7 @@ class ClientDashboardController extends Controller
 
             $booking = YardBooking::create([
                 ...$data,
-                'reference_number' => 'APX-'.strtoupper(Str::random(10)),
+                'reference_number' => 'CARGOSPACE-'.strtoupper(Str::random(10)),
                 'user_id' => $request->user()->id,
                 'container_number' => strtoupper($data['container_number']),
                 'status' => 'active',
