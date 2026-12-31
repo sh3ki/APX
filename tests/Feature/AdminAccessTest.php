@@ -30,7 +30,7 @@ class AdminAccessTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin', 'is_active' => true, 'email_verified_at' => now()]);
         $service = Service::create(['name' => 'Container Handling', 'slug' => Str::uuid(), 'short_description' => 'Handling', 'description' => 'Handling', 'icon' => 'container', 'is_active' => true, 'display_order' => 1]);
         $booking = Booking::create([
-            'reference_number' => 'APX-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)), 'submission_key' => Str::uuid(),
+            'reference_number' => 'CARGOSPACE-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)), 'submission_key' => Str::uuid(),
             'service_id' => $service->id, 'operation_type' => 'Yard handling', 'container_count' => 1, 'truck_arrangement' => 'apx',
             'company_name' => 'Sample Logistics', 'contact_person' => 'Alex Sample', 'email' => 'alex@example.test', 'phone' => '+63 917 555 0100', 'status' => 'Pending', 'consent_at' => now(),
         ]);
