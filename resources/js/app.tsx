@@ -11,7 +11,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 
-const appName = import.meta.env.VITE_APP_NAME || 'APX Logistics';
+const appName = import.meta.env.VITE_APP_NAME || 'CARGOSPACE BOOKING';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
