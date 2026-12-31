@@ -33,7 +33,7 @@ import SectionLabel from '@/components/shared/SectionLabel';
 import Seo from '@/components/shared/Seo';
 import type { Company } from '@/types/apx';
 
-// Keep the home page photography in one place so supplied APX assets can be
+// Keep the home page photography in one place so supplied CARGOSPACE assets can be
 // swapped in without changing the section components.
 const landingAssets = {
     hero: '/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_54%20AM.png',
@@ -354,8 +354,8 @@ export default function Home({ company }: { company: Company }) {
         const images = [
             ...new Set([
                 ...Object.values(landingAssets),
-                '/images/branding/apx%20logo.png',
-                '/images/branding/APX%20Infinity%20Truck%20Logo%20Icon.png',
+                '/images/home/Refined%20CARGOSPACE%20logo%20in%20royal%20blue.png',
+                '/images/home/Refined%20CARGOSPACE%20logo%20in%20royal%20blue.png',
             ]),
         ];
         const minimumDuration = new Promise<void>((resolve) => {
@@ -943,7 +943,7 @@ export default function Home({ company }: { company: Company }) {
     return (
         <PublicLayout active="home" company={company}>
             <Seo
-                title="APX Logistics | Book Smarter. Move Faster."
+                title="CARGOSPACE BOOKING | Book Smarter. Move Faster."
                 description={`Experience a smarter way to manage container yard transactions. Reserve your schedule, pay online, and get automatically queued \u2014 all in one seamless digital process designed to save time and keep your business moving.`}
             />
             {isLoading && (
@@ -955,14 +955,14 @@ export default function Home({ company }: { company: Company }) {
                     <div className="apx-page-loader-content">
                         <span className="apx-page-loader-mark">
                             <img
-                                src="/images/home/APX%20Logistics%20transparent%20logo.png"
+                                src="/images/home/Refined%20CARGOSPACE%20logo%20in%20royal%20blue.png"
                                 alt=""
                                 width="96"
                                 height="60"
                             />
                         </span>
                         <p className="apx-page-loader-brand">
-                            APX <span>Systems Logistics</span>
+                            CARGOSPACE <span>BOOKING</span>
                         </p>
                         <p className="apx-page-loader-message">
                             Preparing the page...
@@ -1207,13 +1207,13 @@ export default function Home({ company }: { company: Company }) {
                                 />
                             </div>
                             <div className="apx-about-caption">
-                                <strong>APX SYSTEMS LOGISTICS</strong>
+                                <strong>CARGOSPACE BOOKING</strong>
                                 <span>CONTAINER YARD OPERATIONS</span>
                             </div>
                         </div>
                         <div className="apx-about-copy">
                             <SectionLabel>
-                                ABOUT APX &mdash; CONTAINER YARD OPERATIONS
+                                ABOUT CARGOSPACE &mdash; CONTAINER YARD OPERATIONS
                             </SectionLabel>
                             <h2 id="about-title">
                                 <span className="apx-about-title-line">
@@ -1224,7 +1224,7 @@ export default function Home({ company }: { company: Company }) {
                                 </span>
                             </h2>
                             <p>
-                                APX Systems Logistics simplifies container yard
+                                CARGOSPACE BOOKING simplifies container yard
                                 transactions by bringing online booking,
                                 digital payments, automated queueing, and yard
                                 operations into one connected platform. Reserve
@@ -1315,7 +1315,7 @@ export default function Home({ company }: { company: Company }) {
                         </a>
                     </div>
                     <div className="apx-device-photo">
-                        <img src={landingAssets.platform} alt="Screenshot of the APX booking form and scheduling workflow" loading="lazy" width="1440" height="2700" />
+                        <img src={landingAssets.platform} alt="Screenshot of the CARGOSPACE booking form and scheduling workflow" loading="lazy" width="1440" height="2700" />
                     </div>
                     <div className="apx-feature-panel">
                         {features.map(([title, text, Icon]) => (
@@ -1391,7 +1391,7 @@ export default function Home({ company }: { company: Company }) {
                     <div className="apx-benefit-photo">
                         <img
                             src={landingAssets.worker}
-                            alt="APX yard team member coordinating a container move"
+                            alt="CARGOSPACE yard team member coordinating a container move"
                             loading="lazy"
                             width="700"
                             height="430"
@@ -1494,7 +1494,7 @@ export default function Home({ company }: { company: Company }) {
                     <div className="apx-device-photo">
                         <img
                             src={landingAssets.platform}
-                            alt="Screenshot of the APX booking form and scheduling workflow"
+                            alt="Screenshot of the CARGOSPACE booking form and scheduling workflow"
                             loading="lazy"
                             width="1440"
                             height="2700"
@@ -1537,7 +1537,7 @@ export default function Home({ company }: { company: Company }) {
                     <div className="apx-operations-copy container">
                         <div data-reveal>
                             <SectionLabel light>
-                                APX LOGISTICS
+                                CARGOSPACE BOOKING
                             </SectionLabel>
                             <h2 id="operations-title">
                                 One Platform.
@@ -1571,9 +1571,9 @@ export default function Home({ company }: { company: Company }) {
                 >
                     <div className="apx-contact-inner container">
                         <div className="apx-contact-info">
-                            <SectionLabel>CONTACT APX LOGISTICS</SectionLabel>
+                            <SectionLabel>CONTACT CARGOSPACE BOOKING</SectionLabel>
                             <h2 id="contact-title">
-                                Connect With the APX Team.
+                                Connect With the CARGOSPACE Team.
                             </h2>
                             <p>
                                 Have a question about booking, payments, or yard
@@ -1605,9 +1605,9 @@ export default function Home({ company }: { company: Company }) {
                                     <span>Front of Toyota Phils beside Daystar Industrial, Pulong, Brgy. Sta. Cruz, Sta. Rosa, Laguna</span>
                                 </a>
                             </div>
-                            <div className="apx-contact-map" aria-label="APX Logistics location map">
+                            <div className="apx-contact-map" aria-label="CARGOSPACE BOOKING location map">
                                 <iframe
-                                    title="APX Logistics location"
+                                    title="CARGOSPACE BOOKING location"
                                     src="https://www.openstreetmap.org/export/embed.html?bbox=121.080605%2C14.272566%2C121.083805%2C14.274966&layer=mapnik&marker=14.273766%2C121.082205"
                                     loading="lazy"
                                     referrerPolicy="no-referrer-when-downgrade"
@@ -1621,7 +1621,7 @@ export default function Home({ company }: { company: Company }) {
                                         <CheckCircle2 size={42} aria-hidden="true" />
                                         <span>SENT</span>
                                     </div>
-                                    <h3>Thank you for contacting APX.</h3>
+                                    <h3>Thank you for contacting CARGOSPACE.</h3>
                                     <p>
                                         Your inquiry has been received. We will get back to you through your submitted email or phone number as soon as possible.
                                     </p>
@@ -1745,7 +1745,7 @@ export default function Home({ company }: { company: Company }) {
                         </div>
                         <span className="apx-cta-rule" aria-hidden="true" />
                         <p data-reveal>
-                            Plan your container yard activity with APX Systems
+                            Plan your container yard activity with CARGOSPACE BOOKING
                             Logistics and experience a more organized,
                             efficient, and convenient process.
                         </p>
