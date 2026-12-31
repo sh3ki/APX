@@ -8,7 +8,6 @@ export type Booking = {
     scheduled_at_local?: string | null;
     operation_type?: string;
     company_name?: string;
-    contact_person?: string;
     email?: string;
     phone?: string;
     container_count?: number;
