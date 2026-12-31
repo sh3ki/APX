@@ -2,7 +2,10 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, Mail, Phone } from 'lucide-react';
 import type { Inquiry } from '@/types/admin';
 
-export default function InquiryDetail({ inquiry }: { inquiry: Inquiry }) {
+export default function InquiryDetail({
+    inquiry,
+    statuses = ['New', 'Replied', 'Completed', 'To Follow', 'Closed'],
+}: { inquiry: Inquiry; statuses?: string[] }) {
     const form = useForm({ status: inquiry.status });
     return (
         <>
@@ -80,12 +83,7 @@ export default function InquiryDetail({ inquiry }: { inquiry: Inquiry }) {
                                     form.setData('status', e.target.value)
                                 }
                             >
-                                {[
-                                    'New',
-                                    'Reviewed',
-                                    'Responded',
-                                    'Archived',
-                                ].map((status) => (
+                                {statuses.map((status) => (
                                     <option key={status}>{status}</option>
                                 ))}
                             </select>
