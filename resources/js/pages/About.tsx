@@ -58,12 +58,12 @@ export default function About({
     return (
         <PublicLayout active="about" company={company}>
             <Seo
-                title="About APX Systems Logistics"
-                description="Learn about APX Systems Logistics and its organized approach to container yard operations and logistics coordination."
+                title="About CARGOSPACE BOOKING"
+                description="Learn about CARGOSPACE BOOKING and its organized approach to container yard operations and logistics coordination."
             />
             <PageHero
                 image="/images/services/services-hero.webp"
-                label="ABOUT APX SYSTEMS LOGISTICS"
+                label="ABOUT CARGOSPACE BOOKING"
                 title={
                     <>
                         Driven by Organized
@@ -71,7 +71,7 @@ export default function About({
                         <br className="desktop-only" /> Reliable Logistics.
                     </>
                 }
-                description="APX Systems Logistics supports efficient container yard operations, coordinated handling and dependable logistics support."
+                description="CARGOSPACE BOOKING supports efficient container yard operations, coordinated handling and dependable logistics support."
                 secondary="Explore Our Services"
             />
 
@@ -91,7 +91,7 @@ export default function About({
                         <SectionLabel>01 / OUR STORY</SectionLabel>
                         <h2>Our Story</h2>
                         <p>
-                            APX Systems Logistics is focused on practical
+                            CARGOSPACE BOOKING is focused on practical
                             container yard and logistics support. Our work
                             brings together organized operations, container
                             handling and truck coordination to support the
@@ -100,7 +100,7 @@ export default function About({
                         <p>
                             We do not publish unverified company history or
                             milestones. This page describes the operating
-                            principles APX aims to bring to its work.
+                            principles CARGOSPACE aims to bring to its work.
                         </p>
                         <Link href="/services" className="text-link">
                             Explore Our Services <ArrowRight size={17} />
@@ -258,12 +258,12 @@ export default function About({
                         href="/services"
                         className="button button-outline-light"
                     >
-                        Learn More About APX <ArrowRight size={17} />
+                        Learn More About CARGOSPACE <ArrowRight size={17} />
                     </Link>
                 </div>
             </section>
             <FinalCTA
-                heading="Partner With APX Systems Logistics."
+                heading="Partner With CARGOSPACE BOOKING."
                 image="/images/booking/booking-support.webp"
             />
         </PublicLayout>
