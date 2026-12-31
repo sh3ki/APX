@@ -28,9 +28,14 @@ Route::post('/client/bookings', [ClientDashboardController::class, 'storeBooking
 Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureAdministrator::class])->controller(AdminPortalController::class)->group(function () {
     Route::get('/dashboard', 'dashboard')->name('dashboard');
     Route::get('/users', 'users')->name('users');
+    Route::post('/users', 'storeUser')->name('users.store');
     Route::get('/users/{user}/edit', 'editUser')->name('users.edit');
     Route::patch('/users/{user}', 'updateUser')->name('users.update');
     Route::delete('/users/{user}', 'destroyUser')->name('users.destroy');
+    Route::get('/container-yards', 'containerYards')->name('container-yards');
+    Route::post('/container-yards', 'storeContainerYard')->name('container-yards.store');
+    Route::patch('/container-yards/{containerYard}', 'updateContainerYard')->name('container-yards.update');
+    Route::delete('/container-yards/{containerYard}', 'destroyContainerYard')->name('container-yards.destroy');
     Route::get('/registrations', 'registrations')->name('registrations');
     Route::patch('/registrations/{user}', 'updateRegistration')->name('registrations.update');
     Route::get('/inquiries', 'inquiries')->name('inquiries');
@@ -42,6 +47,12 @@ Route::get('/{containerYardCode}/dashboard', YardAdminDashboardController::class
     ->middleware(['auth', 'yard.admin'])
     ->where('containerYardCode', '[A-Za-z0-9_-]+')
     ->name('yard-admin.dashboard');
+Route::prefix('/{containerYardCode}/shipping-lines')->middleware(['auth', 'yard.admin'])->where(['containerYardCode' => '[A-Za-z0-9_-]+'])->controller(YardAdminDashboardController::class)->group(function () {
+    Route::get('/', 'shippingLines')->name('yard-admin.shipping-lines');
+    Route::post('/', 'storeShippingLine')->name('yard-admin.shipping-lines.store');
+    Route::patch('/{shippingLine}', 'updateShippingLine')->name('yard-admin.shipping-lines.update');
+    Route::delete('/{shippingLine}', 'destroyShippingLine')->name('yard-admin.shipping-lines.destroy');
+});
 
 Route::get('/sitemap.xml', function () {
     $urls = [route('home'), route('privacy'), route('terms')];
