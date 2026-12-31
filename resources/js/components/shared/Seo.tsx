@@ -16,10 +16,10 @@ export default function Seo({
             <meta name="description" content={description} />
             <meta name="robots" content="index,follow" />
             <meta property="og:type" content="website" />
-            <meta property="og:site_name" content="APX Systems Logistics" />
+            <meta property="og:site_name" content="CARGOSPACE BOOKING" />
             <meta
                 property="og:title"
-                content={`${title} | APX Systems Logistics`}
+                content={`${title} | CARGOSPACE BOOKING`}
             />
             <meta property="og:description" content={description} />
             <meta
