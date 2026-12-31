@@ -21,7 +21,7 @@ class NewInquiryForAdmin extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('New APX inquiry — '.$this->inquiry->reference_number)
+            ->subject('New CARGOSPACE inquiry — '.$this->inquiry->reference_number)
             ->greeting('A new contact inquiry was submitted.')
             ->line('Reference: '.$this->inquiry->reference_number)
             ->line('From: '.$this->inquiry->full_name.' ('.$this->inquiry->email.')')
