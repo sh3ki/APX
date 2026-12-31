@@ -12,8 +12,8 @@ export default function ForgotPassword({ status }: { status?: string }) {
                 <Header />
                 <section className="apx-login-card apx-recovery-card" aria-labelledby="recovery-title">
                     <aside className="apx-login-info">
-                        <img src="/images/home/APX%20Logistics%20transparent%20logo.png" alt="APX Systems Logistics" />
-                        <div className="apx-login-info-kicker">APX SYSTEMS LOGISTICS</div>
+                        <img src="/images/home/Cargospace-Transparent-Landscape.png" alt="CARGOSPACE BOOKING" />
+                        <div className="apx-login-info-kicker">CARGOSPACE BOOKING</div>
                         <h2><span>Book smarter.</span><br />Move faster.</h2>
                         <p>One connected platform for container yard scheduling, payments, and smoother operations.</p>
                         <div className="apx-login-info-points">
@@ -25,7 +25,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
                     <div className="apx-login-panel apx-recovery-panel">
                         <div className="apx-login-kicker">ACCOUNT RECOVERY</div>
                         <h1 id="recovery-title">Forgot password?</h1>
-                        <p>Enter the email address linked to your APX account and we’ll send you a reset link.</p>
+                        <p>Enter the email address linked to your CARGOSPACE account and we’ll send you a reset link.</p>
                         {status && <div className="apx-recovery-status" role="status">{status}</div>}
                         <Form action="/forgot-password" method="post">
                             {({ processing, errors }) => (
