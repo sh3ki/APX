@@ -74,7 +74,7 @@ export default function Settings({
                 <p className="admin-note">
                     Contact details stay hidden on the public website until you
                     enter them here. The notification email is never shared with
-                        website visitors. The approved APX logo is used across
+                        website visitors. The approved CARGOSPACE logo is used across
                         the site.
                 </p>
                 <button
