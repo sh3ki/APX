@@ -7006,6 +7006,14 @@ html {
 .apx-login-panel .apx-login-fields label:has(input[required], textarea[required], input[type='hidden'][required]) > span::after { content: ' *'; color: #d92d20; font-weight: 800; }
 .apx-login-panel .apx-login-fields input:not([type='checkbox']) { border-color: #cbd8e5; background: #f8fafc; color: #14243a; }
 .apx-login-panel .apx-login-fields input::placeholder { color: #8b9bad; }
+.apx-username-field { position: relative; }
+.apx-username-field input { padding-right: 48px !important; }
+.apx-username-availability { position: absolute; top: 50%; right: 13px; display: inline-flex; align-items: center; transform: translateY(-50%); cursor: help; }
+.apx-username-availability.available { color: #159447; }
+.apx-username-availability.taken { color: #d92d20; }
+.apx-username-tooltip { position: absolute; z-index: 5; top: calc(100% + 9px); right: 0; width: max-content; max-width: 250px; padding: 8px 10px; border-radius: 5px; color: #fff; background: #162c46; font-size: 11px; font-weight: 650; line-height: 1.35; opacity: 0; pointer-events: none; transform: translateY(-3px); transition: opacity .15s ease, transform .15s ease; }
+.apx-username-tooltip::before { position: absolute; top: -5px; right: 7px; width: 10px; height: 10px; background: #162c46; content: ''; transform: rotate(45deg); }
+.apx-username-availability:hover .apx-username-tooltip, .apx-username-availability:focus-within .apx-username-tooltip { opacity: 1; transform: translateY(0); }
 .apx-login-panel .apx-login-password button { color: #0750b4; }
 .apx-login-panel .apx-login-options { color: #5b6d82; }
 .apx-account-switch { margin: 18px 0 0 !important; color: #5b6d82 !important; text-align: center; font-size: 12px !important; }
