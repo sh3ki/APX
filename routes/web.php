@@ -19,6 +19,7 @@ Route::controller(PublicSiteController::class)->group(function () {
 
 Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('google.redirect');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('google.callback');
+Route::get('/username-availability', [PublicSiteController::class, 'checkUsername'])->name('username.availability');
 
 Route::get('/my-bookings', ClientDashboardController::class)->middleware('auth')->name('dashboard');
 Route::get('/my-wallet', ClientWalletController::class)->middleware('auth')->name('wallet');
