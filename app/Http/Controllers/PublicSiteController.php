@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ContactInquiry;
 use App\Models\CompanySetting;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -24,6 +25,19 @@ class PublicSiteController extends Controller
     public function home(): Response
     {
         return Inertia::render('Home', ['company' => $this->company()]);
+    }
+
+    public function checkUsername(Request $request)
+    {
+        $username = trim((string) $request->query('username', ''));
+
+        if ($username === '' || ! preg_match('/^[A-Za-z0-9_-]{3,40}$/', $username)) {
+            return response()->json(['available' => false, 'valid' => false]);
+        }
+
+        $taken = User::whereRaw('LOWER(username) = ?', [strtolower($username)])->exists();
+
+        return response()->json(['available' => ! $taken, 'valid' => true]);
     }
 
     public function submitInquiry(Request $request)
