@@ -38,7 +38,7 @@ class BookingSubmissionTest extends TestCase
         $this->from('/booking')->post('/booking', $payload)->assertRedirect('/booking')->assertSessionHas('bookingSuccess');
         $this->assertDatabaseHas('bookings', ['service_id' => $service->id, 'email' => 'alex@example.test', 'status' => 'Pending']);
         $booking = Booking::firstOrFail();
-        $this->assertMatchesRegularExpression('/^APX-\d{8}-[A-Z0-9]{8}$/', $booking->reference_number);
+        $this->assertMatchesRegularExpression('/^CARGOSPACE-\d{8}-[A-Z0-9]{8}$/', $booking->reference_number);
         $this->assertDatabaseHas('booking_status_histories', ['booking_id' => $booking->id, 'new_status' => 'Pending']);
     }
 
