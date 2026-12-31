@@ -22,7 +22,7 @@ export default function FinalCTA({
                     <h2>{heading}</h2>
                 </div>
                 <p>
-                    Talk with APX about container yard operations and logistics
+                    Talk with CARGOSPACE about container yard operations and logistics
                     coordination for your next move.
                 </p>
                 <div className="final-cta-actions">
