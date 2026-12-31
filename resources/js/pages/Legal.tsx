@@ -17,12 +17,12 @@ export default function Legal({
         <PublicLayout active="" company={company}>
             <Seo
                 title={kind}
-                description={`${kind} for APX Systems Logistics.`}
+                description={`${kind} for CARGOSPACE BOOKING.`}
             />
             <PageHero
                 compact
                 image="/images/home/ChatGPT%20Image%20Dec%2012,%202026,%2010_34_54%20AM.png"
-                label="APX SYSTEMS LOGISTICS"
+                label="CARGOSPACE BOOKING"
                 title={kind}
                 description="Information about the use of this website and submitted service requests."
                 primary="Book Now"
@@ -39,7 +39,7 @@ export default function Legal({
                             : 'Terms of Use — Draft for Business Review'}
                     </h2>
                     <p className="legal-draft-note">
-                        This draft should be reviewed and finalized by APX
+                        This draft should be reviewed and finalized by CARGOSPACE
                         Systems Logistics and its legal adviser before
                         publication.
                     </p>
@@ -67,7 +67,7 @@ export default function Legal({
                             <p>
                                 Request details are stored in the website’s
                                 business database. Access should be limited to
-                                authorized APX personnel. Retention periods and
+                                authorized CARGOSPACE personnel. Retention periods and
                                 data-subject request procedures should be
                                 confirmed by the business before launch.
                             </p>
@@ -75,7 +75,7 @@ export default function Legal({
                             <p>
                                 For questions about information submitted
                                 through this website, return to the{' '}
-                                <Link href="/">APX homepage</Link> for current
+                                <Link href="/">CARGOSPACE homepage</Link> for current
                                 company contact details.
                             </p>
                         </>
@@ -86,15 +86,15 @@ export default function Legal({
                                 Submitting a request does not create a confirmed
                                 booking. Requested dates and operational
                                 arrangements remain subject to review and
-                                confirmation by APX Systems Logistics.
+                                confirmation by CARGOSPACE BOOKING.
                             </p>
                             <h3>Website information</h3>
                             <p>
                                 Information on this website is provided to
                                 describe the container yard and logistics
-                                services currently presented by APX. Service
+                                services currently presented by CARGOSPACE. Service
                                 scope, availability and operational details
-                                should be confirmed with APX for each request.
+                                should be confirmed with CARGOSPACE for each request.
                             </p>
                             <h3>Use of this website</h3>
                             <p>
@@ -105,7 +105,7 @@ export default function Legal({
                             <h3>Contact</h3>
                             <p>
                                 For questions about these terms, return to the{' '}
-                                <Link href="/">APX homepage</Link> for current
+                                <Link href="/">CARGOSPACE homepage</Link> for current
                                 company contact details.
                             </p>
                         </>
