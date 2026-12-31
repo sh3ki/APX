@@ -21,11 +21,6 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
-        // The registration form collects the contact person as the account's
-        // display name. Normalize that into Fortify's shared `name` field so
-        // the registration contract remains valid without requiring a hidden
-        // duplicate input in the browser.
-        $input['name'] = $input['name'] ?? $input['contact_person'] ?? null;
 
         Validator::make($input, [
             ...$this->profileRules(),
@@ -33,7 +28,7 @@ class CreateNewUser implements CreatesNewUsers
             'company_name' => ['required', 'string', 'max:180'],
             'business_address' => ['required', 'string', 'max:1000'],
             'company_type' => ['required', 'in:Trucking Company,Broker,Forwarder,Consignee,Shipping Line'],
-            'contact_person' => ['required', 'string', 'max:180'],
+            'name' => ['required', 'string', 'max:180'],
             'position' => ['required', 'string', 'max:120'],
             'mobile_number' => ['required', 'regex:/^09\d{2} \d{3} \d{4}$/'],
             'attachments' => ['nullable', 'array', 'max:3'],
@@ -43,7 +38,7 @@ class CreateNewUser implements CreatesNewUsers
 
         return DB::transaction(function () use ($input): User {
             $user = User::create([
-                'name' => $input['contact_person'],
+                'name' => $input['name'],
                 'email' => strtolower($input['email']),
                 'username' => strtolower($input['username']),
                 'password' => $input['password'],
@@ -54,7 +49,6 @@ class CreateNewUser implements CreatesNewUsers
                 'company_name' => $input['company_name'],
                 'business_address' => $input['business_address'],
                 'company_type' => $input['company_type'],
-                'contact_person' => $input['contact_person'],
                 'position' => $input['position'],
                 'mobile_number' => $input['mobile_number'],
                 'registration_status' => User::REGISTRATION_PENDING,
