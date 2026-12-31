@@ -46,8 +46,8 @@ export default function LoginBlank() {
                 <Header />
                 <section className={`apx-login-card${mode === 'register' ? ' is-registering' : ' is-login'}`} aria-labelledby="login-title">
                     <aside className="apx-login-info">
-                        <img src="/images/home/APX%20Logistics%20transparent%20logo.png" alt="APX Systems Logistics" />
-                        <div className="apx-login-info-kicker">APX SYSTEMS LOGISTICS</div>
+                        <img src="/images/home/Cargospace-Transparent-Landscape.png" alt="CARGOSPACE BOOKING" />
+                        <div className="apx-login-info-kicker">CARGOSPACE BOOKING</div>
                         <h2><span>Book smarter.</span><br />Move faster.</h2>
                         <p>One connected platform for container yard scheduling, payments, and smoother operations.</p>
                         <div className="apx-login-info-points">
@@ -61,7 +61,7 @@ export default function LoginBlank() {
                             <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'is-active' : ''} onClick={() => setMode('login')}>Log in</button>
                             <button type="button" role="tab" aria-selected={mode === 'register'} className={mode === 'register' ? 'is-active' : ''} onClick={() => setMode('register')}>Register</button>
                         </div>
-                        <h1 id="login-title">{mode === 'login' ? 'Welcome to APX.' : 'Register to APX'}</h1>
+                        <h1 id="login-title">{mode === 'login' ? 'Welcome to CARGOSPACE.' : 'Register to CARGOSPACE'}</h1>
                         <p>{mode === 'login' ? 'Log in to manage bookings, wallets, and container transactions.' : 'Submit all the details below for account approval'}</p>
                         <Form action={mode === 'login' ? '/login' : '/register'} method="post" encType="multipart/form-data" resetOnSuccess={['password', 'password_confirmation']} onError={() => toast.error(mode === 'register' ? 'Please correct the highlighted registration fields.' : 'Unable to sign in with those credentials.')}>
                         {({ processing, errors }) => (
@@ -75,7 +75,7 @@ export default function LoginBlank() {
                                 )}
                                 {mode === 'register' && <label><span>Business address</span><textarea name="business_address" required rows={2} placeholder="Complete business address" />{errors.business_address && <small>{errors.business_address}</small>}</label>}
                                 {mode === 'register' && <label><span>Company type</span><div className={`apx-select${companyTypeOpen ? ' is-open' : ''}`} ref={companyTypeRef}><button type="button" className="apx-select-trigger" aria-haspopup="listbox" aria-expanded={companyTypeOpen} onClick={() => setCompanyTypeOpen((open) => !open)}><span className={!companyType ? 'is-placeholder' : ''}>{companyType || 'Select company type'}</span><ChevronDown size={18} aria-hidden="true" /></button>{companyTypeOpen && <div className="apx-select-menu" role="listbox">{['Trucking Company', 'Broker', 'Forwarder', 'Consignee', 'Shipping Line'].map((type) => <button type="button" role="option" aria-selected={companyType === type} className={companyType === type ? 'is-selected' : ''} key={type} onClick={() => { setCompanyType(type); setCompanyTypeOpen(false); }}>{type}</button>)}</div>}<input type="hidden" name="company_type" value={companyType} required /></div>{errors.company_type && <small>{errors.company_type}</small>}</label>}
-                                {mode === 'register' && <label><span>Contact person full name</span><input name="contact_person" type="text" required autoComplete="name" placeholder="Full name" />{errors.contact_person && <small>{errors.contact_person}</small>}</label>}
+                                {mode === 'register' && <label><span>Full name</span><input name="name" type="text" required autoComplete="name" placeholder="Full name" />{errors.name && <small>{errors.name}</small>}</label>}
                                 {mode === 'register' && <label><span>Email address</span><input name="email" type="email" required autoComplete="email" placeholder="company@email.com" />{errors.email && <small>{errors.email}</small>}</label>}
                                 {mode === 'register' && <label><span>Username</span><input name="username" type="text" required autoComplete="username" placeholder="Choose a unique username" />{errors.username && <small>{errors.username}</small>}</label>}
                                 {mode === 'register' && <label><span>Position</span><input name="position" type="text" required placeholder="Job title or position" />{errors.position && <small>{errors.position}</small>}</label>}
