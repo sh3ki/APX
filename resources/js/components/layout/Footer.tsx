@@ -11,11 +11,11 @@ export default function Footer({ company = {} }: { company?: Company }) {
                         <Link
                             href="/"
                             className="footer-logo-tile"
-                            aria-label="APX Systems Logistics home"
+                            aria-label="CARGOSPACE BOOKING home"
                         >
                             <img
-                                src="/images/home/ad39ba28-abb3-4caa-9f06-5f915c541954.jpg"
-                                alt="APX Systems Logistics icon"
+                                src="/images/home/Refined%20CARGOSPACE%20logo%20in%20royal%20blue.png"
+                                alt="CARGOSPACE BOOKING icon"
                                 width="108"
                                 height="72"
                             />
@@ -34,7 +34,7 @@ export default function Footer({ company = {} }: { company?: Company }) {
                     className="footer-column landing-footer-nav"
                     aria-label="Page sections"
                 >
-                    <h2>Explore APX</h2>
+                    <h2>Explore CARGOSPACE</h2>
                     <div className="footer-explore-col">
                         <a href="/#home">Home</a>
                         <a href="/#about">About</a>
@@ -50,12 +50,12 @@ export default function Footer({ company = {} }: { company?: Company }) {
                     </div>
                 </nav>
                 <div className="footer-column footer-contact">
-                    <h2>Contact APX</h2>
-                    <a href="mailto:apxlogistics@gmail.com">
-                        <Mail size={14} /> apxlogistics@gmail.com
+                    <h2>Contact CARGOSPACE</h2>
+                    <a href="mailto:cargospacebooking@gmail.com">
+                        <Mail size={14} /> cargospacebooking@gmail.com
                     </a>
-                    <a href="mailto:info@apxlogistics.com">
-                        <Mail size={14} /> info@apxlogistics.com
+                    <a href="mailto:info@cargospacebooking.com">
+                        <Mail size={14} /> info@cargospacebooking.com
                     </a>
                     <a href="tel:09123456879">
                         <Smartphone size={14} /> 09123456879
@@ -63,7 +63,7 @@ export default function Footer({ company = {} }: { company?: Company }) {
                     <a href="tel:1234567">
                         <PhoneCall size={14} /> 123-4567
                     </a>
-                    <a href="https://www.facebook.com/apxlogisticsph" target="_blank" rel="noreferrer">
+                    <a href="https://www.facebook.com/cargospacebooking" target="_blank" rel="noreferrer">
                         <svg className="apx-facebook-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M14 8h3V4h-3c-3.3 0-5 1.8-5 5v3H6v4h3v6h4v-6h3.2l.8-4H13V9c0-.7.3-1 1-1Z" />
                         </svg>
@@ -82,7 +82,7 @@ export default function Footer({ company = {} }: { company?: Company }) {
             </div>
             <div className="footer-bottom container">
                 <span>
-                    © {new Date().getFullYear()} APX Systems Logistics. All
+                    © {new Date().getFullYear()} CARGOSPACE BOOKING. All
                     rights reserved.
                 </span>
                 <div>
