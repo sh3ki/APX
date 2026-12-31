@@ -21,6 +21,8 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
+        $input['email'] = strtolower(trim((string) ($input['email'] ?? '')));
+        $input['username'] = strtolower(trim((string) ($input['username'] ?? '')));
 
         Validator::make($input, [
             ...$this->profileRules(),
