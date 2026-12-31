@@ -184,8 +184,8 @@ export default function Booking({
     return (
         <PublicLayout active="booking" company={company}>
             <Seo
-                title="Request a Logistics Service | APX"
-                description="Submit a container yard or logistics service request for APX Systems Logistics to review."
+                title="Request a Logistics Service | CARGOSPACE"
+                description="Submit a container yard or logistics service request for CARGOSPACE BOOKING to review."
             />
             <PageHero
                 image="/images/booking/booking-hero.webp"
@@ -244,7 +244,7 @@ export default function Booking({
                                 </p>
                             )}
                             <p>
-                                APX will review your details and follow up using
+                                CARGOSPACE will review your details and follow up using
                                 the contact information you provided.
                             </p>
                         </SuccessNotice>
@@ -513,7 +513,7 @@ export default function Booking({
                                                 )
                                             }
                                         />{' '}
-                                        Request truck coordination from APX
+                                        Request truck coordination from CARGOSPACE
                                     </label>
                                     <label>
                                         <input
@@ -664,7 +664,7 @@ export default function Booking({
                                 <p className="field-note">
                                     <CalendarDays size={15} /> Requested
                                     schedules are subject to review and
-                                    confirmation by APX.
+                                    confirmation by CARGOSPACE.
                                 </p>
                             </BookingSection>
                             <BookingSection
@@ -817,7 +817,7 @@ export default function Booking({
                                 ))}
                             </section>
                             <section className="sidebar-panel advantage-panel">
-                                <h2>The APX Advantage</h2>
+                                <h2>The CARGOSPACE Advantage</h2>
                                 {[
                                     'Reliable & efficient operations',
                                     'Organized yard coordination',
@@ -846,7 +846,7 @@ export default function Booking({
                                 <div>
                                     <h2>Need Help With Your Booking?</h2>
                                     <p>
-                                        Contact the APX team if you have a
+                                        Contact the CARGOSPACE team if you have a
                                         question about your service request.
                                     </p>
                                     <Link
