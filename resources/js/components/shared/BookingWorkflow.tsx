@@ -47,7 +47,7 @@ export default function BookingWorkflow({
                     <SectionLabel>03 / BOOKING</SectionLabel>
                     <h2>{heading}</h2>
                     <p>
-                        Start with a request. APX will review the details and
+                        Start with a request. CARGOSPACE will review the details and
                         coordinate the next steps with you.
                     </p>
                 </div>
