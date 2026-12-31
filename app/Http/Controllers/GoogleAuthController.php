@@ -47,14 +47,12 @@ class GoogleAuthController extends Controller
                     'profile_picture_path' => $this->downloadProfilePicture($googleUser->getAvatar()),
                     'password' => Hash::make(Str::random(64)),
                     'role' => 'client',
-                    'is_active' => true,
-                    'registration_status' => User::REGISTRATION_APPROVED,
+                    'is_active' => false,
+                    'registration_status' => User::REGISTRATION_PENDING,
                 ]);
                 Wallet::create(['user_id' => $user->id, 'balance' => 0, 'currency' => 'PHP']);
 
-                Auth::login($user, true);
-
-                return redirect('/my-bookings');
+                return redirect('/login')->with('success', 'Your Google registration was submitted and is pending admin approval.');
             }
 
             if (! $user->google_id) {
