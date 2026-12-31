@@ -21,9 +21,9 @@ class BookingStatusChanged extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $mail = (new MailMessage)
-            ->subject('APX booking update — '.$this->booking->reference_number)
+            ->subject('CARGOSPACE booking update — '.$this->booking->reference_number)
             ->greeting('Hello '.$this->booking->contact_person.',')
-            ->line('The status of your APX service request has been updated.')
+            ->line('The status of your CARGOSPACE service request has been updated.')
             ->line('Reference: '.$this->booking->reference_number)
             ->line('Status: '.$this->booking->status->value);
         if ($this->booking->scheduled_at) {
