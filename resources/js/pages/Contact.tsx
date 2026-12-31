@@ -75,19 +75,19 @@ export default function Contact({ company }: { company: Company }) {
     return (
         <PublicLayout active="contact" company={company}>
             <Seo
-                title="Contact APX Systems Logistics"
-                description="Contact APX Systems Logistics about container yard operations, service requests, and logistics coordination."
+                title="Contact CARGOSPACE BOOKING"
+                description="Contact CARGOSPACE BOOKING about container yard operations, service requests, and logistics coordination."
             />
             <PageHero
                 image="/images/contact/contact-hero.webp"
-                label="CONTACT APX SYSTEMS LOGISTICS"
+                label="CONTACT CARGOSPACE BOOKING"
                 title={
                     <>
                         Let’s Talk
                         <br className="desktop-only" /> Logistics.
                     </>
                 }
-                description="Have a question, a service request or a logistics need? Send us a message and the APX team can help direct your inquiry."
+                description="Have a question, a service request or a logistics need? Send us a message and the CARGOSPACE team can help direct your inquiry."
                 secondary="Learn About Our Services"
                 compact
             />
@@ -107,7 +107,7 @@ export default function Contact({ company }: { company: Company }) {
                                 <p>
                                     Reference:{' '}
                                     <strong>{success.reference}</strong>. Your
-                                    inquiry is saved for the APX team to review.
+                                    inquiry is saved for the CARGOSPACE team to review.
                                 </p>
                             </SuccessNotice>
                         )}
@@ -285,7 +285,7 @@ export default function Contact({ company }: { company: Company }) {
                         <h2>Reach Us Directly.</h2>
                         <p>
                             For questions about a service or booking, contact
-                            APX using the information below.
+                            CARGOSPACE using the information below.
                         </p>
                         <div className="contact-direct-list">
                             {directContacts.map(
@@ -312,7 +312,7 @@ export default function Contact({ company }: { company: Company }) {
                                         Contact details are being configured.
                                     </strong>
                                     <span>
-                                        Use the inquiry form and the APX team
+                                        Use the inquiry form and the CARGOSPACE team
                                         will follow up using the email address
                                         you provide.
                                     </span>
@@ -340,7 +340,7 @@ export default function Contact({ company }: { company: Company }) {
                             </SectionLabel>
                             <h2>Our Location &amp; Operations.</h2>
                             <p>
-                                Contact APX to discuss your logistics
+                                Contact CARGOSPACE to discuss your logistics
                                 requirements and coordinate your next move.
                             </p>
                             {company.map_url && (
@@ -394,7 +394,7 @@ export default function Contact({ company }: { company: Company }) {
                     <h2>We’re Here to Help.</h2>
                     <p>
                         Send us your question or service requirements and the
-                        APX team can help with the next steps.
+                        CARGOSPACE team can help with the next steps.
                     </p>
                     <Link
                         href="/services"
