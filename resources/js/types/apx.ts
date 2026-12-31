@@ -13,7 +13,7 @@ export type Service = {
 export type Company = Record<string, string | null | undefined>;
 
 export type SharedPageProps = {
-    auth?: { user?: { id: number; name: string; email: string } | null };
+    auth?: { user?: { id: number; name: string; email: string; username?: string | null; profile_picture_path?: string | null } | null };
     flash?: {
         bookingSuccess?: {
             reference: string;
@@ -23,5 +23,6 @@ export type SharedPageProps = {
         } | null;
         inquirySuccess?: { reference: string } | null;
         success?: string | null;
+        error?: string | null;
     };
 };
